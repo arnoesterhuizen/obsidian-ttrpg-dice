@@ -1,0 +1,20 @@
+# npm
+node_modules
+
+# Compiled plugin bundle: upload to GitHub releases instead of committing.
+main.js
+
+# Sourcemaps
+*.map
+
+# Obsidian per-vault settings
+data.json
+
+# Test coverage
+coverage
+
+# Editors and OS
+.vscode
+.idea
+*.iml
+.DS_Store

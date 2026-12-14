@@ -1,0 +1,40 @@
+# Agent instructions
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change anything. It holds the binding rules. This file summarises them.
+
+## Requirements baseline
+
+The requirements baseline is `docs/dice-roller-requirements.md` (revision 11). Requirements are outcome-framed and every change must trace to a requirement ID (PE-xx, REC-xx, RES-xx, TBL-01, INT-xx, TRY-xx, ENV-xx). The audits in `docs/` are history only. These technical constraints are binding: progressive enhancement, no markers, PE-07 formatting independence, PE-08 false-positive preference, tablet as a first-class target.
+
+## Project
+
+Obsidian community plugin (id `ttrpg-dice`, name "TTRPG Dice"). TypeScript, npm, esbuild, Vitest with happy-dom. Entry point `src/main.ts` bundles to `main.js`.
+
+## Plugin conventions
+
+- Keep `src/main.ts` minimal: lifecycle only. Put logic in modules under `src/`.
+- Register listeners and intervals with `this.register*` helpers so unload is clean.
+- Mobile compatible: no Node or Electron APIs, `isDesktopOnly` is `false`.
+- No `console` in plugin code.
+- No network calls without disclosure and opt-in. No telemetry.
+- Sentence case UI copy.
+- Do not copy source from `dice-roller-lite` (licence not assessed) or from Atlas VTT (AGPL reference only).
+
+## Commands
+
+Run each as its own call, with `cwd` set to the repo root:
+
+- `npm install`
+- `npm run build`
+- `npm run lint`
+- `npm test`
+
+## Shell and git rules
+
+- ONE command per shell call. No `&&`, no `;`, no newlines between commands. Pipes are fine.
+- Set the directory with the `cwd` parameter. Never `cd`, `git -C`, `npm --prefix` or `make -C`.
+- No `2>&1`.
+- PowerShell: single-quote `rg` patterns, prefer `rg -F`. No nested-quote inline interpreters; write a throwaway script instead.
+- No force push, no `reset --hard`, no `clean -f`, no `--no-verify`, no `git config` changes.
+- Commit messages: Conventional Commits 1.0.0 (`type(scope): description`). No emoji, no gitmoji.
+- Do not delete files in output folders. Do not commit `main.js` or `node_modules/`.
