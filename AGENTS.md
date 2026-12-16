@@ -4,7 +4,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change anything. It holds the
 
 ## Requirements baseline
 
-The requirements baseline is `docs/dice-roller-requirements.md` (revision 11). Requirements are outcome-framed and every change must trace to a requirement ID (PE-xx, REC-xx, RES-xx, TBL-01, INT-xx, TRY-xx, ENV-xx). The audits in `docs/` are history only. These technical constraints are binding: progressive enhancement, no markers, PE-07 formatting independence, PE-08 false-positive preference, tablet as a first-class target.
+The requirements baseline is `docs/dice-roller-requirements.md` (revision 14). Requirements are outcome-framed and every change must trace to a requirement ID (PE-xx, REC-xx, RES-xx, TBL-01, INT-xx, TRY-xx, ENV-xx). The audits in `docs/` are history only. These technical constraints are binding: progressive enhancement, no markers, PE-07 formatting independence, PE-08 false-positive preference, tablet as a first-class target.
+
+## Documentation standard
+
+All documents under docs/ follow the Diataxis layout and Simplified Technical English tiers (procedures Tier 1, reference and notes Tier 2) with a shared docs/glossary.md. The rule text is in the human's global steering; the orchestrator includes it in dispatch briefs. If a brief that asks you to write or edit documentation lacks the rule text, ask the orchestrator for it.
 
 ## Project
 
