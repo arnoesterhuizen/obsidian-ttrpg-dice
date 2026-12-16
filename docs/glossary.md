@@ -1,0 +1,83 @@
+# Glossary
+
+This glossary defines the abbreviations and project terms of the documents in this folder. It is one shared file. Link to it from each document. Do not repeat these definitions inline. The entries are in alphabetical order. Each entry has one line.
+
+## Terms and abbreviations
+
+- **Accessor**: the function `ttrpgDiagnostics()` that the plugin adds to the app window. It returns a snapshot of the active note (prototype only, desktop).
+- **AND**: capital letters for emphasis in one recorded result. It is not an abbreviation.
+- **API**: application programming interface. In this protocol it means the Obsidian API version that the diagnostics text prints.
+- **ASCII**: the basic character set. The notice dash is the ASCII hyphen U+002D, not an en dash.
+- **ASI**: ability score improvement. It appears in one fixture line of the note.
+- **B7, B8**: backlog item numbers in `docs/backlog.md`.
+- **Bystander**: text in a fixture that the `Expect` lines do not name. It must not roll.
+- **Caret**: the text cursor in an editor.
+- **D**: desktop. In a test table, "D" in the Dev column means the test runs on desktop.
+- **DC**: difficulty class. A `DC 13` in the note is a check. It rolls `1d20>=13`.
+- **DIAG**: the diagnostics text. To paste DIAG, run **Show spike diagnostics**, select **Copy diagnostics**, and paste the text.
+- **Diagnostics text**: the text that the command **Show spike diagnostics** shows in a modal.
+- **DevTools**: Developer Tools of the app window. They open with Ctrl+Shift+I on desktop. A tablet has none.
+- **DOM**: document object model, the tree of elements that the app draws.
+- **Dev**: the device column of a test table. Its values are D, T or D,T.
+- **DR**: Dale Reckoning, a calendar. It appears in one no-roll fixture line.
+- **Drawer**: on a tablet, the right sidebar that slides in over the note.
+- **ENV-nn, INT-nn, PE-nn, REC-nn, RES-nn, TBL-nn, TRY-nn**: requirement IDs of `docs/dice-roller-requirements.md`, for example INT-03, PE-01 and PE-07. The prefix names the topic (environment, interaction, progressive enhancement, recognition, result, table, tray).
+- **Event log**: the list of the last 20 events that the plugin keeps. The diagnostics text prints it as "Last 20 events".
+- **Expect line**: a line of the test note that starts with `- Expect` and names the formulas that roll or fill, with their ranges.
+- **Fill**: a click on a partial formula such as `DC 8`. A fill rolls nothing and shows the notice `Formula waiting in the tray`.
+- **Fixture**: the text above an `Expect` line in the test note. A test clicks the formulas of a fixture.
+- **Focus ring**: the outline that shows which element has the keyboard focus.
+- **Folded**: a test whose steps moved into another test. It keeps its row and its ID.
+- **GP, XP**: gold pieces and experience points. They appear in fixture text only.
+- **Hash**: the fixed-length value that `Get-FileHash` computes from a file. A changed file gives a different hash.
+- **ID**: identifier. A test ID is stable and is never reused.
+- **INFERRED**: a label for a statement that follows from the source code or from other results. Nobody has observed it in Obsidian.
+- **JSON**: JavaScript Object Notation. The accessor prints some values as JSON text.
+- **KB**: kilobyte. It gives the size of the largest note.
+- **Link style**: the colour and underline of a link. A recognised formula shows link style.
+- **Live Preview**: the editing mode of Obsidian that draws Markdown while you type. The abbreviation is LP.
+- **Long-press**: a touch that stays on one point for about one second.
+- **LP**: Live Preview.
+- **Mark**: an editor decoration on a recognised formula in Live Preview. It has the classes `ttrpg-roll ttrpg-roll-lp`.
+- **MM:SS**: minutes and seconds. The event log prints times as `HH:MM:SS.mmm`.
+- **Modal**: a window that opens over the app, such as the diagnostics text.
+- **Notice**: the pop-up message that Obsidian shows at the top right (desktop) or top (tablet).
+- **NVDA**: NonVisual Desktop Access, a screen reader for Windows.
+- **Old test ID**: an ID of the first protocol, such as S1-A1, S2-T1 or S47-12. Part 6.2 maps each one to a new ID.
+- **Optional**: a test outside the run order. Do it only if the reason in its row applies to you.
+- **Partial fill**: a formula that lacks a value, such as `DC 8`. A click puts it in the tray and rolls nothing.
+- **Path**: the way the plugin found a formula. The values are `reading`, `live-preview` and `post-processor-cell`.
+- **PDF**: portable document format. T54 exports the note to a PDF.
+- **Pile**: the stack of notices that Obsidian shows on a tablet when several notices are open at the same time.
+- **Post-processor**: the Obsidian hook that the plugin uses to wrap formulas in Reading mode and in rendered tables.
+- **PROTOTYPE-ONLY**: a label in the code for a test aid that the product does not keep.
+- **Qnn**: a question that you answered in `docs/dice-roller-requirements.md` (section 11). The answer is a decision that a test can check. Q23 is where a click puts the formula (the tray, with no focus change). Q36 is the tablet notice pile. Q37 is the touch target. Q38 is the keyboard path in editable lines. Q39 is click and caret in Live Preview. Q41 is the tray text of a penalty.
+- **Reading**: Reading view, the mode of Obsidian that shows the rendered note without editing.
+- **Recogniser**: the plugin code that finds formulas in text.
+- **Reduced**: a test whose scope shrank. Its row says which steps remain.
+- **Retired**: a test that no longer runs. Its row says why and keeps its ID.
+- **Roll**: a click or tap on a formula. It shows a notice with the total.
+- **Run order**: the order of the tests in the two sittings at the top of the protocol.
+- **Scratch vault**: a vault that you create only for these tests. Never test in your real vault.
+- **Section**: a part of `spike-test-note.md` under a heading such as `Section 18`.
+- **Selection handle**: the drag marker at each end of selected text on a tablet.
+- **SHA-256**: the hash algorithm that `Get-FileHash` uses to prove that a file did not change.
+- **Settle**: to scroll a note in Reading from the top to the end and back to the section that you name, so that the reader draws that section.
+- **Sitting**: a group of tests that one person finishes in one session. The protocol has a desktop sitting and a tablet sitting.
+- **Snn**: a spike of `docs/dice-roller-requirements.md` (section 10), for example S8 (performance on large notes). A spike is a short investigation of one technical question.
+- **Source**: Source mode, the mode of Obsidian that shows the raw Markdown. The plugin does nothing there.
+- **Span**: one recognised formula in the active note. In Reading it is an element with the class `ttrpg-roll`.
+- **STE**: Simplified Technical English (ASD-STE100), the controlled writing standard of these documents.
+- **Stall**: a pause of about one second or more in which the page does not respond. Judge it by eye.
+- **Stutter**: a stall during scrolling on the tablet.
+- **T**: tablet. In a test table, "T" in the Dev column means the test runs on the tablet. A "T" followed by two digits (T01 to T79) is a test ID.
+- **Table-cell path**: the plugin route that handles a formula in a table cell through the post-processor, also in Live Preview.
+- **Tally**: the cumulative count of spans that the plugin keeps since load. It is unreliable on the device. No test depends on it.
+- **Tray**: the tab "Dice tray" in the right sidebar. It holds the formula input and the roll history.
+- **Tray input**: the text box in the tray where you type a formula.
+- **TTRPG**: tabletop role-playing game.
+- **UNRELIABLE**: a label for a feature that failed on the device and that no test may use.
+- **UNVERIFIED**: a label for an expected result that depends on how Obsidian behaves. Only a run in Obsidian can confirm it.
+- **URL**: uniform resource locator, a web address.
+- **Walk**: a test that clicks every formula that the `Expect` lines of one section name.
+- **Widget**: a rendered block that Live Preview draws in place of the source text, for example a table.
