@@ -1,1 +1,122 @@
-/* TTRPG Dice styles. Intentionally empty in the skeleton. */
+/*
+ * TTRPG Dice styles.
+ *
+ * Requirement IDs: RES-05 (a rollable formula looks like it can be activated),
+ * ENV-02 and Q37 option a (the target is the text itself: no padding, no
+ * negative margin, no overlay, no pseudo-element content, no inline-block),
+ * INT-03 (focus ring), RES-04 (step lines, strike-through).
+ *
+ * Only Obsidian CSS variables are used, so a theme or snippet can override.
+ */
+
+/* Rollable text: Reading mode spans and Live Preview marks. */
+.ttrpg-roll {
+	color: var(--link-color);
+	text-decoration: var(--link-decoration);
+	font-weight: var(--link-weight);
+	cursor: var(--cursor-link);
+}
+
+.ttrpg-roll:hover {
+	color: var(--link-color-hover);
+	text-decoration: var(--link-decoration-hover);
+}
+
+.ttrpg-roll:focus-visible {
+	outline: 2px solid var(--background-modifier-border-focus);
+	outline-offset: 0;
+}
+
+/* The plugin's own live region: visually hidden but still read by assistive technology. */
+.ttrpg-live-region {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Tray */
+.ttrpg-tray {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-2);
+}
+
+.ttrpg-tray-input {
+	width: 100%;
+}
+
+.ttrpg-tray-error {
+	color: var(--text-error);
+	font-size: var(--font-ui-small);
+}
+
+.ttrpg-tray-error:empty {
+	display: none;
+}
+
+.ttrpg-tray-history {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-3);
+}
+
+.ttrpg-tray-entry {
+	padding-bottom: var(--size-4-2);
+	border-bottom: 1px solid var(--background-modifier-border);
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-small);
+}
+
+.ttrpg-tray-entry-head {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--size-4-2);
+	font-weight: var(--font-semibold);
+}
+
+.ttrpg-tray-entry-result {
+	color: var(--text-accent);
+}
+
+.ttrpg-tray-line {
+	color: var(--text-muted);
+	overflow-wrap: anywhere;
+}
+
+.ttrpg-tray-line-result {
+	color: var(--text-normal);
+}
+
+.ttrpg-tray-dropped {
+	color: var(--text-faint);
+	text-decoration: line-through;
+}
+
+.ttrpg-tray-expandable {
+	cursor: var(--cursor-link);
+}
+
+.ttrpg-tray-expandable:focus-visible {
+	outline: 2px solid var(--background-modifier-border-focus);
+}
+
+/* Diagnostics modal (prototype only) */
+.ttrpg-diagnostics-text {
+	max-height: 60vh;
+	overflow: auto;
+	white-space: pre-wrap;
+	font-size: var(--font-ui-smaller);
+	user-select: text;
+}
+
+.ttrpg-diagnostics-actions {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+}

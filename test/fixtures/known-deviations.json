@@ -1,0 +1,184 @@
+{
+	"about": "Every corpus case where the recogniser output differs from the corpus. In all of them every span the corpus lists is found with the listed kind and tray, and the recogniser ALSO finds the `extras` below. Each extra is a span the requirements make clickable (the rule is named per extra). The corpus case was written to test one cue and lists only that cue's span. The suite pins the exact extras: a changed output, or a case that now matches the corpus exactly (a stale entry), fails the test. `corpusStatus` says whether the corpus case is marked inferred, and `contradiction` is true where the corpus asserts something the requirements doc contradicts (the corpus, not the recogniser, is wrong there; neither was bent).",
+	"deviations": [
+		{
+			"id": "c003",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The line also holds `8 (1d6 + 5) piercing damage`; REC-03 makes the formula in `N (formula)` clickable. The corpus case only tests the Attack cue span `+9`.",
+			"extras": [{ "text": "1d6 + 5", "start": 71, "rule": "formula", "kind": "roll", "tray": "1d6 + 5", "requirement": "REC-03" }]
+		},
+		{
+			"id": "c004",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The line also holds `22 (2d6 + 5) slashing damage` (REC-03). The corpus case only tests the Attack cue span `+10`.",
+			"extras": [{ "text": "2d6 + 5", "start": 84, "rule": "formula", "kind": "roll", "tray": "2d6 + 5", "requirement": "REC-03" }]
+		},
+		{
+			"id": "c005",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The row holds two cells that both read `+8 to hit` (REC-02, listed once in the corpus), `7 (2d6) Bludgeoning` (REC-03) and `escape DC 15` (REC-09). The corpus case only tests the first `+8`.",
+			"extras": [
+				{ "text": "2d6", "start": 92, "rule": "formula", "kind": "roll", "tray": "2d6", "requirement": "REC-03" },
+				{ "text": "+8", "start": 172, "rule": "to-hit", "kind": "roll", "tray": "1d20+8", "requirement": "REC-02" },
+				{ "text": "DC 15", "start": 272, "rule": "dc", "kind": "roll", "tray": "1d20>=15", "requirement": "REC-09" }
+			]
+		},
+		{
+			"id": "c007",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The line also holds `16 (3d10) piercing damage` (REC-03). The corpus case only tests `+6 bonus to hit`.",
+			"extras": [{ "text": "3d10", "start": 290, "rule": "formula", "kind": "roll", "tray": "3d10", "requirement": "REC-03" }]
+		},
+		{
+			"id": "c008",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The line also holds `DC 13 Con save` (REC-09; the ` + ` before `DC` is not a partial-fill trigger, which needs ` + ` or `plus` after `DC N`). The corpus case only tests `+8 to hit` and the code span.",
+			"extras": [{ "text": "DC 13", "start": 46, "rule": "dc", "kind": "roll", "tray": "1d20>=13", "requirement": "REC-09" }]
+		},
+		{
+			"id": "c017",
+			"corpusInferred": false,
+			"contradiction": false,
+			"reason": "The cell also holds `4 (1d4 + 2) hit points`; REC-03 makes `1d4 + 2` clickable. The corpus case (not marked inferred) lists only the sign look-alike span `-1`.",
+			"extras": [{ "text": "1d4 + 2", "start": 44, "rule": "formula", "kind": "roll", "tray": "1d4 + 2", "requirement": "REC-03" }]
+		},
+		{
+			"id": "c018",
+			"corpusInferred": false,
+			"contradiction": false,
+			"reason": "The corpus note says only two of the line's ability scores are listed, but the shown text also holds `a Charisma of 1 (\u20135)`. The shape `\\d+ \\([+-]\\d+\\)` (Q34, REC-02) with the U+2013 sign (REC-08) makes `\u20135` clickable.",
+			"extras": [{ "text": "\u20135", "start": 80, "rule": "initiative-shape", "kind": "roll", "tray": "1d20-5", "requirement": "REC-02" }]
+		},
+		{
+			"id": "c019",
+			"corpusInferred": false,
+			"contradiction": false,
+			"reason": "The text also holds `a Dexterity of 16 (+3)`; the shape `\\d+ \\([+-]\\d+\\)` (Q34, REC-02) makes `+3` clickable. The corpus case lists only the sign look-alike span.",
+			"extras": [{ "text": "+3", "start": 112, "rule": "initiative-shape", "kind": "roll", "tray": "1d20+3", "requirement": "REC-02" }]
+		},
+		{
+			"id": "c039",
+			"corpusInferred": false,
+			"contradiction": false,
+			"reason": "The line also holds `DC 16 Intelligence saving throw` (REC-09) and `22 (4d8 + 4) psychic damage` (REC-03). The corpus case only tests the Recharge span.",
+			"extras": [
+				{ "text": "DC 16", "start": 140, "rule": "dc", "kind": "roll", "tray": "1d20>=16", "requirement": "REC-09" },
+				{ "text": "4d8 + 4", "start": 184, "rule": "formula", "kind": "roll", "tray": "4d8 + 4", "requirement": "REC-03" }
+			]
+		},
+		{
+			"id": "c046",
+			"corpusInferred": false,
+			"contradiction": false,
+			"reason": "The line also holds `take 2d6 Acid damage` (REC-01). The corpus case only tests the `DC 8 plus` partial fill.",
+			"extras": [{ "text": "2d6", "start": 334, "rule": "formula", "kind": "roll", "tray": "2d6", "requirement": "REC-01" }]
+		},
+		{
+			"id": "c054",
+			"corpusInferred": false,
+			"contradiction": false,
+			"reason": "The excerpt also holds `arrive in 1d10 minutes` (REC-01). The corpus case only tests `75 percent likely`.",
+			"extras": [{ "text": "1d10", "start": 217, "rule": "formula", "kind": "roll", "tray": "1d10", "requirement": "REC-01" }]
+		},
+		{
+			"id": "c057",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The line also holds `(save DC 13)` (REC-09; DC rolls in every context). The corpus case only tests the cumulative percent chance.",
+			"extras": [{ "text": "DC 13", "start": 79, "rule": "dc", "kind": "roll", "tray": "1d20>=13", "requirement": "REC-09" }]
+		},
+		{
+			"id": "c060",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The text holds the formula `1d6 + 6` twice (`reduced by 1d6 + 6 years` and `age by 1d6 + 6 years`); the corpus lists it once (REC-01).",
+			"extras": [{ "text": "1d6 + 6", "start": 60, "rule": "formula", "kind": "roll", "tray": "1d6 + 6", "requirement": "REC-01" }]
+		},
+		{
+			"id": "c068",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The line also holds `the sword deals 1d10 force damage` (REC-01). The corpus case only tests `+1 bonus`.",
+			"extras": [{ "text": "1d10", "start": 227, "rule": "formula", "kind": "roll", "tray": "1d10", "requirement": "REC-01" }]
+		},
+		{
+			"id": "c071",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The excerpt also holds `22 (4d10) bludgeoning damage` (REC-03) and `(escape DC 19)` (REC-09). The corpus case only tests `+10 bonus`.",
+			"extras": [
+				{ "text": "4d10", "start": 128, "rule": "formula", "kind": "roll", "tray": "4d10", "requirement": "REC-03" },
+				{ "text": "DC 19", "start": 200, "rule": "dc", "kind": "roll", "tray": "1d20>=19", "requirement": "REC-09" }
+			]
+		},
+		{
+			"id": "c072",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The line also holds `11 (2d6 + 4) psychic damage` (REC-03). The corpus case only tests `+7 bonus`.",
+			"extras": [{ "text": "2d6 + 4", "start": 192, "rule": "formula", "kind": "roll", "tray": "2d6 + 4", "requirement": "REC-03" }]
+		},
+		{
+			"id": "c078",
+			"corpusInferred": false,
+			"contradiction": false,
+			"reason": "The line also holds `a DC 24 Constitution saving throw` (REC-09) and `takes 1d6 bludgeoning damage` (REC-01). The corpus case only tests `3d6 \u00D7 10`.",
+			"extras": [
+				{ "text": "DC 24", "start": 122, "rule": "dc", "kind": "roll", "tray": "1d20>=24", "requirement": "REC-09" },
+				{ "text": "1d6", "start": 276, "rule": "formula", "kind": "roll", "tray": "1d6", "requirement": "REC-01" }
+			]
+		},
+		{
+			"id": "c091",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The line also ends with `and 1d6 magic items` (REC-01). The corpus lists the three gold formulas only.",
+			"extras": [{ "text": "1d6", "start": 122, "rule": "formula", "kind": "roll", "tray": "1d6", "requirement": "REC-01" }]
+		},
+		{
+			"id": "c092",
+			"corpusInferred": false,
+			"contradiction": false,
+			"reason": "The line starts with `containing 2d6 \u00D7 100 gp` (REC-10 case a shape: the number after the operator is inside, `gp` outside). The corpus case only tests that `1d6 100 gp gems` clicks `1d6`.",
+			"extras": [{ "text": "2d6 \u00D7 100", "start": 33, "rule": "formula", "kind": "roll", "tray": "2d6 \u00D7 100", "requirement": "REC-10" }]
+		},
+		{
+			"id": "c097",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The excerpt holds `1d6\u20131` twice (`there are 1d6\u20131 Bullywug Warrior and 1d6\u20131 lizardfolk`); the corpus lists it once (REC-08, REC-01).",
+			"extras": [{ "text": "1d6\u20131", "start": 127, "rule": "formula", "kind": "roll", "tray": "1d6\u20131", "requirement": "REC-08" }]
+		},
+		{
+			"id": "c098",
+			"corpusInferred": true,
+			"contradiction": false,
+			"reason": "The excerpt also holds `melee weapon attacks with a +5 bonus`, which REC-12 makes a partial fill (Q35 option C). The corpus case only tests `1d4\u22121`.",
+			"extras": [{ "text": "+5 bonus", "start": 52, "rule": "bonus", "kind": "partial-fill", "tray": "1d20+5+", "requirement": "REC-12" }]
+		},
+		{
+			"id": "c101",
+			"corpusInferred": false,
+			"contradiction": false,
+			"reason": "The line holds three `(NdN or NdN)` pairs (levels 5, 11 and 17); the corpus lists only the first pair. Each of the other four formulas is its own click target (REC-10, `2d8 or 2d12` is two formulas).",
+			"extras": [
+				{ "text": "3d8", "start": 77, "rule": "formula", "kind": "roll", "tray": "3d8", "requirement": "REC-10" },
+				{ "text": "3d12", "start": 84, "rule": "formula", "kind": "roll", "tray": "3d12", "requirement": "REC-10" },
+				{ "text": "4d8", "start": 99, "rule": "formula", "kind": "roll", "tray": "4d8", "requirement": "REC-10" },
+				{ "text": "4d12", "start": 106, "rule": "formula", "kind": "roll", "tray": "4d12", "requirement": "REC-10" }
+			]
+		},
+		{
+			"id": "c115",
+			"corpusInferred": false,
+			"contradiction": false,
+			"reason": "The row also holds `11 (2d10)` in its last cell; REC-03 makes `2d10` clickable. The corpus lists only `5 (1d10)`. The `+4` and `+8` cells correctly do not roll.",
+			"extras": [{ "text": "2d10", "start": 49, "rule": "formula", "kind": "roll", "tray": "2d10", "requirement": "REC-03" }]
+		}
+	]
+}
