@@ -56,7 +56,7 @@ The tray features B1 to B5 are built. They had unit tests only until HT-30, HT-3
 | Keyboard | The key logic did not change. The keydown listener uses the same code as the click listener. | None |
 | Tray fill and focus | The fill and focus code did not change. The input now sits in a row with two buttons and opens a native list on focus. | HT-30 step 11 and 12 (a note click fills the input and opens no list) |
 | Tray input | New. The **Roll** and **Clear** buttons, the example list and the clear after a typed roll. | HT-30, HT-31 |
-| Tray log entry | New. A click on an entry refills the input. The formula shows once. | HT-31 step 11 |
+| Tray log entry | New. A click on an entry refills the input. The formula shows once. | HT-31 step 12 |
 | Obsidian version | New. The manifest names `1.13.0`. No older build was run. | HT-33 |
 | Tray log | New. The log is saved in `data.json` and restored at start. | HT-03, HT-22 |
 | Notices | The tablet now shows Obsidian's own pile (spike test T70). Desktop did not change. | None |
@@ -70,9 +70,28 @@ The tray features B1 to B5 are built. They had unit tests only until HT-30, HT-3
 |---|---|---|
 | HT-03 | The typed roll, the tray log with its calculation lines, and the setting survive a desktop restart. A click rolls after the restart. TRY-02 is accepted on desktop. | A bug report. TRY-02 is not accepted. The tray input work can continue. |
 | HT-22 | The new build loads on the tablet. A tap rolls. The tray log with its calculation lines and the setting survive a tablet restart. TRY-02 is accepted on the tablet. | A bug report. TRY-02 is not accepted on the tablet. If Obsidian Sync overwrote `data.json`, tell the maintainer before the tray work starts. |
-| HT-30 | The native example list opens on focus with 7 rows. A mouse click chooses a row. **Clear** and **Roll** show and **Clear** works. A typed roll works with the list open. A note click leaves the list closed. B2 and B3 are accepted on desktop. | A bug report. If the list does not open on focus, the user decides what follows. If Enter does not roll, the key handling of the input changes. |
+| HT-30 | The native example list opens on focus and starts with the row `d20`. A mouse click chooses a row. **Clear** and **Roll** show and **Clear** works. A typed roll works with the list open. A note click leaves the list closed. B2 and B3 are accepted on desktop. | A bug report. If the list does not open on focus, the user decides what follows. If Enter does not roll, the key handling of the input changes. |
 | HT-31 | The list shows and a tap chooses a row on the tablet. **Roll** rolls and empties the input. **Clear** empties it and rolls nothing. A tap on a log entry puts its formula in the input and rolls nothing. B2, B3 and B4 are accepted on the tablet. | A bug report with the step and the number of taps. A hidden list or a small button gives a design question for the user. |
 | HT-33 | The plugin loads in Obsidian 1.13.0 and the main paths work. `minAppVersion` stays `1.13.0`. | The maintainer raises `minAppVersion` to the lowest version that works (decision O6) and repeats the test. |
+
+## Trace table
+
+| Requirement | Tests | Question that the tests answer |
+|---|---|---|
+| PE-02 | HT-03 | Does a click roll after a restart? |
+| RES-01 | HT-22, HT-30 | Does one tap roll once and show a notice? Does a note click leave the example list closed? |
+| RES-03 | HT-03, HT-22 | Does the notice show the total? |
+| RES-07 | HT-03, HT-22 | Does the setting **Notification duration** survive a restart? |
+| INT-01 | HT-22 | Does one tap roll once? |
+| TRY-01 | HT-03, HT-30, HT-31 | Does the tray roll a typed formula? Does the example list open on focus? Do an example, **Roll** and **Clear** work by touch? |
+| TRY-02 | HT-03, HT-22 | Does the tray log, with its calculation lines, survive a restart? |
+| TRY-03 | HT-31 | Does a tap on a log entry put its formula in the input? |
+| TRY-04 | HT-30 | Does a note click put a partial formula in the input without focus? |
+| ENV-02 | HT-22, HT-31, HT-33 | Does the build load and work by touch on a tablet? Does it load in the lowest Obsidian version? |
+
+## Why HT-33 moves app files
+
+This is INFERRED and not observed. A newer file `obsidian-*.asar` in the folder `%APPDATA%\obsidian` can stay after an installer of an older version, and Obsidian can load that file. Then the version in step 26 of HT-33 does not show `1.13.0`. Steps 18 to 21 of HT-33 move such files to a scratch folder, so that nothing is deleted.
 
 ## Retired tests
 
@@ -105,7 +124,7 @@ The cut of 2026-12-17 keeps only the tests that check changed code or a risk of 
 | HT-23 | Tap a formula on a phone. Priority C. The user rarely uses a phone. The code is the same as on the tablet. | None |
 | HT-24 | Roll with the keyboard in a note with no properties. Priority C. The key logic did not change. | None |
 | HT-25 | Open and scroll the largest note of your vault. Priority C. It had no pass or fail. | None |
-| HT-32 | Tap a tray log entry and swipe on the log, on the tablet. Retired 2026-12-17 before any run, on review. The tap repeats the unit test of the click. A swipe makes no click event in a browser, so the swipe step could not differ from the unit test. | HT-31 step 11 |
+| HT-32 | Tap a tray log entry and swipe on the log, on the tablet. Retired 2026-12-17 before any run, on review. The tap repeats the unit test of the click. A swipe makes no click event in a browser, so the swipe step could not differ from the unit test. | HT-31 step 12 |
 
 Steps that were cut inside HT-22:
 
@@ -128,8 +147,8 @@ The unit tests of the tray features use a mock of Obsidian. The mock class `Abst
 | Does Enter roll the typed formula while the native list is open? | The real list can take the Enter key for the selected row. The mock has no key handling. This is INFERRED from how a native suggest list behaves and is not observed. | HT-30 step 9 |
 | Do **Clear** and **Roll** show and hide with the real style? | The style `.clickable-icon[hidden]` needs a real browser engine. The unit tests read the `hidden` attribute only. | HT-30 steps 6 and 7 |
 | Does a tap choose a row of the native list on a tablet? | A touch can end the focus of the input before the tap reaches the row. This is INFERRED and not observed. | HT-31 steps 4 and 9 |
-| Can you hit each button by touch? | The size depends on the real style and screen. The requirements label it UNVERIFIED. | HT-31 steps 5 and 12 |
-| Does a tap on a log entry refill the input on a tablet? | The unit test sends one click. The tap is the same event, so the risk is low. The tablet is already set up for the other steps, so the check costs one step in HT-31. | HT-31 step 11 |
+| Can you hit each button by touch? | The size depends on the real style and screen. The requirements label it UNVERIFIED. | HT-31 steps 5 and 13 |
+| Does a tap on a log entry refill the input on a tablet? | The unit test sends one click. The tap is the same event, so the risk is low. The tablet is already set up for the other steps, so the check costs one step in HT-31. | HT-31 step 12 |
 | Does the plugin load in Obsidian 1.13.0? | The type definitions are 1.16.0. No test runs an older Obsidian. | HT-33 |
 
 ## Rank of the new tests
@@ -152,18 +171,18 @@ The author walked each new test against the ten items of the method (step G) on 
 
 | Item | HT-30 | HT-31 | HT-33 |
 |---|---|---|---|
-| Ambiguous step | Pass. Step 11 names the sentence that holds `DC 8`, because Section 6 has three of them. | Fault, fixed in text (fresh-eyes review): the wait for the notice came after a step that expects no notice, and **Clear** puts the focus in the input, so the list or the keyboard can cover the log. Step 6 now waits for the notice of step 5. Step 10 closes the list and the keyboard. **Clear** is now step 12, after the log tap in step 11. The buttons have icons only, so the steps name the icon. | Pass. Steps 11 to 14 name the page and the release. Each step holds one instruction. |
+| Ambiguous step | Pass. Step 11 names the sentence that holds `DC 8`, because Section 6 has three of them. | Fault, fixed in text (fresh-eyes review): the wait for the notice came after a step that expects no notice, and **Clear** puts the focus in the input, so the list or the keyboard can cover the log. Step 6 now waits for the notice of step 5. Steps 10 and 11 close the list and the keyboard. **Clear** is now step 13, after the log tap in step 12. Step 10 held two instructions and is now two steps (second review). The buttons have icons only, so the steps name the icon. | Pass. Steps 11 to 14 name the page and the release. Each step holds one instruction. |
 | Refers to something that does not exist | Fault, fixed in text: the names **Roll** and **Clear** show only as a tooltip. The test says so and marks it UNVERIFIED. | Fault, fixed in text: the test names the icons. | Open: the release page, the release `v1.13.0`, **Automatic updates**, the line of the version and the folder `%APPDATA%\obsidian` are UNVERIFIED. The test says so and tells the tester to write down the names. |
 | Out of order | Pass. The order follows the path: open, type, choose, look, clear, roll, click a note. | Pass. The log entry exists after the roll in step 5. | Pass. The vault is made before the install. The files move after the installer and before the first start. |
 | Duplicate of another test or of a unit test | Pass. Steps 4, 6, 7 and 9 repeat no unit test, because the mock has no list and no style. | Partial. Step 11 repeats the unit test of the click. It costs one step, because the tablet is set up. The standalone test HT-32 was retired for this reason. | Pass. |
 | Leaves state behind | Pass. Cleanup clears the input. | Pass. Cleanup clears the input and closes the drawer. One more log entry stays. HT-03 and HT-22 use a sentinel entry, so it does no harm. | Open. The Obsidian version and the folder `%APPDATA%\obsidian` change. Cleanup moves the files back and installs the usual version again. |
 | Unobservable expected result | Pass. Every result is on the screen. Step 12 reads the caret. | Pass. | Pass. |
 | Missing precondition | Pass. | Fault, fixed: no hardware keyboard. | Fault, fixed: a vault with no Sync, so that the old Obsidian does not touch the Sync vault. Fault, fixed in text: a newer app file can stay in `%APPDATA%\obsidian`. Steps 18 to 21 move it. This is UNVERIFIED. |
-| Adds no information | Pass. Steps 3, 9 and 11 can each fail. | Pass. A tap is not a click on a mouse, so steps 4, 5, 11 and 12 can fail. | Pass. |
-| Expected result cannot occur | Open. Step 3 expects 7 rows. The list has 7 examples in `src/ui/examples.ts`. A change to the list breaks this. | Same as HT-30. Pass for step 11: the top entry has the formula `2d6+3` after step 5. | Open. Step 26 expects `1.13.0`. Steps 18 to 21 remove the main cause, an app file of a newer version. The cause is INFERRED. If the step still fails, the result is blocked and the tester writes down the version. |
+| Adds no information | Pass. Steps 3, 9 and 11 can each fail. | Pass. A tap is not a click on a mouse, so steps 4, 5, 12 and 13 can fail. | Pass. |
+| Expected result cannot occur | Fault, fixed in text (second review): the steps counted 7 rows, and a count depends on the window size and the on-screen keyboard. Step 3 now expects the first row `d20` and, after a scroll, the last row `1d20>=15` (`src/ui/examples.ts`). A change to the list breaks this. | Same as HT-30. Pass for step 12: the top entry has the formula `2d6+3` after step 5. | Open. Step 26 expects `1.13.0`. Steps 18 to 21 remove the main cause, an app file of a newer version. The cause is INFERRED. If the step still fails, the result is blocked and the tester writes down the version. |
 | Console command or snippet not verified | Pass. No command. | Pass. | Pass. The `git` and `Get-FileHash` commands are in the install and skip steps, which the earlier runs used. The file names in `%APPDATA%\obsidian` are not verified on a clean machine. The tester writes them down in step 21. |
 
-Open items: the UNVERIFIED names in HT-30 and HT-33, the row count in HT-30 and HT-31, and the app file move in HT-33. A fresh-eyes review and a first run close them.
+Open items: the UNVERIFIED names in HT-30 and HT-33, the first and last rows in HT-30 and HT-31, and the app file move in HT-33. A fresh-eyes review and a first run close them.
 
 ## Not tested by hand
 

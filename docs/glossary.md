@@ -27,7 +27,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Clear button**: the button in the tray input that empties the input. It shows only while the input holds text (B2).
 - **Command palette**: the Obsidian list of commands. It opens with Ctrl+P on desktop and with the mobile Quick Action on a tablet or a phone.
 - **D**: desktop.
-- **D1 to D3, O1 to O10**: decision and open-point numbers of `docs/product-build-plan.md`. The user's answers are in `docs/handover.md`, section "Decisions on the build plan".
+- **D-nn and O-nn (D1 to D3, O1 to O10)**: decision numbers (D-nn) and open-point numbers (O-nn) of `docs/product-build-plan.md`. For example, O6 is the decision to keep `minAppVersion` at `1.13.0` and to test it. The user's answers are in `docs/handover.md`, section "Decisions on the build plan".
 - **data.json**: the file where Obsidian stores the data of one plugin, in the folder `.obsidian/plugins/ttrpg-dice/` of the vault. It holds the settings and the roll history.
 - **DC**: difficulty class. A `DC 13` in the note is a check. It rolls `1d20>=13`.
 - **DevTools**: Developer Tools of the app window. They open with Ctrl+Shift+I on desktop. A tablet has none.

@@ -10,19 +10,9 @@ The build under test has source equal to commit `e239cc6` or a later commit. Obs
 
 The tray has no control that clears the tray log. This is a known limit. Do not report it.
 
-## Rank and blocking
-
-Each test has a rank. Rank 1 gives the most information for each minute of your time. A test that blocks development stops the next development step until it passes. No test blocks development. The next step, M4, does not use the tray code. A test that blocks release must pass before the release candidate (M5). The reasons are in [Manual test coverage](../reference/test-coverage.md).
-
-| Test | Rank | Priority | Minutes (estimate) | Blocks development | Blocks release |
-|---|---|---|---|---|---|
-| HT-30 | 1 | A | 5 | No | Yes |
-| HT-31 | 2 | A | 6 | No | Yes |
-| HT-33 | 3 | B | 17 | No | Yes |
-
 ## Sittings
 
-Do the tests of a sitting in the order shown. Run each test whatever the other tests report.
+The rank, the priority and the blocking status of each test are in [Manual test coverage](../reference/test-coverage.md). Do the tests of a sitting in the order shown. Run each test whatever the other tests report.
 
 | Sitting | Order | Test | Minutes (estimate) |
 |---|---|---|---|
@@ -149,7 +139,8 @@ Steps:
 1. Open `spike-test-note.md`.
 2. If the note is not in Reading view, switch to Reading view. Use the procedure Switch to Reading view.
 3. Open the tray.
-   - Expected: the example list shows under the input. It has 7 rows. The first row is `d20`. The last row is `1d20>=15`.
+   - Expected: the example list shows under the input. The first row is `d20`.
+   - Expected: if you scroll the list to its end, the last row is `1d20>=15`.
 4. Type `kh` in the tray input.
    - Expected: the list has one row, `2d20kh`.
 5. Click the row `2d20kh`.
@@ -209,15 +200,17 @@ Steps:
 7. Look at the input.
    - Expected: the input is empty. No **Clear** button shows.
 8. Tap the input.
-   - Expected: the example list shows 7 rows.
+   - Expected: the example list shows. The first row is `d20`.
+   - Expected: if you scroll the list to its end, the last row is `1d20>=15`.
 9. Tap the row `d20`.
    - Expected: the input shows `d20`.
-10. If the example list or the on-screen keyboard covers the tray log, tap an empty area of the drawer. UNVERIFIED: if the keyboard stays, use the hide key of the keyboard.
-11. Tap the formula `2d6+3` in the top entry of the tray log.
+10. If the example list covers the tray log, tap an empty area of the drawer.
+11. If the on-screen keyboard covers the tray log, use the hide key of the keyboard. This is UNVERIFIED.
+12. Tap the formula `2d6+3` in the top entry of the tray log.
     - Expected: the input shows `2d6+3`. No notice shows.
-12. Tap the **Clear** button (x icon).
+13. Tap the **Clear** button (x icon).
     - Expected: the input is empty. No **Clear** button shows.
-13. If a tap needed more than one try, write down the step and the taps.
+14. If a tap needed more than one try, write down the step and the taps.
 
 Cleanup:
 
@@ -229,8 +222,8 @@ On failure:
 
 1. Take a screenshot.
 2. Write down the failed step.
-3. If the on-screen keyboard or the example list hides the tray log in step 10 or 11, write down what covers the log and how many log rows you can see.
-4. If the list in step 3 shows fewer than 7 rows, write down how many rows you can see.
+3. If the on-screen keyboard or the example list hides the tray log in step 10, 11 or 12, write down what covers the log and how many log rows you can see.
+4. If the list in step 3 does not start with `d20`, write down the first row that you see.
 5. Write down the Obsidian version and the build ID.
 6. Write down what you did to recover.
 
@@ -248,7 +241,7 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
 The steps that name a control of Obsidian 1.13.0, or the page of the installer, are UNVERIFIED. Write down the names that you see.
 
-Steps 18 to 21 are UNVERIFIED. This is INFERRED and not observed: a newer file `obsidian-*.asar` in the folder `%APPDATA%\obsidian` can stay after an installer of an older version, and Obsidian can load that file. Then the version in step 26 does not show `1.13.0`. The steps move such files to a scratch folder, so that nothing is deleted.
+Steps 18 to 21 are UNVERIFIED. They move newer app files to a scratch folder, so that nothing is deleted. The reason is in [Manual test coverage](../reference/test-coverage.md).
 
 Steps:
 
@@ -460,21 +453,6 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
 ---
 
-## Trace table
-
-| Requirement | Tests | Question that the tests answer |
-|---|---|---|
-| PE-02 | HT-03 | Does a click roll after a restart? |
-| RES-01 | HT-22, HT-30 | Does one tap roll once and show a notice? Does a note click leave the example list closed? |
-| RES-03 | HT-03, HT-22 | Does the notice show the total? |
-| RES-07 | HT-03, HT-22 | Does the setting **Notification duration** survive a restart? |
-| INT-01 | HT-22 | Does one tap roll once? |
-| TRY-01 | HT-03, HT-30, HT-31 | Does the tray roll a typed formula? Does the example list open on focus? Do an example, **Roll** and **Clear** work by touch? |
-| TRY-02 | HT-03, HT-22 | Does the tray log, with its calculation lines, survive a restart? |
-| TRY-03 | HT-31 | Does a tap on a log entry put its formula in the input? |
-| TRY-04 | HT-30 | Does a note click put a partial formula in the input without focus? |
-| ENV-02 | HT-22, HT-31, HT-33 | Does the build load and work by touch on a tablet? Does it load in the lowest Obsidian version? |
-
 ## Results ledger
 
 Record each result in one row. Do not delete a row.
@@ -525,9 +503,9 @@ Rules:
 | HT-22 | | | Not run | Reduced 2026-12-17: the dice line, the struck die and the typed roll steps were cut. | |
 | HT-22 | 2026-12-17 | Tablet, build from current `main`. The build ID, the Obsidian version and the minutes were not recorded. | Pass | Reported by the user. | A tap rolls once. The tray log and the setting survive a tablet restart. TRY-02 accepted on the tablet. |
 | HT-23 | | | Not run | Retired 2026-12-17. Priority C. | |
-| HT-30 | | | Not run | New 2026-12-17. Rank 1, priority A. Blocks release, not development. | The native example list opens on focus, leaves a typed roll alone and stays closed on a note click (TRY-01, TRY-04, RES-01). |
-| HT-31 | | | Not run | New 2026-12-17. Rank 2, priority A. Blocks release, not development. | A tap chooses an example. **Roll**, **Clear** and a tap on a log entry work by touch (TRY-01, TRY-03, ENV-02). |
-| HT-32 | | | Not run | Retired 2026-12-17 before any run. The tap on a log entry is step 11 of HT-31. A swipe makes no click event, so a swipe test adds no information. | |
-| HT-33 | | | Not run | New 2026-12-17. Rank 3, priority B. Blocks release, not development. | The plugin loads and works in Obsidian 1.13.0. The value of `minAppVersion` stands, or the maintainer raises it (decision O6). |
+| HT-30 | | | Not run | New 2026-12-17. | The native example list opens on focus, leaves a typed roll alone and stays closed on a note click (TRY-01, TRY-04, RES-01). |
+| HT-31 | | | Not run | New 2026-12-17. | A tap chooses an example. **Roll**, **Clear** and a tap on a log entry work by touch (TRY-01, TRY-03, ENV-02). |
+| HT-32 | | | Not run | Retired 2026-12-17 before any run. The tap on a log entry is step 12 of HT-31. A swipe makes no click event, so a swipe test adds no information. | |
+| HT-33 | | | Not run | New 2026-12-17. | The plugin loads and works in Obsidian 1.13.0. The value of `minAppVersion` stands, or the maintainer raises it (decision O6). |
 | HT-24 | | | Not run | Retired 2026-12-17. Priority C. Tab with properties stays a known limit. | |
 | HT-25 | | | Not run | Retired 2026-12-17. Priority C. | |
