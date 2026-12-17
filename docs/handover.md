@@ -27,7 +27,7 @@ This note is for the next agent or person who picks up the work. It records the 
 1. Merge `spike/prototype` into `main`, or keep the prototype as reference only. Ask the user.
 2. Plan the product build from section 10.4 of the requirements and the backlog (B1 to B5, B12).
 3. Decide what happens to the spike-only code: the diagnostics modal, the console accessor `ttrpgDiagnostics()`, the cumulative tally (unreliable on the device), and the setting **Enable formula recognition**.
-4. Close three stale device tests in the status line of the requirements: S47-17 (not applicable, the user uses a hardware keyboard), S47-11 (optional, no screen reader in use) and S47-18 (covered by the tablet test T60, which passed).
+4. Done 2026-12-17: the three stale device tests S47-11, S47-17 and S47-18 are closed in the requirements.
 
 ## Lessons for the next agent
 
