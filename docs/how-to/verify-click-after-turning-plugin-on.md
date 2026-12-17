@@ -25,9 +25,10 @@ Do the steps on desktop. Use a scratch vault.
     - Expected: the top entry of the tray log has the header formula `1d20+9`.
 11. Click `+9` one time again.
     - Expected: one new notice and one new tray log entry.
-12. Open DevTools. In the console, run `document.querySelector('.markdown-reading-view [data-ttrpg-roll]').focus()`. Switch to the note window. Do not click. Press Enter.
+12. Open DevTools. In the console, run `[...document.querySelectorAll('.markdown-reading-view [data-ttrpg-roll]')].find(e => e.textContent === '+9').focus()`. Switch to the note window. Do not click. Press Enter.
     - Expected: `+9` has the focus ring. A notice shows one number from 10 to 29.
-    - Known limitation: in a note that has properties, Tab does not reach `+9` after a click. Obsidian moves Tab to the properties. See backlog item B14. Do not press Tab in this step.
+    - If the focus ring is gone after you switch windows, write FAIL and write down that the focus was lost. This step is UNVERIFIED in the real app.
+    - Known limitation: in a note that has properties, Tab does not reach `+9`. The cause is most likely Obsidian, but it is not proven. See backlog item B14. Do not press Tab in this step.
 13. Open **Settings → Community plugins**.
 14. Turn off **TTRPG Dice**.
 15. Close **Settings**.
