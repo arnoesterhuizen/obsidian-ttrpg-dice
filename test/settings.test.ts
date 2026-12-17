@@ -15,9 +15,12 @@ describe("DEFAULT_SETTINGS", () => {
 		expect(DEFAULT_SETTINGS.notificationSeconds).toBe(5);
 	});
 
-	it("defaults the mobile behaviour to option c and recognition to on (RES-07, PE-02)", () => {
+	it("defaults the mobile behaviour to option c (RES-07)", () => {
 		expect(DEFAULT_SETTINGS.mobileNotificationBehaviour).toBe("newest-in-front");
-		expect(DEFAULT_SETTINGS.enableRecognition).toBe(true);
+	});
+
+	it("holds no recognition switch: recognition is always on (PE-02)", () => {
+		expect(Object.keys(DEFAULT_SETTINGS).sort()).toEqual(["mobileNotificationBehaviour", "notificationSeconds"]);
 	});
 });
 
@@ -39,9 +42,14 @@ describe("mergeSettings", () => {
 	});
 
 	it("drops values of the wrong type", () => {
-		expect(
-			mergeSettings({ notificationSeconds: -4, mobileNotificationBehaviour: "x", enableRecognition: "yes" }),
-		).toEqual(DEFAULT_SETTINGS);
+		expect(mergeSettings({ notificationSeconds: -4, mobileNotificationBehaviour: "x" })).toEqual(DEFAULT_SETTINGS);
+	});
+
+	it("ignores a stored enableRecognition from an older data.json (recognition stays on)", () => {
+		expect(mergeSettings({ notificationSeconds: 9, enableRecognition: false })).toEqual({
+			...DEFAULT_SETTINGS,
+			notificationSeconds: 9,
+		});
 	});
 });
 
@@ -53,44 +61,41 @@ function tab(): { tab: TtrpgDiceSettingTab; settings: TtrpgDiceSettings; save: R
 }
 
 describe("TtrpgDiceSettingTab", () => {
-	it("declares the three controls with sentence case names", () => {
+	it("declares the two controls with sentence case names and no recognition toggle", () => {
 		const { tab: t } = tab();
 		const items = t.getSettingDefinitions() as Array<{ name: string; control: { type: string; key: string; options?: unknown } }>;
 		expect(items.map((i) => [i.name, i.control.type, i.control.key])).toEqual([
-			["Enable formula recognition", "toggle", "enableRecognition"],
 			["Notification duration", "number", "notificationSeconds"],
 			["Mobile notification behaviour", "dropdown", "mobileNotificationBehaviour"],
 		]);
-		expect(items[2]?.control.options).toEqual(MOBILE_BEHAVIOUR_OPTIONS);
+		expect(items[1]?.control.options).toEqual(MOBILE_BEHAVIOUR_OPTIONS);
 	});
 
-	it("reads all three keys", () => {
+	it("reads both keys and nothing else", () => {
 		const { tab: t } = tab();
 		expect(t.getControlValue("notificationSeconds")).toBe(5);
 		expect(t.getControlValue("mobileNotificationBehaviour")).toBe("newest-in-front");
-		expect(t.getControlValue("enableRecognition")).toBe(true);
+		expect(t.getControlValue("enableRecognition")).toBeUndefined();
 		expect(t.getControlValue("other")).toBeUndefined();
 	});
 
-	it("saves valid values and passes the changed key", async () => {
+	it("saves valid values", async () => {
 		const { tab: t, settings, save } = tab();
 		await t.setControlValue("notificationSeconds", 0);
 		await t.setControlValue("mobileNotificationBehaviour", "obsidian-default");
-		await t.setControlValue("enableRecognition", false);
 		expect(settings).toEqual({
 			notificationSeconds: 0,
 			mobileNotificationBehaviour: "obsidian-default",
-			enableRecognition: false,
 		});
-		expect(save.mock.calls).toEqual([["notificationSeconds"], ["mobileNotificationBehaviour"], ["enableRecognition"]]);
+		expect(save).toHaveBeenCalledTimes(2);
 	});
 
-	it("rejects a negative or non-numeric duration, an unknown dropdown key and a non-boolean toggle", async () => {
+	it("rejects a negative or non-numeric duration, an unknown dropdown key and the removed recognition key", async () => {
 		const { tab: t, settings, save } = tab();
 		await t.setControlValue("notificationSeconds", -2);
 		await t.setControlValue("notificationSeconds", "3");
 		await t.setControlValue("mobileNotificationBehaviour", "newest");
-		await t.setControlValue("enableRecognition", "off");
+		await t.setControlValue("enableRecognition", false);
 		await t.setControlValue("unknown", 1);
 		expect(settings).toEqual(DEFAULT_SETTINGS);
 		expect(save).not.toHaveBeenCalled();

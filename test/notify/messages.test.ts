@@ -2,7 +2,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { evaluate } from "../../src/core/evaluate";
 import type { EvalOk } from "../../src/core/types";
-import { EventLog } from "../../src/diagnostics/event-log";
 import { LiveRegion } from "../../src/notify/live-region";
 import { rollMessage, WAITING_MESSAGE } from "../../src/notify/messages";
 import { durationMs, Notifier, shouldHideOlder, type NoticeHandle } from "../../src/notify/notices";
@@ -80,10 +79,8 @@ class FakeNotice implements NoticeHandle {
 
 describe("Notifier", () => {
 	let shown: FakeNotice[];
-	let log: EventLog;
 	beforeEach(() => {
 		shown = [];
-		log = new EventLog();
 	});
 
 	function notifier(mobile: boolean, behaviour: "newest-in-front" | "obsidian-default", seconds = 5): Notifier {
@@ -96,7 +93,6 @@ describe("Notifier", () => {
 				shown.push(notice);
 				return notice;
 			},
-			log,
 		});
 	}
 
@@ -130,7 +126,7 @@ describe("Notifier", () => {
 		expect(shown.map((s) => s.ms)).toEqual([8000, 0]);
 	});
 
-	it("records a failing hide and still shows the new notice (REC-07)", () => {
+	it("isolates a failing hide silently and still shows the new notice (REC-07)", () => {
 		const bad = new Notifier({
 			getSeconds: () => 5,
 			getBehaviour: () => "newest-in-front",
@@ -140,12 +136,10 @@ describe("Notifier", () => {
 				shown.push(notice);
 				return notice;
 			},
-			log,
 		});
 		bad.show("4");
-		bad.show("7");
+		expect(() => bad.show("7")).not.toThrow();
 		expect(shown).toHaveLength(2);
-		expect(log.list()[0]).toMatchObject({ kind: "error", error: "already closed" });
 	});
 
 	it("honours a duration override", () => {

@@ -20,11 +20,11 @@ import type { Extension } from "@codemirror/state";
 import { markAtPosition } from "./state-scan";
 import { isLivePreview, type LivePreviewDeps } from "./context";
 
-export function createLivePreviewClick(deps: LivePreviewDeps, onToken: (name: string) => void): Extension {
+export function createLivePreviewClick(deps: LivePreviewDeps): Extension {
 	return EditorView.domEventObservers({
 		click: (event, view) => {
 			if (event.type !== "click") return;
-			if (!deps.isEnabled() || !isLivePreview(view.state)) return;
+			if (!isLivePreview(view.state)) return;
 			try {
 				// INT-01: a drag-selection that ends on a formula does not roll.
 				if (!view.state.selection.main.empty) return;
@@ -35,11 +35,11 @@ export function createLivePreviewClick(deps: LivePreviewDeps, onToken: (name: st
 				// document listener; do not roll a second time (review finding 2).
 				if (target.closest("[data-ttrpg-roll]")) return;
 				const pos = view.posAtCoords({ x: mouse.clientX, y: mouse.clientY }, false);
-				const mark = markAtPosition(view.state, pos, onToken);
+				const mark = markAtPosition(view.state, pos);
 				if (!mark) return;
-				deps.activate({ kind: mark.span.kind, tray: mark.span.tray }, "live-preview");
-			} catch (caught) {
-				deps.log.pushError("live-preview", "click", caught);
+				deps.activate({ kind: mark.span.kind, tray: mark.span.tray });
+			} catch {
+				// REC-07: a failed click rolls nothing and leaves the editor alone.
 			}
 		},
 	});

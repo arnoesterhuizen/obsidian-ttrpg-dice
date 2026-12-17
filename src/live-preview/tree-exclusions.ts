@@ -7,8 +7,8 @@
 //
 // UNVERIFIED (S2-T8, risk R4): the token names below come from other plugins'
 // sources, not from Obsidian documentation. Obsidian joins token classes with
-// `_` (for example `formatting_formatting-code_inline-code`). The diagnostics
-// modal lists every name this module sees so the real names can be checked.
+// `_` (for example `formatting_formatting-code_inline-code`). Check the real
+// names in a device run; the product has no diagnostics view that lists them.
 //
 // The test is exact or prefix on a whole token, never a substring, because
 // HyperMD appends user text to the name of a hashtag node, so a tag such as

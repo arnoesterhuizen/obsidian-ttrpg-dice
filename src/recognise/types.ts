@@ -17,7 +17,7 @@ export interface Interval {
  */
 export type SpanKind = "roll" | "partial-fill";
 
-/** Which rule produced a span. Used by diagnostics and tests. */
+/** Which rule produced a span. Used by tests. */
 export type RuleId =
 	| "formula"
 	| "attack"

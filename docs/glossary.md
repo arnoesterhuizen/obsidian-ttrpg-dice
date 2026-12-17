@@ -4,9 +4,8 @@ This glossary defines the abbreviations and project terms of the documents in th
 
 ## Terms and abbreviations
 
-- **Accessor**: the function `ttrpgDiagnostics()` that the plugin adds to the app window. It returns a snapshot of the active note (prototype only, desktop).
 - **AND**: capital letters for emphasis in one recorded result. It is not an abbreviation.
-- **API**: application programming interface. In this protocol it means the Obsidian API version that the diagnostics text prints.
+- **API**: application programming interface. In this project it means the Obsidian API that the plugin calls.
 - **ASCII**: the basic character set. The notice dash is the ASCII hyphen U+002D, not an en dash.
 - **ASI**: ability score improvement. It appears in one fixture line of the note.
 - **B1 to B12**: backlog item numbers in `docs/backlog.md`, for example B3 and B12. Revision 15 of the requirements accepts B1 to B5 and B12.
@@ -16,15 +15,12 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **D**: desktop. In a test table, "D" in the Dev column means the test runs on desktop.
 - **D1 to D3, O1 to O10**: decision and open-point numbers of `docs/product-build-plan.md`. The user's answers are in `docs/handover.md`, section "Decisions on the build plan".
 - **DC**: difficulty class. A `DC 13` in the note is a check. It rolls `1d20>=13`.
-- **DIAG**: the diagnostics text. To paste DIAG, run **Show spike diagnostics**, select **Copy diagnostics**, and paste the text.
-- **Diagnostics text**: the text that the command **Show spike diagnostics** shows in a modal.
 - **DevTools**: Developer Tools of the app window. They open with Ctrl+Shift+I on desktop. A tablet has none.
 - **DOM**: document object model, the tree of elements that the app draws.
 - **Dev**: the device column of a test table. Its values are D, T or D,T.
 - **DR**: Dale Reckoning, a calendar. It appears in one no-roll fixture line.
 - **Drawer**: on a tablet, the right sidebar that slides in over the note.
 - **ENV-nn, INT-nn, PE-nn, REC-nn, RES-nn, TBL-nn, TRY-nn**: requirement IDs of `docs/dice-roller-requirements.md`, for example INT-03, PE-01 and PE-07. The prefix names the topic (environment, interaction, progressive enhancement, recognition, result, table, tray).
-- **Event log**: the list of the last 20 events that the plugin keeps. The diagnostics text prints it as "Last 20 events".
 - **Example list**: the list of syntax examples that the tray shows while the tray input has focus (B3). It starts with `d20` and adds complexity step by step.
 - **Expect line**: a line of the test note that starts with `- Expect` and names the formulas that roll or fill, with their ranges.
 - **Fill**: a click on a partial formula such as `DC 8`. A fill rolls nothing and shows the notice `Formula waiting in the tray`.
@@ -35,7 +31,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Hash**: the fixed-length value that `Get-FileHash` computes from a file. A changed file gives a different hash.
 - **ID**: identifier. A test ID is stable and is never reused.
 - **INFERRED**: a label for a statement that follows from the source code or from other results. Nobody has observed it in Obsidian.
-- **JSON**: JavaScript Object Notation. The accessor prints some values as JSON text.
+- **JSON**: JavaScript Object Notation. The plugin stores its settings as JSON.
 - **K1 to K5**: keep or drop lines of the requirements (section 11). K1 and K2 are closed in revision 15.
 - **KB**: kilobyte. It gives the size of the largest note.
 - **Link style**: the colour and underline of a link. A recognised formula shows link style.
@@ -44,8 +40,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **LP**: Live Preview.
 - **M0 to M5**: milestones of `docs/product-build-plan.md`. M0 is the documentation baseline (requirements revision 15).
 - **Mark**: an editor decoration on a recognised formula in Live Preview. It has the classes `ttrpg-roll ttrpg-roll-lp`.
-- **MM:SS**: minutes and seconds. The event log prints times as `HH:MM:SS.mmm`.
-- **Modal**: a window that opens over the app, such as the diagnostics text.
+- **Modal**: a window that opens over the app.
 - **Notice**: the pop-up message that Obsidian shows at the top right (desktop) or top (tablet).
 - **Notice stack**: the vertical column of notices that the product shows on a tablet and a phone (B12). Each notice is visible. The pile of Obsidian is not a notice stack.
 - **NVDA**: NonVisual Desktop Access, a screen reader for Windows.
@@ -56,7 +51,6 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **PDF**: portable document format. T54 exports the note to a PDF.
 - **Pile**: the stack of notices that Obsidian shows on a tablet when several notices are open at the same time.
 - **Post-processor**: the Obsidian hook that the plugin uses to wrap formulas in Reading mode and in rendered tables.
-- **PROTOTYPE-ONLY**: a label in the code for a test aid that the product does not keep.
 - **Qnn**: a question that you answered in `docs/dice-roller-requirements.md` (section 11). The answer is a decision that a test can check. Q23 is where a click puts the formula (the tray, with no focus change). Q36 is the tablet notice pile. Q37 is the touch target. Q38 is the keyboard path in editable lines. Q39 is click and caret in Live Preview. Q41 is the tray text of a penalty.
 - **Reading**: Reading view, the mode of Obsidian that shows the rendered note without editing.
 - **Recogniser**: the plugin code that finds formulas in text.
@@ -80,7 +74,6 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Stutter**: a stall during scrolling on the tablet.
 - **T**: tablet. In a test table, "T" in the Dev column means the test runs on the tablet. A "T" followed by two digits (T01 to T79) is a test ID.
 - **Table-cell path**: the plugin route that handles a formula in a table cell through the post-processor, also in Live Preview.
-- **Tally**: the cumulative count of spans that the plugin keeps since load. It is unreliable on the device. No test depends on it.
 - **Tray**: the tab "Dice tray" in the right sidebar. It holds the formula input and the tray log.
 - **Tray log**: the list of past rolls in the tray. Each entry shows the formula, the result and the calculation lines. It persists across a restart (TRY-02).
 - **Tray input**: the text box in the tray where you type a formula.

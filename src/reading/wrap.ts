@@ -23,8 +23,6 @@ export const SPAN_CLASS = "ttrpg-roll";
 export interface WrapDeps {
 	/** A unique id for one match. */
 	nextId: () => string;
-	/** Called with the tray text and the error when one match fails. */
-	onError: (formula: string, caught: unknown) => void;
 }
 
 /** A counter-backed id generator. */
@@ -109,8 +107,8 @@ export function wrapSpans(map: BlockMap, spans: Span[], deps: WrapDeps): number 
 	for (const span of ordered) {
 		try {
 			if (wrapOne(map, span, deps)) wrapped += 1;
-		} catch (caught) {
-			deps.onError(span.tray, caught);
+		} catch {
+			// REC-07: one match that fails is skipped; the others are still wrapped.
 		}
 	}
 	return wrapped;

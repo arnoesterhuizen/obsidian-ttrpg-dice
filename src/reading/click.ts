@@ -3,17 +3,16 @@
 // Requirement IDs: INT-01 (a click on the text rolls; a drag that selects text
 // does not; a link is never rolled), INT-03 (Enter or Space on a focused span
 // rolls like a click; Reading mode and table widgets, Q38 option a), RES-01
-// (activation never focuses the tray: this file calls no focus()), PE-02.
+// (activation never focuses the tray: this file calls no focus()).
 //
 // One delegated listener per document, not one per span. Live Preview marks
 // carry no `data-ttrpg-roll`, so this handler never sees them (they have their
 // own observer in `live-preview/click.ts`). `event.type` and `closest` are
 // used, never `instanceof MouseEvent`, for pop-out windows (S2 Q1).
 
-import type { EventPath } from "../diagnostics/event-log";
 import type { RollRequest } from "../roll/roll-service";
 
-export type ActivateFn = (request: RollRequest, path: EventPath) => void;
+export type ActivateFn = (request: RollRequest) => void;
 
 const SPAN_SELECTOR = "[data-ttrpg-roll]";
 
@@ -40,10 +39,6 @@ export function requestFromSpan(el: HTMLElement): RollRequest | null {
 	return { kind, tray };
 }
 
-export function pathOf(el: HTMLElement): EventPath {
-	return el.closest("td, th") ? "post-processor-cell" : "reading";
-}
-
 function selectionIsRange(el: HTMLElement): boolean {
 	const win = el.ownerDocument.defaultView;
 	const selection = win?.getSelection();
@@ -59,7 +54,7 @@ export function handleClick(evt: Event, activate: ActivateFn): boolean {
 	if (selectionIsRange(span)) return false;
 	const request = requestFromSpan(span);
 	if (!request) return false;
-	activate(request, pathOf(span));
+	activate(request);
 	return true;
 }
 
@@ -75,6 +70,6 @@ export function handleKeydown(evt: Event, activate: ActivateFn): boolean {
 	if (!request) return false;
 	// Space would scroll the page; Enter would follow nothing but stay quiet.
 	key.preventDefault();
-	activate(request, pathOf(span));
+	activate(request);
 	return true;
 }

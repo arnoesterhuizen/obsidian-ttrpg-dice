@@ -2,8 +2,7 @@
 //
 // Requirement IDs: ENV-01, REC-11, PE-05 (frontmatter), PE-01, REC-07.
 //
-// UNVERIFIED (S2-T8): token names; see tree-exclusions.ts. Every node name
-// seen is reported to `onTokenName` so the diagnostics modal can list them.
+// UNVERIFIED (S2-T8): token names; see tree-exclusions.ts.
 
 import { syntaxTree } from "@codemirror/language";
 import type { EditorState, Text } from "@codemirror/state";
@@ -11,8 +10,6 @@ import { frontmatterEnd } from "../recognise/mask";
 import type { Interval } from "../recognise/types";
 import { markAt, scanLine, type LineMark } from "./line-scan";
 import { excludedIntervals, type TreeNode } from "./tree-exclusions";
-
-export type TokenSink = (name: string) => void;
 
 /** How many top lines are read to find the end of a frontmatter block. */
 const FRONTMATTER_SCAN_LINES = 400;
@@ -30,44 +27,36 @@ export function frontmatterLastLine(doc: Text): number {
 }
 
 /** Tree contexts in `[from, to)` that must not be clickable. */
-export function treeExclusions(state: EditorState, from: number, to: number, onToken?: TokenSink): Interval[] {
+export function treeExclusions(state: EditorState, from: number, to: number): Interval[] {
 	const nodes: TreeNode[] = [];
 	syntaxTree(state).iterate({
 		from,
 		to,
 		enter: (node) => {
 			nodes.push({ name: node.name, from: node.from, to: node.to });
-			onToken?.(node.name);
 		},
 	});
 	return excludedIntervals(nodes);
 }
 
 /** Marks of one line, or none inside the frontmatter block. */
-export function marksForLine(
-	state: EditorState,
-	lineNumber: number,
-	frontmatterLast: number,
-	onToken?: TokenSink,
-): LineMark[] {
+export function marksForLine(state: EditorState, lineNumber: number, frontmatterLast: number): LineMark[] {
 	const line = state.doc.line(lineNumber);
 	if (lineNumber <= frontmatterLast) return [];
 	if (!/\d/.test(line.text)) return [];
-	const excluded = treeExclusions(state, line.from, line.to, onToken);
+	const excluded = treeExclusions(state, line.from, line.to);
 	return scanLine(line.text, line.from, excluded);
 }
 
 /**
  * Marks for every line in the given ranges, in document order. One line that
- * throws is reported to `onError` and skipped; later lines are still marked
- * (REC-07). `scan` is injectable for tests.
+ * throws is skipped silently; later lines are still marked (REC-07). `scan`
+ * is injectable for tests.
  */
 export function marksForRanges(
 	state: EditorState,
 	ranges: ReadonlyArray<{ from: number; to: number }>,
 	frontmatterLast: number,
-	onToken: TokenSink | undefined,
-	onError: (lineNumber: number, caught: unknown) => void,
 	scan: typeof marksForLine = marksForLine,
 ): LineMark[] {
 	const out: LineMark[] = [];
@@ -79,9 +68,9 @@ export function marksForRanges(
 			if (line.number > lastLine) {
 				lastLine = line.number;
 				try {
-					out.push(...scan(state, line.number, frontmatterLast, onToken));
-				} catch (caught) {
-					onError(line.number, caught);
+					out.push(...scan(state, line.number, frontmatterLast));
+				} catch {
+					// REC-07: this line stays plain; the next line is still marked.
 				}
 			}
 			pos = line.to + 1;
@@ -91,8 +80,8 @@ export function marksForRanges(
 }
 
 /** The mark under a document position, or null (click and command). */
-export function markAtPosition(state: EditorState, pos: number, onToken?: TokenSink): LineMark | null {
+export function markAtPosition(state: EditorState, pos: number): LineMark | null {
 	if (pos < 0 || pos > state.doc.length) return null;
 	const line = state.doc.lineAt(pos);
-	return markAt(marksForLine(state, line.number, frontmatterLastLine(state.doc), onToken), pos);
+	return markAt(marksForLine(state, line.number, frontmatterLastLine(state.doc)), pos);
 }

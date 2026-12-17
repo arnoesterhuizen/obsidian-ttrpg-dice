@@ -1,7 +1,6 @@
 // Settings tab, declared with Obsidian's declarative settings API (1.13.0+).
 //
-// Requirement IDs: RES-07 (notification duration, Q36 mobile behaviour),
-// PE-02 (enable formula recognition).
+// Requirement IDs: RES-07 (notification duration, Q36 mobile behaviour).
 
 import { App, PluginSettingTab, SettingDefinitionItem } from "obsidian";
 import type TtrpgDicePlugin from "../main";
@@ -21,15 +20,6 @@ export class TtrpgDiceSettingTab extends PluginSettingTab {
 
 	override getSettingDefinitions(): SettingDefinitionItem[] {
 		return [
-			{
-				name: "Enable formula recognition",
-				desc: "Turn off to leave every note as plain text. Reopen a note after turning it on again.",
-				aliases: ["recognition", "inert", "disable"],
-				control: {
-					type: "toggle",
-					key: "enableRecognition",
-				},
-			},
 			{
 				name: "Notification duration",
 				desc: "Seconds a result notice stays visible. Set 0 to keep it until you click it.",
@@ -62,8 +52,6 @@ export class TtrpgDiceSettingTab extends PluginSettingTab {
 				return this.plugin.settings.notificationSeconds;
 			case "mobileNotificationBehaviour":
 				return this.plugin.settings.mobileNotificationBehaviour;
-			case "enableRecognition":
-				return this.plugin.settings.enableRecognition;
 			default:
 				return undefined;
 		}
@@ -78,12 +66,9 @@ export class TtrpgDiceSettingTab extends PluginSettingTab {
 		} else if (key === "mobileNotificationBehaviour") {
 			if (!isMobileBehaviour(value)) return;
 			settings.mobileNotificationBehaviour = value;
-		} else if (key === "enableRecognition") {
-			if (typeof value !== "boolean") return;
-			settings.enableRecognition = value;
 		} else {
 			return;
 		}
-		await this.plugin.saveSettings(key);
+		await this.plugin.saveSettings();
 	}
 }

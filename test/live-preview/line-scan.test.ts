@@ -137,13 +137,11 @@ describe("tree exclusions", () => {
 describe("marksForRanges (REC-07)", () => {
 	it("skips a line that throws and still marks later lines", () => {
 		const state = EditorState.create({ doc: "Deals 1d6\nBoom 2d6\nDeals 3d8" });
-		const errors: number[] = [];
-		const scan: typeof marksForLine = (s, n, last, tok) => {
+		const scan: typeof marksForLine = (s, n, last) => {
 			if (n === 2) throw new Error("bad line");
-			return marksForLine(s, n, last, tok);
+			return marksForLine(s, n, last);
 		};
-		const marks = marksForRanges(state, [{ from: 0, to: state.doc.length }], 0, undefined, (n) => errors.push(n), scan);
-		expect(errors).toEqual([2]);
+		const marks = marksForRanges(state, [{ from: 0, to: state.doc.length }], 0, scan);
 		expect(marks.map((m) => state.doc.sliceString(m.from, m.to))).toEqual(["1d6", "3d8"]);
 	});
 });

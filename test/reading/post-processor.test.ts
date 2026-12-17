@@ -1,7 +1,6 @@
 // Reading mode post-processor (ENV-01, PE-01, PE-02, PE-04, REC-07, REC-11,
 // TBL-01, Q30, Q33, RES-05, INT-03).
 import { describe, expect, it } from "vitest";
-import { EventLog } from "../../src/diagnostics/event-log";
 import { processElement, type ReadingDeps } from "../../src/reading/post-processor";
 import { createIdGenerator } from "../../src/reading/wrap";
 import { domFrom } from "../helpers/dom";
@@ -9,7 +8,7 @@ import { domFrom } from "../helpers/dom";
 const make = domFrom;
 
 function deps(overrides: Partial<ReadingDeps> = {}): ReadingDeps {
-	return { isEnabled: () => true, log: new EventLog(), nextId: createIdGenerator(), ...overrides };
+	return { nextId: createIdGenerator(), ...overrides };
 }
 
 /** The visible text of every wrapped group, one entry per match id. */
@@ -130,10 +129,10 @@ describe("processElement: idempotence and inertness", () => {
 		expect(el.innerHTML).toBe(html);
 	});
 
-	it("does nothing while recognition is off (PE-02)", () => {
+	it("always recognises: the plugin has no recognition switch (PE-02)", () => {
 		const el = make("<p>Deals 2d6 damage.</p>");
-		expect(processElement(el, deps({ isEnabled: () => false }))).toBe(0);
-		expect(el.querySelector(".ttrpg-roll")).toBeNull();
+		expect(processElement(el, deps())).toBe(1);
+		expect(el.querySelector(".ttrpg-roll")).not.toBeNull();
 	});
 
 	it("skips blocks with no digit", () => {
@@ -143,8 +142,7 @@ describe("processElement: idempotence and inertness", () => {
 });
 
 describe("processElement: one bad formula never breaks the others (REC-07)", () => {
-	it("records the error and still wraps the later matches", () => {
-		const log = new EventLog();
+	it("isolates the error silently and still wraps the later matches", () => {
 		let calls = 0;
 		const nextId = (): string => {
 			calls += 1;
@@ -152,9 +150,7 @@ describe("processElement: one bad formula never breaks the others (REC-07)", () 
 			if (calls === 1) throw new Error("boom");
 			return `r${calls}`;
 		};
-		const { el } = run("<p>1d4 then 2d6 then 3d8</p>", { isEnabled: () => true, log, nextId });
+		const { el } = run("<p>1d4 then 2d6 then 3d8</p>", { nextId });
 		expect(groups(el)).toEqual(["1d4", "2d6"]);
-		expect(log.list()).toHaveLength(1);
-		expect(log.list()[0]).toMatchObject({ kind: "error", path: "reading", formula: "3d8", error: "boom" });
 	});
 });

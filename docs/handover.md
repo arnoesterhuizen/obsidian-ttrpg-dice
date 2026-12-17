@@ -5,9 +5,9 @@ This note is for the next agent or person who picks up the work. It records the 
 ## State
 
 - Repository: `obsidian-ttrpg-dice`, plugin id `ttrpg-dice`, name "TTRPG Dice", licence AGPL-3.0. It replaces the frozen plugin `dice-roller-lite` (folder `c:\Users\arnoe\GitHub\dice-roller`). Do not copy code from `dice-roller-lite`.
-- Branch `spike/prototype` holds four commits on top of the scaffold on `main` (`306face`): `db3db6f` prototype code and tests, `624a32b` corpus and build script, `65cf672` test protocol, test note and glossary, `1b845e8` requirements, backlog and agent rules. Nothing is pushed. `main` is not merged. A fast-forward merge is possible.
+- Branch `spike/prototype` holds four commits on top of the scaffold on `main` (`306face`): `db3db6f` prototype code and tests, `624a32b` corpus and build script, `65cf672` test protocol, test note and glossary, `1b845e8` requirements, backlog and agent rules. Nothing is pushed. `main` was fast-forwarded to `spike/prototype` and the tag `spike-final` marks the last spike commit.
 - Untracked on purpose: `.agents/` (spike and review reports) and the throwaway parts of `spikes/` (spike evaluator, prefilter script and results, configs).
-- `npm test` (396 tests), `npm run lint` and `npm run build` pass.
+- `npm test` (339 tests), `npm run lint` and `npm run build` pass. The spike branch history before the cleanup is tagged `spike-final`.
 
 ## What the spike proved
 
@@ -44,8 +44,8 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
 ## Next steps
 
 1. Done 2026-12-17: task 1 of section 10 of the build plan, M0, the documentation baseline. Requirements revision 15 holds B1 to B5, B12, TRY-02 and TRY-03 as user-requested, and the decisions above. `AGENTS.md`, `CONTRIBUTING.md` and `README.md` name revision 15. A separate reviewer checks the edit, and the user reviews the working tree before the commit.
-2. Next, task 2 (M1): the merge and the removal of the spike-only code, as D1 and D2 decide.
-3. Then task 3 (M2): the vertical notice stack (B12), test-first.
+2. Done: task 2 (M1), the merge and the removal of the spike-only code, as D1 and D2 decide. The plugin has no diagnostics modal, no console accessor, no tally, no event log and no setting **Enable formula recognition**. Recognition is always on. The test count fell from 396 to 339. The span-count test moved to `test/recognise/test-note-counts.test.ts`. Manual test T49 (parts A and B) is still to do by hand, without the setting steps.
+3. Next, task 3 (M2): the vertical notice stack (B12), test-first.
 4. Done 2026-12-17: the three stale device tests S47-11, S47-17 and S47-18 are closed in the requirements.
 
 ## Lessons for the next agent

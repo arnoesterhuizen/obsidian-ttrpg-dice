@@ -7,10 +7,9 @@
 // hide never breaks the next notice).
 //
 // UNVERIFIED on a device: the mobile pile and `hide()` on a closed notice
-// (S47-12, S47-13). `hide()` is wrapped so a throw is recorded, not raised.
+// (S47-12, S47-13). A throw is isolated silently: no error record (O5).
 
 import { Notice, Platform } from "obsidian";
-import type { EventLog } from "../diagnostics/event-log";
 import type { MobileNotificationBehaviour } from "../settings";
 
 /** The part of a notice the plugin uses; lets tests pass a stand-in. */
@@ -41,7 +40,6 @@ export interface NotifierDeps {
 	getBehaviour: () => MobileNotificationBehaviour;
 	isMobile: () => boolean;
 	create: NoticeFactory;
-	log: EventLog;
 }
 
 /** Keeps handles of notices still showing so option c can hide them. */
@@ -60,12 +58,12 @@ export class Notifier {
 			// A timed notice leaves on its own and `hide()` on it is harmless, so
 			// keep only the newest handles instead of tracking timers.
 			if (this.showing.length > MAX_TRACKED) this.showing.splice(0, this.showing.length - MAX_TRACKED);
-		} catch (caught) {
-			this.deps.log.pushError("plugin", message, caught);
+		} catch {
+			// REC-07: a notice that cannot be shown is dropped. The roll stands.
 		}
 	}
 
-	/** Number of handles still tracked (for tests and diagnostics). */
+	/** Number of handles still tracked (for tests). */
 	get trackedCount(): number {
 		return this.showing.length;
 	}
@@ -76,8 +74,8 @@ export class Notifier {
 		for (const handle of older) {
 			try {
 				handle.hide();
-			} catch (caught) {
-				this.deps.log.pushError("plugin", "hide notice", caught);
+			} catch {
+				// REC-07: a notice that is already closed is skipped.
 			}
 		}
 	}

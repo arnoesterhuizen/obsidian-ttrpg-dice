@@ -1,8 +1,7 @@
 // Plugin settings.
 //
-// Requirement IDs: RES-07 (notification duration; Q36 mobile behaviour),
-// PE-02 (the master toggle makes the plugin inert, which supports PE-01
-// testing).
+// Requirement IDs: RES-07 (notification duration; Q36 mobile behaviour).
+// Recognition has no setting: Obsidian's own plugin switch turns it off (PE-02).
 //
 // Pure module: no Obsidian imports.
 
@@ -18,14 +17,11 @@ export interface TtrpgDiceSettings {
 	notificationSeconds: number;
 	/** RES-07, Q36. */
 	mobileNotificationBehaviour: MobileNotificationBehaviour;
-	/** PE-02: off means no spans, no marks, no clicks. */
-	enableRecognition: boolean;
 }
 
 export const DEFAULT_SETTINGS: TtrpgDiceSettings = {
 	notificationSeconds: 5,
 	mobileNotificationBehaviour: "newest-in-front",
-	enableRecognition: true,
 };
 
 export const MOBILE_BEHAVIOUR_OPTIONS: Record<MobileNotificationBehaviour, string> = {
@@ -56,9 +52,6 @@ export function mergeSettings(stored: unknown): TtrpgDiceSettings {
 	if (seconds !== null) merged.notificationSeconds = seconds;
 	if (isMobileBehaviour(data["mobileNotificationBehaviour"])) {
 		merged.mobileNotificationBehaviour = data["mobileNotificationBehaviour"];
-	}
-	if (typeof data["enableRecognition"] === "boolean") {
-		merged.enableRecognition = data["enableRecognition"];
 	}
 	return merged;
 }
