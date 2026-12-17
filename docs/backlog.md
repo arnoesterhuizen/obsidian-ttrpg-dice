@@ -4,7 +4,7 @@ Items captured during manual testing. Each item names the requirement it touches
 
 ## Status (revision 15)
 
-The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements revision 15 records them. B12 is built and waits for the device test (T80, [how-to guide](how-to/test-notice-stack-on-tablet.md)). B1 to B5 are not built.
+The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements revision 15 records them. The user then withdrew B12 on the same day (see the table). B1 to B5 are not built.
 
 | # | Status | Requirement text in revision 15 |
 |---|---|---|
@@ -13,7 +13,7 @@ The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements r
 | B3 | Accepted, not built | TRY-01 (progressive example list, decision O3) |
 | B4 | Accepted, not built | TRY-03 (label [USER]) |
 | B5 | Accepted, not built | TRY-01 (clear the input only after a successful typed roll, decision O2) |
-| B12 | Built, awaiting device test (T80) | RES-01, RES-07 (vertical notice stack) |
+| B12 | Withdrawn by the user, 2026-12-17 | None. Obsidian's own notice is used on every platform. |
 
 Source of every item: the user, during manual testing of the spike prototype (2026-12-15), unless stated otherwise.
 
@@ -31,7 +31,7 @@ Source of every item: the user, during manual testing of the spike prototype (20
 
 | # | Item | Touches | Notes |
 |---|---|---|---|
-| B12 | Plugin-owned vertical notice stack on tablet and phone. Your words (Q36, revised 2026-12-17): "I'd prefer neither option, instead having notices stack vertically similar to how it happens in the desktop, instead of stacking in the Z-index." On a tablet and a phone, notices stack vertically like the desktop stack. Each notice is visible, and none hides another. | RES-01, RES-07, Q36 (revised 2026-12-17) | Evidence from the tablet tests of 2026-12-17. T68 (option c, newest in front): one notice shows, and no edge of an older notice is visible. T70 (option a, Obsidian default): the oldest notice is in front, and about 10 percent of the newer notices is visible at the bottom. Neither option shows every notice in full. The user decided on 2026-12-17 that the stack may sit where Obsidian shows its own notices, so it may cover the sidebar toggle button (Q42, answered). The setting **Mobile notification behaviour** is removed as part of B12 (user, Q43, 2026-12-17). "Plugin-owned" is INFERRED: Obsidian draws its own mobile notices as a pile, so a vertical stack needs the plugin to draw it. Built: on a tablet and a phone the plugin draws its own vertical column (`src/notify/notice-stack.ts`, styles in `styles.css`). Desktop keeps Obsidian's notice. A tap dismisses a notice. Duration 0 keeps it until tapped. The setting **Mobile notification behaviour** is removed. Unit tests pass in a simulated page. Touch, layering and appearance on the tablet are UNVERIFIED until T80 passes. |
+| B12 | WITHDRAWN by the user on 2026-12-17. The item asked for a plugin-owned vertical notice stack on a tablet and a phone (Q36, revised the same day). | None (was RES-01, RES-07, Q36) | Reason: the user keeps Obsidian's own notices on every platform, because this lowers the attack surface and the maintenance surface. Principle: the user prefers Obsidian's native features. Their own requirements apply only where no native feature exists. The user accepts the pile of Obsidian's notices on a tablet and a phone. History: the tablet tests of 2026-12-17 (T68, option c; T70, option a) showed that Obsidian's pile hides most of every notice but one. The plugin code for the stack, its styles and its tests are removed. The setting **Mobile notification behaviour** stays removed (Q43). Q42 (the stack may cover the sidebar toggle button) no longer applies. |
 
 ## Removed in the review of 2026-12-17
 

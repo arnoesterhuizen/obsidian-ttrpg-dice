@@ -1,13 +1,12 @@
 // Result notices.
 //
-// Requirement IDs: RES-01 (the result is shown at once; on a tablet and a
-// phone every notice stays visible), RES-03 (total and outcome only), RES-07
-// (duration from the setting, 0 persists until clicked), B12 and Q36 revised
-// (desktop uses Obsidian's own notice and stacks as it does; mobile uses the
-// plugin-owned vertical stack), REC-07 (a failing notice never breaks the roll).
+// Requirement IDs: RES-01 (the result is shown at once), RES-03 (total and
+// outcome only), RES-07 (duration from the setting, 0 persists until clicked),
+// Q36 as revised on 2026-12-17 (every platform uses Obsidian's own notice; the
+// mobile pile is accepted, B12 withdrawn), REC-07 (a failing notice never breaks
+// the roll).
 //
-// UNVERIFIED on a device: the mobile stack (see notice-stack.ts). A throw is
-// isolated silently: no error record (O5).
+// A throw is isolated silently: no error record (O5).
 
 import { Notice, Platform } from "obsidian";
 
@@ -26,11 +25,8 @@ export function durationMs(seconds: number): number {
 
 export interface NotifierDeps {
 	getSeconds: () => number;
-	isMobile: () => boolean;
-	/** Obsidian's notice, used on desktop (Q15b). */
-	createNative: NoticeFactory;
-	/** The plugin-owned vertical stack, used on mobile (B12). */
-	createStacked: NoticeFactory;
+	/** Obsidian's notice, used on every platform. */
+	create: NoticeFactory;
 }
 
 export class Notifier {
@@ -40,8 +36,7 @@ export class Notifier {
 	show(message: string, durationOverrideMs?: number): void {
 		try {
 			const ms = durationOverrideMs ?? durationMs(this.deps.getSeconds());
-			const create = this.deps.isMobile() ? this.deps.createStacked : this.deps.createNative;
-			create(message, ms);
+			this.deps.create(message, ms);
 		} catch {
 			// REC-07: a notice that cannot be shown is dropped. The roll stands.
 		}

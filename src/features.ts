@@ -9,14 +9,13 @@
 // `plugin.register`, so unload is safe. Command ids are stable: `open-dice-tray`,
 // `roll-formula-at-cursor`.
 
-import { MarkdownView, Platform } from "obsidian";
+import { MarkdownView } from "obsidian";
 import type TtrpgDicePlugin from "./main";
 import { activateSpan, type ActivateDeps } from "./interaction/activate";
 import { createLivePreviewExtension } from "./live-preview/extension";
 import { ViewRegistry, type LivePreviewDeps } from "./live-preview/context";
 import { ROLL_AT_CURSOR_ID, rollAtCursor } from "./live-preview/roll-at-cursor";
 import { LiveRegion } from "./notify/live-region";
-import { NoticeStack } from "./notify/notice-stack";
 import { createNotice, Notifier } from "./notify/notices";
 import { handleClick, handleKeydown, type ActivateFn } from "./reading/click";
 import { createPostProcessor, POST_PROCESSOR_ORDER } from "./reading/post-processor";
@@ -30,14 +29,9 @@ import { TRAY_VIEW_TYPE, TrayView } from "./ui/tray-view";
 export function registerFeatures(plugin: TtrpgDicePlugin): void {
 	const { app } = plugin;
 	const liveRegion = new LiveRegion();
-	// B12: Obsidian's notice on desktop, the plugin-owned vertical stack on mobile.
-	const noticeStack = new NoticeStack(activeDocument);
-	plugin.register(() => noticeStack.detach());
 	const notifier = new Notifier({
 		getSeconds: () => plugin.settings.notificationSeconds,
-		isMobile: () => Platform.isMobile,
-		createNative: createNotice,
-		createStacked: (message, ms) => noticeStack.show(message, ms),
+		create: createNotice,
 	});
 
 	const deps: ActivateDeps = {

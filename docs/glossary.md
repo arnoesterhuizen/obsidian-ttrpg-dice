@@ -42,14 +42,13 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Mark**: an editor decoration on a recognised formula in Live Preview. It has the classes `ttrpg-roll ttrpg-roll-lp`.
 - **Modal**: a window that opens over the app.
 - **Notice**: the pop-up message that Obsidian shows at the top right (desktop) or top (tablet).
-- **Notice stack**: the vertical column of notices that the product shows on a tablet and a phone (B12). Each notice is visible. The pile of Obsidian is not a notice stack.
 - **NVDA**: NonVisual Desktop Access, a screen reader for Windows.
 - **Old test ID**: an ID of the first protocol, such as S1-A1, S2-T1 or S47-12. Part 6.2 maps each one to a new ID.
 - **Optional**: a test outside the run order. Do it only if the reason in its row applies to you.
 - **Partial fill**: a formula that lacks a value, such as `DC 8`. A click puts it in the tray and rolls nothing.
 - **Path**: the way the plugin found a formula. The values are `reading`, `live-preview` and `post-processor-cell`.
 - **PDF**: portable document format. T54 exports the note to a PDF.
-- **Pile**: the stack of notices that Obsidian shows on a tablet when several notices are open at the same time.
+- **Pile**: the stack of notices that Obsidian shows on a tablet or a phone when several notices are open at the same time. The user accepts the pile (B12 withdrawn).
 - **Post-processor**: the Obsidian hook that the plugin uses to wrap formulas in Reading mode and in rendered tables.
 - **Qnn**: a question that you answered in `docs/dice-roller-requirements.md` (section 11). The answer is a decision that a test can check. Q23 is where a click puts the formula (the tray, with no focus change). Q36 is the tablet notice pile. Q37 is the touch target. Q38 is the keyboard path in editable lines. Q39 is click and caret in Live Preview. Q41 is the tray text of a penalty.
 - **Reading**: Reading view, the mode of Obsidian that shows the rendered note without editing.

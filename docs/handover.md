@@ -7,7 +7,7 @@ This note is for the next agent or person who picks up the work. It records the 
 - Repository: `obsidian-ttrpg-dice`, plugin id `ttrpg-dice`, name "TTRPG Dice", licence AGPL-3.0. It replaces the frozen plugin `dice-roller-lite` (folder `c:\Users\arnoe\GitHub\dice-roller`). Do not copy code from `dice-roller-lite`.
 - Branch `spike/prototype` holds four commits on top of the scaffold on `main` (`306face`): `db3db6f` prototype code and tests, `624a32b` corpus and build script, `65cf672` test protocol, test note and glossary, `1b845e8` requirements, backlog and agent rules. Nothing is pushed. `main` was fast-forwarded to `spike/prototype` and the tag `spike-final` marks the last spike commit.
 - Untracked on purpose: `.agents/` (spike and review reports) and the throwaway parts of `spikes/` (spike evaluator, prefilter script and results, configs).
-- `npm test` (339 tests), `npm run lint` and `npm run build` pass. The spike branch history before the cleanup is tagged `spike-final`.
+- `npm test` (335 tests), `npm run lint` and `npm run build` pass. The spike branch history before the cleanup is tagged `spike-final`.
 
 ## What the spike proved
 
@@ -19,8 +19,9 @@ This note is for the next agent or person who picks up the work. It records the 
 
 ## Decisions to keep
 
-- No user question is open in the requirements. Q41 (`1d20-N+` for a penalty), Q42 (the notice stack may cover the sidebar toggle button, because a swipe opens the sidebar) and Q43 (remove the setting **Mobile notification behaviour**) are closed.
-- Q36 (revised): on a tablet and a phone, notices stack vertically like the desktop stack. Obsidian's own mobile pile does not meet this. Backlog B12 holds the work. It is built and awaits the device test T80.
+- No user question is open in the requirements. Q41 (`1d20-N+` for a penalty) and Q43 (remove the setting **Mobile notification behaviour**) are closed. Q42 (the notice stack may cover the sidebar toggle button) is moot, because B12 is withdrawn.
+- Q36 (revised again, 2026-12-17): the plugin uses Obsidian's own notice on every platform. The user accepts the pile of Obsidian's notices on a tablet and a phone. Backlog B12 (a plugin-owned vertical stack) is withdrawn.
+- Principle (the user, 2026-12-17): use Obsidian's native features. The user's own requirements apply only where no native feature exists. The reason is a smaller attack surface and a smaller maintenance surface.
 
 ## Product build plan
 
@@ -45,7 +46,7 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
 
 1. Done 2026-12-17: task 1 of section 10 of the build plan, M0, the documentation baseline. Requirements revision 15 holds B1 to B5, B12, TRY-02 and TRY-03 as user-requested, and the decisions above. `AGENTS.md`, `CONTRIBUTING.md` and `README.md` name revision 15. A separate reviewer checks the edit, and the user reviews the working tree before the commit.
 2. Done: task 2 (M1), the merge and the removal of the spike-only code, as D1 and D2 decide. The plugin has no diagnostics modal, no console accessor, no tally, no event log and no setting **Enable formula recognition**. Recognition is always on. The test count fell from 396 to 339. The span-count test moved to `test/recognise/test-note-counts.test.ts`. Manual test T49 (parts A and B) is still to do by hand, without the setting steps.
-3. Done: task 3 (M2), the vertical notice stack (B12), test-first. On a tablet and a phone the plugin draws its own column (`src/notify/notice-stack.ts`). Desktop keeps Obsidian's notice. The setting **Mobile notification behaviour** is removed (Q43). Status: built, awaiting the device test T80. Run [the how-to guide](how-to/test-notice-stack-on-tablet.md) on the tablet. Touch, layering and appearance are UNVERIFIED until then.
+3. Closed: task 3 (M2), the vertical notice stack (B12). The user withdrew B12 on 2026-12-17. The plugin code, styles, tests and the tablet how-to guide for the stack are removed. Every platform uses Obsidian's notice. The setting **Mobile notification behaviour** stays removed (Q43). No device test T80 is needed. Next: task 4 (M3), the tray items B1 to B5.
 4. Done 2026-12-17: the three stale device tests S47-11, S47-17 and S47-18 are closed in the requirements.
 
 ## Lessons for the next agent

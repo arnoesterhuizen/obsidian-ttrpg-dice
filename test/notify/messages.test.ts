@@ -1,4 +1,4 @@
-// Notice text (RES-03, Q31) and notice behaviour (RES-01, RES-07, Q36 revised).
+// Notice text (RES-03, Q31) and notice behaviour (RES-01, RES-07, Q36 as revised on 2026-12-17: Obsidian's own notices).
 import { beforeEach, describe, expect, it } from "vitest";
 import { evaluate } from "../../src/core/evaluate";
 import type { EvalOk } from "../../src/core/types";
@@ -66,66 +66,42 @@ class FakeNotice implements NoticeHandle {
 	}
 }
 
-describe("Notifier (B12)", () => {
-	let native: FakeNotice[];
-	let stacked: FakeNotice[];
+describe("Notifier (RES-01, RES-07)", () => {
+	let shown: FakeNotice[];
 	beforeEach(() => {
-		native = [];
-		stacked = [];
+		shown = [];
 	});
 
-	function notifier(mobile: boolean, seconds = 5): Notifier {
+	function notifier(seconds = 5): Notifier {
 		return new Notifier({
 			getSeconds: () => seconds,
-			isMobile: () => mobile,
-			createNative: (message, ms) => {
+			create: (message, ms) => {
 				const notice = new FakeNotice(message, ms);
-				native.push(notice);
-				return notice;
-			},
-			createStacked: (message, ms) => {
-				const notice = new FakeNotice(message, ms);
-				stacked.push(notice);
+				shown.push(notice);
 				return notice;
 			},
 		});
 	}
 
-	it("uses Obsidian's notice on desktop and never hides an older one (Q15b)", () => {
-		const n = notifier(false);
+	it("uses Obsidian's notice on every platform and never hides an older one", () => {
+		const n = notifier();
 		n.show("4");
 		n.show("7");
 		n.show("12");
-		expect(native.map((s) => s.message)).toEqual(["4", "7", "12"]);
-		expect(native.map((s) => s.hidden)).toEqual([false, false, false]);
-		expect(stacked).toHaveLength(0);
-	});
-
-	it("uses the plugin stack on mobile and never hides an older notice (RES-01)", () => {
-		const n = notifier(true);
-		n.show("4");
-		n.show("7");
-		n.show("12");
-		expect(stacked.map((s) => s.message)).toEqual(["4", "7", "12"]);
-		expect(stacked.map((s) => s.hidden)).toEqual([false, false, false]);
-		expect(native).toHaveLength(0);
+		expect(shown.map((s) => s.message)).toEqual(["4", "7", "12"]);
+		expect(shown.map((s) => s.hidden)).toEqual([false, false, false]);
 	});
 
 	it("passes the duration from the setting, and 0 to persist", () => {
-		notifier(false, 8).show("4");
-		notifier(true, 0).show("5");
-		expect(native[0]?.ms).toBe(8000);
-		expect(stacked[0]?.ms).toBe(0);
+		notifier(8).show("4");
+		notifier(0).show("5");
+		expect(shown.map((s) => s.ms)).toEqual([8000, 0]);
 	});
 
 	it("isolates a failing factory silently (REC-07)", () => {
 		const bad = new Notifier({
 			getSeconds: () => 5,
-			isMobile: () => true,
-			createNative: () => {
-				throw new Error("no");
-			},
-			createStacked: () => {
+			create: () => {
 				throw new Error("no");
 			},
 		});
@@ -133,10 +109,8 @@ describe("Notifier (B12)", () => {
 	});
 
 	it("honours a duration override", () => {
-		notifier(false).show("note", 1500);
-		notifier(true).show("note", 2500);
-		expect(native[0]?.ms).toBe(1500);
-		expect(stacked[0]?.ms).toBe(2500);
+		notifier().show("note", 1500);
+		expect(shown[0]?.ms).toBe(1500);
 	});
 });
 

@@ -6,12 +6,14 @@ Labels: VERIFIED means I read it from a file or a command output in this investi
 
 This investigation was read-only. I ran `npm test` (it passed, 396 tests) and `git` read commands. I wrote only this file.
 
+Update of 2026-12-17: the user withdrew B12 (the plugin-owned vertical notice stack). The plugin uses Obsidian's own notice on every platform, and the user accepts the mobile pile. Principle: the user prefers Obsidian's native features, and their own requirements apply only where no native feature exists. Every text below that asks for the stack (B12, M2, T80, U-01) is history. Milestone M2 is closed with no work. The sections are kept so that the record stays whole.
+
 ## 1. Summary
 
-1. The prototype is close to a product. It meets every requirement except two: B12 (the vertical notice stack on a tablet and a phone) and the backlog tray items B1 to B5. [VERIFIED by the spike ledger and the source]
+1. The prototype is close to a product. It meets every requirement except the backlog tray items B1 to B5. (When written, B12 was a second gap. The user withdrew B12.) [VERIFIED by the spike ledger and the source]
 2. All 63 active spike tests passed on a desktop and a tablet. No other requirement failed on a device. [VERIFIED, `docs/spike-testing.md`, Part 1]
-3. The first release needs five work blocks: remove the spike-only code, build the B12 stack, build the tray items, align the corpus and the recogniser with the baseline, and release the build. A sixth block is the cut-over in the user's vault.
-4. The riskiest block is B12. Obsidian draws its own mobile notice pile, so the plugin must draw its own stack. Nobody has tried this on a device. [VERIFIED for the pile, UNVERIFIED for the stack]
+3. The first release needs five work blocks: remove the spike-only code, (B12 stack: withdrawn) build the tray items, align the corpus and the recogniser with the baseline, and release the build. A sixth block is the cut-over in the user's vault.
+4. (Withdrawn.) The riskiest block was B12. The user chose Obsidian's own notices and accepts the mobile pile, so this risk is gone.
 5. The biggest unmeasured risk is the Obsidian build. Every device test ran on Obsidian 1.16.1, which has no public release. The latest public release is 1.15.1. [VERIFIED, `desktop-test-tooling.md`, section 2]
 6. Three decisions are open and belong to the user: D1 (merge or rebuild), D2 (spike-only code), D3 (test harness). My recommendations are in section 2. Six smaller points are in section 9.
 
@@ -56,7 +58,7 @@ Two hidden dependencies must survive the removal:
 - `EventLog` is also the place where failures are recorded (`pushError` in `src/notify/notices.ts`). Whether a product keeps any error record is open point O5.
 
 Option A: remove all four items from the product.
-- Consequence: the tester loses the tablet event log. The tablet needed it only because the old newest-in-front mode hid notices (`spike-testing.md`, Part 0). After B12 each notice is visible. [INFERRED]
+- Consequence: the tester loses the tablet event log. The tablet needed it only because the old newest-in-front mode hid notices (`spike-testing.md`, Part 0). B12 is withdrawn, so on a tablet the mobile pile can still hide a notice. The tray holds every roll. [INFERRED]
 - Consequence: tests T01, T23, T51, T77 and T78 use the modal or the accessor, so they need new steps (section 6.4).
 
 Option B: keep the modal and the event log as a user-facing support command.
@@ -65,7 +67,7 @@ Option B: keep the modal and the event log as a user-facing support command.
 Option C: keep all four behind a development build flag, and remove them from the release bundle.
 - Consequence: you test one bundle and ship another. The manual regression pass must then run on the release bundle, so the aids would help only during development.
 
-Recommendation: Option A for the tally, the accessor and the setting. For the modal, Option A as well, unless the user wants a support command (then Option B with a requirement ID). Reason: the user's verdicts in the backlog already call the tally and the setting irrelevant, and B12 removes the reason for the event log on the tablet.
+Recommendation: Option A for the tally, the accessor and the setting. For the modal, Option A as well, unless the user wants a support command (then Option B with a requirement ID). Reason: the user's verdicts in the backlog already call the tally and the setting irrelevant, and the tray holds every roll, so the tablet does not need the event log (B12 is withdrawn).
 
 ### D3. An automated Obsidian test harness now, or unit tests plus a short manual pass
 
@@ -78,7 +80,7 @@ Option A: no harness for the first release. Use the unit tests and the short man
 Option B: build a harness now. The report names three routes: the installed `Obsidian.exe` with `--user-data-dir` and `--remote-debugging-port` (plan B), `obsidian-integration-testing` (plan C), or `wdio-obsidian-service` (plan C). None was run. [UNVERIFIED]
 - Consequence: it needs new dev dependencies and a sandbox outside the repository. The trial of plan B is a short experiment. The suite costs more.
 - Consequence: the libraries download public builds. They would test 1.15.1, not the insider 1.16.1. [VERIFIED, section 3 of that report]
-- Consequence: the open risks of the first release are device behaviours (B12 on the tablet, taps). A harness cannot resolve them. [INFERRED]
+- Consequence: the open risks of the first release are device behaviours (taps, and Obsidian's notice pile on a tablet). A harness cannot resolve them. [INFERRED]
 
 Option C: no harness now. After the first release, run the plan B trial as a timeboxed experiment and decide again.
 
@@ -125,10 +127,10 @@ Release values: first release, later, out of scope. The user's verdicts decide w
 | PE-01 to PE-08 | First release | Binding constraints. The prototype meets them. T49, T26 to T29 passed. |
 | REC-01 to REC-05, REC-07 to REC-12 | First release | Implemented. Pinned by the 118-case corpus and the recogniser unit tests. REC-06 stays retired. |
 | TBL-01 | First release | Implemented through the post-processor path. T30, T31, T32, T36 to T38 passed. |
-| RES-01 | First release, finished by B12 | The tablet acceptance (three visible notices) fails today. |
+| RES-01 | First release | B12 is withdrawn. Obsidian's own notice is used on every platform, and the mobile pile is accepted. |
 | RES-02 to RES-04 | First release | Implemented. B1 changes the tray line display only. |
 | RES-05 | First release | Keep K5. `styles.css` uses the theme link colour. Acceptance in the light and dark theme is not yet tested (U-12). |
-| RES-07 | First release, finished by B12 | The duration setting stays. The setting **Mobile notification behaviour** goes (Q43). |
+| RES-07 | First release | The duration setting stays. The setting **Mobile notification behaviour** goes (Q43). |
 | INT-01, INT-02 | First release | Keep K3 and K4. T24, T25, T34 passed. |
 | INT-03 | First release | Reading keyboard (T45, T66) and the command **Roll formula at cursor** (T46) passed. The live-region announcement is UNVERIFIED (U-06). |
 | TRY-01 | First release | Implemented. B2 and B3 extend it. |
@@ -148,7 +150,7 @@ Release values: first release, later, out of scope. The user's verdicts decide w
 | B3 | First release | User request. The example list must match the evaluator (only `>=` and `<=`). The History section of the search-box pattern is not in scope. |
 | B4 | First release | User request. It makes TRY-03 a user request. |
 | B5 | First release | User request. See open point O2 for the interplay. |
-| B12 | First release, first in order | The only requirement that fails on the device. User decision of 2026-12-17. |
+| B12 | Withdrawn | User decision of 2026-12-17: keep Obsidian's own notices. |
 | B6 | Done | `AGENTS.md` names revision 15. |
 | B7 to B11 | Out of scope | Removed by the user as irrelevant or not a problem. |
 
@@ -210,7 +212,9 @@ Done check:
 - The test count drops by the removed tests only, and the moved span-count test still passes.
 - Manual check T49 (parts A and B) passes on a desktop: off, on and restart give one roll and no double notice.
 
-### M2. B12 vertical notice stack on a tablet and a phone
+### M2. B12 vertical notice stack on a tablet and a phone (WITHDRAWN)
+
+Status: the user withdrew B12 on 2026-12-17. The plugin uses Obsidian's own notice on every platform. The code, styles, tests and the tablet how-to guide for the stack are removed. The setting **Mobile notification behaviour** stays removed (Q43). No device test T80 is needed. The text below is history.
 
 Covers: B12, RES-01, RES-07, Q36 (revised), Q42, Q43, ENV-02.
 
@@ -224,7 +228,7 @@ Known facts for the design:
 - The stack may sit where Obsidian shows its notices and may cover the sidebar toggle button. [VERIFIED, Q42]
 - Duration 0 means "until clicked". A click or tap dismisses. Desktop stays on Obsidian's default (Q15b). [VERIFIED, RES-07]
 - A swipe does not dismiss an Obsidian notice (T68). The user did not ask for swipe dismissal. [VERIFIED]
-- Built (history note): `src/notify/notice-stack.ts` draws the column on mobile. `Notifier` picks Obsidian's notice on desktop and the column on mobile. The setting is removed. The device test T80 is the guide `docs/how-to/test-notice-stack-on-tablet.md`. [VERIFIED by unit tests in a simulated page; UNVERIFIED on a device]
+- History note: a stack was built and then removed on the same day (the user withdrew B12). `Notifier` now calls Obsidian's notice on every platform. [VERIFIED by unit tests]
 
 Risks:
 - Notice internals are not an Obsidian API contract. The spike read the 1.16.1 bundle only. A plugin-drawn stack avoids that dependency but adds its own DOM, theme styling and layering against the mobile drawer and the status bar. [INFERRED]
@@ -315,8 +319,8 @@ Likelihood figures are my estimates.
 
 | ID | Uncertainty | Rides on | Cost if wrong | Likelihood | Resolving test |
 |---|---|---|---|---|---|
-| U-01 | Does a plugin-drawn stack show three or more notices in full on the tablet, dismiss on tap, and honour duration 0? | B12, RES-01, RES-07 | High: the only failing requirement | Medium: new DOM and layering | Level 2 (stack model, DOM test) then level 5 (new tablet test, T80) |
-| U-02 | Does the stack and the rest work on a phone? | ENV-02, PE-06 | Medium | Medium | Level 5 on a phone if the user has one. Otherwise report: no feasible test, README says "tablet tested". |
+| U-01 (withdrawn with B12) | Does a plugin-drawn stack show three or more notices in full on the tablet, dismiss on tap, and honour duration 0? | B12, RES-01, RES-07 | High: the only failing requirement | Medium: new DOM and layering | Level 2 (stack model, DOM test) then level 5 (new tablet test, T80) |
+| U-02 | Does the plugin work on a phone, with Obsidian's own notice pile accepted (B12 withdrawn)? | ENV-02, PE-06 | Medium | Medium | Level 5 on a phone if the user has one. Otherwise report: no feasible test, README says "tablet tested". |
 | U-03 | Does the plugin work on the public Obsidian build (1.15.1 or newer), not only on insider 1.16.1? | Release, `minAppVersion` | High: users run public builds | Low to medium | Level 5, one desktop smoke pass on a public build. Level 4 only if D3 chooses a harness. |
 | U-04 | Does the recogniser's count per rule agree with the dated scans on a plain-mode vault? | PE-03, PE-08, cut-over | Medium | Medium | Level 3 (read-only script over a regenerated copy) |
 | U-05 | Do the other plugins in the real vault (definition list, Atlas VTT, dnd-ui-toolkit) double-wrap or hide formulas? | Cut-over | Medium | Medium. S1 found that the definition list plugin rewrites paragraphs, and Atlas VTT wraps plain dice text. | Level 5 in the real vault copy, plus a DOM check for nested spans (desktop DevTools) |
@@ -335,11 +339,11 @@ Settled by the spike, no new test: Reading and Live Preview recognition, the tab
 | Level | What it answers | Existing coverage (VERIFIED) | New work |
 |---|---|---|---|
 | 1. Static | Types, lint | `npm run build` (`tsc`), `npm run lint` (ESLint with `eslint-plugin-obsidianmd`) | None |
-| 2. Unit | Logic | `test/core/evaluate.test.ts` (104), `normalise` (12), `cues` (38), `formula-run` (32), `source-line` (16), `mask` (11), `settings` (9), `roll/*` (28), `notify/messages` (16) | Stack model (M2). Tray history merge (M3). B3 examples. |
+| 2. Unit | Logic | `test/core/evaluate.test.ts` (104), `normalise` (12), `cues` (38), `formula-run` (32), `source-line` (16), `mask` (11), `settings` (9), `roll/*` (28), `notify/messages` (16) | Tray history merge (M3). B3 examples. |
 | 3. Corpus | Which spans the recogniser finds | `test/recognise/corpus.test.ts` (9 tests, 118 cases, 23 pinned deviations) | Real-vault dry run (M4), a script, not a suite |
-| 4. DOM (happy-dom) | Wrapping and rendering logic | `test/reading/*` (40), `test/live-preview/*` (24), `test/ui/tray-render.test.ts` (6) | Stack DOM (M2). Tray controls (M3). Per-section count test (moved in M1). |
+| 4. DOM (happy-dom) | Wrapping and rendering logic | `test/reading/*` (40), `test/live-preview/*` (24), `test/ui/tray-render.test.ts` (6) | Tray controls (M3). Per-section count test (moved in M1). |
 | 5. Harness | Real Obsidian behaviour with trusted input | None | None by default (D3, recommendation C) |
-| 6. Manual | Device, feel, theme, install | Spike protocol, 63 active tests | Regression set (section 6.4), new tests for B12 and M3 |
+| 6. Manual | Device, feel, theme, install | Spike protocol, 63 active tests | Regression set (section 6.4), new tests for M3 |
 
 The 396 tests split by file as listed. Level 4 has no real `EditorView` test. That gap stays, and manual tests T77 and T78 cover it. [VERIFIED for the gap]
 
@@ -347,9 +351,9 @@ The 396 tests split by file as listed. Level 4 has no real `EditorView` test. Th
 
 Proposals and costs. The user approves them before I change anything.
 
-1. Observation points that stay after D2 Option A: the DOM selectors `[data-ttrpg-roll]`, `.ttrpg-roll-lp`, `.ttrpg-live-region[role=status]`, `.ttrpg-tray-input` and the notice stack container. [VERIFIED for the first four, `desktop-test-tooling.md`, section 2] Give the new stack a stable class name and a `data-` attribute. Cost: low.
+1. Observation points that stay after D2 Option A: the DOM selectors `[data-ttrpg-roll]`, `.ttrpg-roll-lp`, `.ttrpg-live-region[role=status]`, `.ttrpg-tray-input` (B12 is withdrawn, so there is no notice container to observe). [VERIFIED for the first four, `desktop-test-tooling.md`, section 2] Cost: low.
 2. A desktop tester counts spans with DevTools (Ctrl+Shift+I). A tablet tester judges by sight. Every expected result in the regression set must be visible in the notice, the tray or a highlight. Cost: tests T01, T51, T77 and T78 are rewritten.
-3. The new stack takes an injectable clock and a fake container so a unit test can run timers. This follows the pattern of `Notifier` in `notices.ts`. Cost: low.
+3. (Withdrawn with B12.) The plan asked for an injectable clock in a notice stack. No stack exists, so the item has no work.
 4. A read-only recogniser script over a vault copy for M4. It needs no change to the plugin because the recogniser is a pure function in `src/recognise/index.ts`. [INFERRED from `features.ts` and the module list]
 
 ### 6.4 Manual regression set (D, F)
@@ -375,7 +379,7 @@ Tablet sitting, about 30 minutes (estimate):
 
 | Spike test | Reuse | Guards | Needs rewrite |
 |---|---|---|---|
-| T80 (new) | Replaces T68 and T70. Three rapid rolls, tap dismissal, duration 0 | B12, U-01 | New test. Pilot first. |
+| T80 (withdrawn with B12; the ID is not reused) | Replaces T68 and T70. Three rapid rolls, tap dismissal, duration 0 | B12, U-01 | New test. Pilot first. |
 | T59 | Taps and caret in Live Preview | Q39 | No |
 | T60 | Reading touch pass | ENV-02, Q37 | The user called it convoluted. Write a shorter version under a new ID. |
 | T73 | Tray fills with the drawer closed | RES-01 | Extend for B2 and B4 |
@@ -388,7 +392,7 @@ New tests start at T80, because the protocol holds T01 to T79 and IDs are never 
 
 Order of the tester's path: start with the desktop sitting in the order above, because T40 and T41 need a settled tray. Then do the tablet sitting.
 
-Run the pilot first (step E): write T80 and three others (T40 extended, T73 extended, T49 revised), have the user run them, then write the rest.
+Run the pilot first (step E): write three tests (T40 extended, T73 extended, T49 revised; T80 is withdrawn with B12), have the user run them, then write the rest.
 
 ### 6.5 Release checklist (Tier 1)
 
@@ -493,15 +497,12 @@ Each is sized for one workflow. They are ranked by what they unblock.
    - Verify: `npm run build`, `npm run lint`, `npm test`, and manual T49.
    - Reason second: it shrinks the code that M2 and M3 must change.
 
-3. M2 B12 stack, test-first, without the device test.
-   - Write failing unit and DOM tests for the stack model and the stack render. Then build `src/notify` replacements. Remove the setting **Mobile notification behaviour**.
-   - Treat my account of the cause (a plugin-drawn container is needed) as a hypothesis. Verify against the T68 and T70 evidence first. Finding it wrong is a valid result to report.
-   - Verify: Vitest passes. The tablet test T80 is the user's step after the build.
-   - Reason third: it carries the highest risk, so the user should hold the device result early.
+3. M2 B12 stack: withdrawn by the user (2026-12-17). Skip.
+   - History: the plan asked for a plugin-drawn notice stack. The user chose Obsidian's own notices on every platform and accepts the mobile pile. The setting **Mobile notification behaviour** stays removed. No device test T80 is needed.
 
 ## 11. Conclusions
 
-- The first release is a finishing job, not a build from scratch. The remaining product code is B12 and B1 to B5.
+- The first release is a finishing job, not a build from scratch. The remaining product code is B1 to B5 (B12 is withdrawn).
 - Most of the risk sits outside the code: the insider-only test build (U-03), the untested phone (U-02), and the cut-over in a vault that runs other plugins (U-05).
 - My recommendations: D1 Option A, D2 Option A, D3 Option C. They are recommendations only.
 - Nothing in the evidence contradicts a user claim. One discrepancy: the handover says four commits and the branch has six (section 2, D1).
