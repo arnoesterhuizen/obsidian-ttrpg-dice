@@ -22,6 +22,10 @@ This note is for the next agent or person who picks up the work. It records the 
 - No user question is open in the requirements. Q41 (`1d20-N+` for a penalty), Q42 (the notice stack may cover the sidebar toggle button, because a swipe opens the sidebar) and Q43 (remove the setting **Mobile notification behaviour**) are closed.
 - Q36 (revised): on a tablet and a phone, notices stack vertically like the desktop stack. Obsidian's own mobile pile does not meet this. Backlog B12 holds the work.
 
+## Product build plan
+
+The plan is in `.agents/tasks/product-build-plan.md` (2026-12-17, untracked). It holds the open decisions D1 to D3 and O1 to O10, the milestones M0 to M5, the product test strategy and the first three tasks. Read it before you start the build.
+
 ## Next steps (not decided by the user)
 
 1. Merge `spike/prototype` into `main`, or keep the prototype as reference only. Ask the user.
