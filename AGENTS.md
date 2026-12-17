@@ -2,6 +2,10 @@
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change anything. It holds the binding rules. This file summarises them.
 
+## Start here
+
+Read `docs/handover.md` first. It holds the current state, the decisions and the next steps.
+
 ## Requirements baseline
 
 The requirements baseline is `docs/dice-roller-requirements.md` (revision 14). Requirements are outcome-framed and every change must trace to a requirement ID (PE-xx, REC-xx, RES-xx, TBL-01, INT-xx, TRY-xx, ENV-xx). The audits in `docs/` are history only. These technical constraints are binding: progressive enhancement, no markers, PE-07 formatting independence, PE-08 false-positive preference, tablet as a first-class target.
