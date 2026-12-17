@@ -44,6 +44,10 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Focus ring**: the outline that shows which element has the keyboard focus.
 - **Folded**: a test or a group of steps that moved into another test. The test keeps its row and its ID in the retired tests table.
 - **GP, XP**: gold pieces and experience points. They appear in fixture text only.
+- **Gate**: a step where work stops until the user says yes. The release procedure has one gate, before the first push.
+- **gh**: the GitHub command line tool. The release procedure uses it to create the repository and the release.
+- **Release tag**: the git tag of a release. It equals the `version` in `manifest.json`, with no leading `v`. For the first release it is `0.1.0`.
+- **versions.json**: the file that maps each plugin version to the lowest Obsidian version that can load it. For `0.1.0` it holds `1.13.0`.
 - **Hand test**: a test that a person runs by hand in the real app. Its ID has the form HT-nn.
 - **Hardware keyboard**: a physical keyboard that you connect to a tablet.
 - **HT-nn**: the ID of a hand test in [Run the manual tests](how-to/run-manual-tests.md), for example HT-03. An ID is stable and is never reused.

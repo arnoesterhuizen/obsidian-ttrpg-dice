@@ -2,9 +2,24 @@
 
 Click dice formulas in tabletop RPG notes to roll them. Built for Obsidian on desktop, tablet and phone.
 
-Status: skeleton, not usable yet. It builds, lints and has one passing test. It has no dice features.
+Status: version 0.1.0, the first release. The plugin needs Obsidian 1.13.0 or later. It works on desktop and on mobile. The test of Obsidian 1.13.0 itself is a manual step that is not yet done (HT-33 in [Run the manual tests](docs/how-to/run-manual-tests.md)).
 
 It replaces the frozen `dice-roller-lite` plugin. Requirements are in [docs/dice-roller-requirements.md](docs/dice-roller-requirements.md) (revision 15).
+
+## Features
+
+- Click a dice formula in a note to roll it. This works in Reading view, in Live Preview and in table cells. The note text does not change and needs no markers.
+- A notice shows the result. The setting **Notification duration** sets how long it stays. A value of 0 keeps it until you click it.
+- A partial formula, such as `DC 8`, does not roll. A click puts it in the dice tray.
+- The dice tray is a tab in the right sidebar. It has a formula input, an example list, a **Roll** button, a **Clear** button and a log of past rolls. A click on a log entry puts its formula in the input.
+- The tray log survives a restart. It keeps up to 200 entries.
+- The command **Open dice tray** opens the tray. The command **Roll formula at cursor** rolls the formula at the caret in Live Preview.
+- Keyboard: in Reading view, Tab moves to a formula, and Enter or Space rolls it. Screen readers get the result through a live region.
+- Turn the plugin off in **Settings → Community plugins** to get plain text again.
+
+## Scope
+
+This plugin rolls dice. It does not look up tables. Table lookup is a separate plugin that is still to be built. This plugin never had table lookup, so nothing stopped working. The old `dice-roller-lite` plugin is frozen. This README will point to the table plugin when it exists.
 
 ## Local install for testing
 

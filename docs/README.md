@@ -9,6 +9,7 @@
 - [reference/test-protocol-revisions.md](reference/test-protocol-revisions.md): the history of the manual test protocol. History only.
 - [how-to/verify-roll-history-after-restart.md](how-to/verify-roll-history-after-restart.md): the manual check that the roll history survives a restart (desktop and tablet).
 - [how-to/verify-click-after-turning-plugin-on.md](how-to/verify-click-after-turning-plugin-on.md): the manual check that a click in Reading view rolls after you turn the plugin on in **Settings** (desktop).
+- [how-to/publish-first-release.md](how-to/publish-first-release.md): the procedure to publish version 0.1.0 on GitHub. It has a gate where the user must say yes before the first push.
 - [dice-roller-requirements-audit.md](dice-roller-requirements-audit.md): first audit. History only.
 - [dice-roller-requirements-audit-2.md](dice-roller-requirements-audit-2.md): second audit. History only.
 
