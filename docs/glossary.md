@@ -12,6 +12,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **B1 to B12**: backlog item numbers in `docs/backlog.md`, for example B3 and B12. Revision 15 of the requirements accepts B1 to B5 and B12.
 - **Block ID**: a marker such as `^6d7` at the end of a paragraph. Live Preview shows it. Reading view does not draw it.
 - **Build ID**: the short git commit hash that the build came from. The tester writes it in the Build column of the results ledger.
+- **Blocking**: a test is blocking when a failure would change the design or the data model of the next development step (the tray input and tray log features). The protocol marks each test.
 - **Bystander**: text in a fixture that the `Expect` lines do not name. It must not roll.
 - **Callout**: an Obsidian block that starts with `> [!type]` and shows a title and a body. It has a box style.
 - **Caret**: the text cursor in an editor.
@@ -66,13 +67,13 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Record**: a step that asks you to write down a fact. A record has no pass or fail.
 - **Revision record**: `docs/spike-testing-revisions.md`. It lists the changes of the protocol for the maintainer. A tester does not need it.
 - **Source mode**: the mode of Obsidian that shows the raw Markdown. Same as Source.
-- **Priority**: the letter A, B or C of a test in the protocol. A tests carry the most risk for the time they take. Drop C tests first when time is short.
+- **Priority**: the letter A, B or C of a test in the protocol. A tests carry the most risk for the time they take. Drop C tests first when time is short. The cut protocol has only A tests.
 - **Properties panel**: the block at the top of a note that shows the frontmatter fields.
 - **Recogniser**: the plugin code that finds formulas in text.
 - **Results ledger**: the table at the end of the protocol where you record the outcome of each test. A revised protocol keeps every existing row.
 - **Mobile Quick Action**: the action that a swipe down from the top of a note runs on a tablet or a phone. You set it in **Settings → Mobile**.
 - **Obsidian Sync**: the Obsidian service that copies the files of a vault, with `data.json`, between devices.
-- **Retired**: a test that no longer runs. The retired tests table says why and keeps its ID.
+- **Retired**: a test that no longer runs. The retired tests table says why and keeps its ID. A test that was cut because its code did not change since the spike is also retired.
 - **Roll**: a click or tap on a formula. It shows a notice with the total.
 - **Revision**: a numbered version of `docs/dice-roller-requirements.md`. Revision 15 is the current baseline.
 - **Roll button**: the button at the right of the tray input that rolls the typed formula (B2).
@@ -80,7 +81,8 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Section**: a part of `spike-test-note.md` under a heading such as `Section 18`.
 - **Selection handle**: the drag marker at each end of selected text on a tablet.
 - **Sentinel entry**: the top entry of the tray log that you write down before your first roll in a test. New entries show above it. You count new entries from it.
-- **Sitting**: a group of tests that one person finishes in one session. The protocol has a desktop sitting, a tablet sitting and an optional phone sitting.
+- **Sitting**: a group of tests that one person finishes in one session. The protocol has a desktop sitting and a tablet sitting.
+- **spike-final**: the git tag of the last commit of the spike (`d22cf21`). Every test of the spike passed on that build. The protocol runs only what changed after it.
 - **Snn**: a spike of `docs/dice-roller-requirements.md` (section 10), for example S8 (performance on large notes). A spike is a short investigation of one technical question.
 - **Source**: Source mode, the mode of Obsidian that shows the raw Markdown. The plugin does nothing there.
 - **Span**: one recognised formula in the active note. In Reading it is an element with the class `ttrpg-roll`.
