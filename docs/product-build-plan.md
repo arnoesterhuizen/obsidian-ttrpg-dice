@@ -1,6 +1,6 @@
 # TTRPG Dice: product build plan
 
-Tier 2 document. Terms follow [the glossary](glossary.md). Requirement IDs refer to [the requirements](dice-roller-requirements.md) (revision 14 with the amendment of 2026-12-17). Backlog IDs refer to [the backlog](backlog.md).
+Tier 2 document. Terms follow [the glossary](glossary.md). Requirement IDs refer to [the requirements](dice-roller-requirements.md) (revision 15, which contains the amendment of 2026-12-17; the plan was written against the previous revision). Backlog IDs refer to [the backlog](backlog.md).
 
 Labels: VERIFIED means I read it from a file or a command output in this investigation. INFERRED means it follows from verified facts and nobody ran it. UNVERIFIED means nobody checked it.
 
@@ -105,7 +105,7 @@ Recommendation: Option C. The uncertainties that decide the first release are ta
 
 ### 3.2 Findings that need action
 
-1. `CONTRIBUTING.md` names revision 11 of the requirements. `AGENTS.md` names revision 14. `README.md` names revision 11 and says "skeleton, not usable yet". [VERIFIED] Requirement section 10.4 item 10 already lists the first.
+1. Before M0, `CONTRIBUTING.md` named revision 11 of the requirements, `AGENTS.md` named the previous revision, and `README.md` named revision 11 and said "skeleton, not usable yet". M0 set all three names to revision 15. [VERIFIED when written] Requirement section 10.4 item 10 already lists the first.
 2. The corpus exists twice: `spikes/corpus.json` (built by `spikes/scripts/build-corpus.mjs`) and `test/fixtures/corpus.json` (the copy the tests read). They match now. They can drift. [VERIFIED for equality]
 3. The repository has no git remote and no `.github` folder. Nothing is pushed and no release workflow exists. [VERIFIED, `git remote -v` printed nothing, `git ls-tree` shows no `.github`]
 4. Every device result is for Obsidian 1.16.1. The installer is 1.15.0. The user's `obsidian.json` has `"insider": true`. GitHub has no `v1.16.1` release. [VERIFIED, `desktop-test-tooling.md`, section 2]
@@ -149,7 +149,7 @@ Release values: first release, later, out of scope. The user's verdicts decide w
 | B4 | First release | User request. It makes TRY-03 a user request. |
 | B5 | First release | User request. See open point O2 for the interplay. |
 | B12 | First release, first in order | The only requirement that fails on the device. User decision of 2026-12-17. |
-| B6 | Done | `AGENTS.md` names revision 14. |
+| B6 | Done | `AGENTS.md` names revision 15. |
 | B7 to B11 | Out of scope | Removed by the user as irrelevant or not a problem. |
 
 ### 4.3 Items outside the requirements

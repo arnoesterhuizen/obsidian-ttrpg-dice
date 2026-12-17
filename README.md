@@ -4,7 +4,7 @@ Click dice formulas in tabletop RPG notes to roll them. Built for Obsidian on de
 
 Status: skeleton, not usable yet. It builds, lints and has one passing test. It has no dice features.
 
-It replaces the frozen `dice-roller-lite` plugin. Requirements are in [docs/dice-roller-requirements.md](docs/dice-roller-requirements.md) (revision 11).
+It replaces the frozen `dice-roller-lite` plugin. Requirements are in [docs/dice-roller-requirements.md](docs/dice-roller-requirements.md) (revision 15).
 
 ## Local install for testing
 

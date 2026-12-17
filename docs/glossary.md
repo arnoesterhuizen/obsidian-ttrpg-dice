@@ -9,10 +9,12 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **API**: application programming interface. In this protocol it means the Obsidian API version that the diagnostics text prints.
 - **ASCII**: the basic character set. The notice dash is the ASCII hyphen U+002D, not an en dash.
 - **ASI**: ability score improvement. It appears in one fixture line of the note.
-- **B7, B8**: backlog item numbers in `docs/backlog.md`.
+- **B1 to B12**: backlog item numbers in `docs/backlog.md`, for example B3 and B12. Revision 15 of the requirements accepts B1 to B5 and B12.
 - **Bystander**: text in a fixture that the `Expect` lines do not name. It must not roll.
 - **Caret**: the text cursor in an editor.
+- **Clear button**: the button in the tray input that empties the input. It shows only while the input holds text (B2).
 - **D**: desktop. In a test table, "D" in the Dev column means the test runs on desktop.
+- **D1 to D3, O1 to O10**: decision and open-point numbers of `docs/product-build-plan.md`. The user's answers are in `docs/handover.md`, section "Decisions on the build plan".
 - **DC**: difficulty class. A `DC 13` in the note is a check. It rolls `1d20>=13`.
 - **DIAG**: the diagnostics text. To paste DIAG, run **Show spike diagnostics**, select **Copy diagnostics**, and paste the text.
 - **Diagnostics text**: the text that the command **Show spike diagnostics** shows in a modal.
@@ -23,6 +25,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Drawer**: on a tablet, the right sidebar that slides in over the note.
 - **ENV-nn, INT-nn, PE-nn, REC-nn, RES-nn, TBL-nn, TRY-nn**: requirement IDs of `docs/dice-roller-requirements.md`, for example INT-03, PE-01 and PE-07. The prefix names the topic (environment, interaction, progressive enhancement, recognition, result, table, tray).
 - **Event log**: the list of the last 20 events that the plugin keeps. The diagnostics text prints it as "Last 20 events".
+- **Example list**: the list of syntax examples that the tray shows while the tray input has focus (B3). It starts with `d20` and adds complexity step by step.
 - **Expect line**: a line of the test note that starts with `- Expect` and names the formulas that roll or fill, with their ranges.
 - **Fill**: a click on a partial formula such as `DC 8`. A fill rolls nothing and shows the notice `Formula waiting in the tray`.
 - **Fixture**: the text above an `Expect` line in the test note. A test clicks the formulas of a fixture.
@@ -33,15 +36,18 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **ID**: identifier. A test ID is stable and is never reused.
 - **INFERRED**: a label for a statement that follows from the source code or from other results. Nobody has observed it in Obsidian.
 - **JSON**: JavaScript Object Notation. The accessor prints some values as JSON text.
+- **K1 to K5**: keep or drop lines of the requirements (section 11). K1 and K2 are closed in revision 15.
 - **KB**: kilobyte. It gives the size of the largest note.
 - **Link style**: the colour and underline of a link. A recognised formula shows link style.
 - **Live Preview**: the editing mode of Obsidian that draws Markdown while you type. The abbreviation is LP.
 - **Long-press**: a touch that stays on one point for about one second.
 - **LP**: Live Preview.
+- **M0 to M5**: milestones of `docs/product-build-plan.md`. M0 is the documentation baseline (requirements revision 15).
 - **Mark**: an editor decoration on a recognised formula in Live Preview. It has the classes `ttrpg-roll ttrpg-roll-lp`.
 - **MM:SS**: minutes and seconds. The event log prints times as `HH:MM:SS.mmm`.
 - **Modal**: a window that opens over the app, such as the diagnostics text.
 - **Notice**: the pop-up message that Obsidian shows at the top right (desktop) or top (tablet).
+- **Notice stack**: the vertical column of notices that the product shows on a tablet and a phone (B12). Each notice is visible. The pile of Obsidian is not a notice stack.
 - **NVDA**: NonVisual Desktop Access, a screen reader for Windows.
 - **Old test ID**: an ID of the first protocol, such as S1-A1, S2-T1 or S47-12. Part 6.2 maps each one to a new ID.
 - **Optional**: a test outside the run order. Do it only if the reason in its row applies to you.
@@ -57,6 +63,8 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Reduced**: a test whose scope shrank. Its row says which steps remain.
 - **Retired**: a test that no longer runs. Its row says why and keeps its ID.
 - **Roll**: a click or tap on a formula. It shows a notice with the total.
+- **Revision**: a numbered version of `docs/dice-roller-requirements.md`. Revision 15 is the current baseline.
+- **Roll button**: the button at the right of the tray input that rolls the typed formula (B2).
 - **Run order**: the order of the tests in the two sittings at the top of the protocol.
 - **Scratch vault**: a vault that you create only for these tests. Never test in your real vault.
 - **Section**: a part of `spike-test-note.md` under a heading such as `Section 18`.
@@ -73,7 +81,8 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **T**: tablet. In a test table, "T" in the Dev column means the test runs on the tablet. A "T" followed by two digits (T01 to T79) is a test ID.
 - **Table-cell path**: the plugin route that handles a formula in a table cell through the post-processor, also in Live Preview.
 - **Tally**: the cumulative count of spans that the plugin keeps since load. It is unreliable on the device. No test depends on it.
-- **Tray**: the tab "Dice tray" in the right sidebar. It holds the formula input and the roll history.
+- **Tray**: the tab "Dice tray" in the right sidebar. It holds the formula input and the tray log.
+- **Tray log**: the list of past rolls in the tray. Each entry shows the formula, the result and the calculation lines. It persists across a restart (TRY-02).
 - **Tray input**: the text box in the tray where you type a formula.
 - **TTRPG**: tabletop role-playing game.
 - **UNRELIABLE**: a label for a feature that failed on the device and that no test may use.

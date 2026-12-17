@@ -4,7 +4,7 @@ Rules for humans and AI agents. Agents start in a fresh session and do not inher
 
 ## Requirements baseline
 
-The requirements baseline is [docs/dice-roller-requirements.md](docs/dice-roller-requirements.md) (revision 11). The two audit files in `docs/` are history, not requirements.
+The requirements baseline is [docs/dice-roller-requirements.md](docs/dice-roller-requirements.md) (revision 15). The two audit files in `docs/` are history, not requirements.
 
 - Requirements are outcome-framed. Every change must trace to a requirement ID: PE-xx, REC-xx, RES-xx, TBL-01, INT-xx, TRY-xx or ENV-xx. If no ID fits, stop and ask.
 - These technical constraints are binding: progressive enhancement, no markers, PE-07 formatting independence, PE-08 false-positive preference, and the tablet as a first-class target.

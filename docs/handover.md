@@ -34,12 +34,17 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
 - O1: the roll history survives a restart (TRY-02 is now requested). This changes the data model before M3.
 - O4: the user has a phone but rarely uses it for this, because the screen is small. Do not limit the plugin to a screen size. Keep phone testing small.
 - O7: GitHub account `arnoesterhuizen`, repository `obsidian-ttrpg-dice`, public. The `gh` command line tool is installed and signed in. Creating and pushing the repository is a step of the release milestone. Confirm with the user before the first push.
-- O2, O3, O5, O6, O8, O9 and O10 of the plan are still open. The plan holds a recommendation for each.
+- O2: accepted. Clear the input only after a successful typed roll. On an error or an unfinished formula, leave the input alone.
+- O3: the B3 example list starts simple and adds complexity step by step, because new users may not know dice syntax. Start with `d20`, then `2d20`, and so on up to `2d6+3`, `4d6dl`, `2d20kh` and `1d20>=15`. The exact list and order are set in the M3 design step. A unit test evaluates each example.
+- O5 (revised): remove the diagnostics modal and the event log. Keep no error record and do not log to the console. This follows the rule "No `console` in plugin code" in `AGENTS.md`. Isolate errors silently (REC-07). Add a record later only if a bug needs evidence.
+- O6: first version `0.1.0`. Keep `minAppVersion` 1.13.0 and test it. If it fails, raise it to the lowest build that works.
+- O10: release by hand first (`gh release create` or the web page). A workflow can follow later.
+- O8: accepted by Q12. Record the table lookup gap in the README. O9: resolved by U-05. No open decisions remain.
 
-## Next steps (not decided by the user)
+## Next steps
 
-1. Start with task 1 of section 10 of the build plan: M0, the documentation baseline (requirements revision 15 with B1 to B5, B12, TRY-02 and TRY-03 as user-requested, and the decisions above). Use a separate reviewer.
-2. Then task 2 (M1): the merge and the removal of the spike-only code, as D1 and D2 decide.
+1. Done 2026-12-17: task 1 of section 10 of the build plan, M0, the documentation baseline. Requirements revision 15 holds B1 to B5, B12, TRY-02 and TRY-03 as user-requested, and the decisions above. `AGENTS.md`, `CONTRIBUTING.md` and `README.md` name revision 15. A separate reviewer checks the edit, and the user reviews the working tree before the commit.
+2. Next, task 2 (M1): the merge and the removal of the spike-only code, as D1 and D2 decide.
 3. Then task 3 (M2): the vertical notice stack (B12), test-first.
 4. Done 2026-12-17: the three stale device tests S47-11, S47-17 and S47-18 are closed in the requirements.
 
