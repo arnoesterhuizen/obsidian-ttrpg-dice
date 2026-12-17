@@ -5,6 +5,7 @@
 - [backlog.md](backlog.md): the items from manual testing and their status.
 - [glossary.md](glossary.md): the shared terms and abbreviations.
 - [how-to/verify-roll-history-after-restart.md](how-to/verify-roll-history-after-restart.md): the manual check that the roll history survives a restart (desktop and tablet).
+- [how-to/verify-click-after-turning-plugin-on.md](how-to/verify-click-after-turning-plugin-on.md): the manual check that a click in Reading view rolls after you turn the plugin on in **Settings** (desktop).
 - [dice-roller-requirements-audit.md](dice-roller-requirements-audit.md): first audit. History only.
 - [dice-roller-requirements-audit-2.md](dice-roller-requirements-audit-2.md): second audit. History only.
 

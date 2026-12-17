@@ -19,6 +19,12 @@ The saved roll history (TRY-02, decision O1) is not a backlog item. It is built 
 
 Source of every item: the user, during manual testing of the spike prototype (2026-12-15), unless stated otherwise.
 
+## Defects
+
+| # | Item | Touches | Notes |
+|---|---|---|---|
+| B13 | Fixed on branch `fix-first-run-click` (2026-12-17), not merged. After you turn the plugin on in **Settings**, a click on a formula in Reading view does nothing. Live Preview and the tray input still work. Source: the user, test HT-02 on desktop. | RES-01, INT-01, INT-03 | Cause: the plugin put its click listener, its keyboard listener and its live region in `activeDocument`. Obsidian 1.16.1 opens **Settings** in its own window, and `activeDocument` is the document of that window while it is open. The missing `data.json` was not the cause. It only came with turning the plugin off and on. The fix uses the main window document. A device check is UNVERIFIED: do [Check a click after you turn the plugin on in Settings](how-to/verify-click-after-turning-plugin-on.md). |
+
 ## Tray
 
 | # | Item | Touches | Notes |
