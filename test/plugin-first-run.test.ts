@@ -101,6 +101,17 @@ describe("turned on from Settings: a click in the main window rolls", () => {
 		expect(document.querySelectorAll(".ttrpg-live-region")).toHaveLength(1);
 	});
 
+	it("leaves plain text in the main window when turned off from Settings", async () => {
+		const p = await start(() => Promise.resolve(null));
+		const el = render(p, "<p>+9 to hit</p>");
+		(globalThis as { activeDocument?: Document }).activeDocument =
+			document.implementation.createHTMLDocument("Settings");
+		p.unload();
+		plugin = null;
+		expect(el.querySelectorAll(".ttrpg-roll")).toHaveLength(0);
+		expect(el.textContent).toBe("+9 to hit");
+	});
+
 	it("stops rolling after unload", async () => {
 		const p = await start(() => Promise.resolve(null));
 		p.unload();

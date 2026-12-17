@@ -45,8 +45,14 @@ export function registerFeatures(plugin: TtrpgDicePlugin, history: RollHistory):
 		activateSpan(request, deps);
 	};
 
+	// Never use `activeDocument` here. While Settings is open it is the
+	// document of the Settings window (Obsidian 1.16 opens Settings in its own
+	// window), and the user turns the plugin on from there. A listener on that
+	// document never sees a click in a note.
+	const mainDocument = window.document;
+
 	// Live region (INT-03): owned by the plugin, removed on unload.
-	liveRegion.attach(activeDocument);
+	liveRegion.attach(mainDocument);
 	plugin.register(() => liveRegion.detach());
 
 	// Tray (TRY-01). The click path never touches the view (RES-01, Q23).
@@ -61,7 +67,12 @@ export function registerFeatures(plugin: TtrpgDicePlugin, history: RollHistory):
 
 	// Reading mode and Live Preview table cells (ENV-01, TBL-01).
 	plugin.registerMarkdownPostProcessor(createPostProcessor({ nextId: createIdGenerator() }), POST_PROCESSOR_ORDER);
+	// One listener pair per window: the main window, every pop-out window that
+	// is open now, and every pop-out window opened later.
+	const listened = new WeakSet<Document>();
 	const listen = (doc: Document): void => {
+		if (listened.has(doc)) return;
+		listened.add(doc);
 		plugin.registerDomEvent(doc, "click", (evt) => {
 			handleClick(evt, activate);
 		});
@@ -69,7 +80,8 @@ export function registerFeatures(plugin: TtrpgDicePlugin, history: RollHistory):
 			handleKeydown(evt, activate);
 		});
 	};
-	listen(activeDocument);
+	listen(mainDocument);
+	app.workspace.iterateAllLeaves((leaf) => listen(leaf.view.containerEl.ownerDocument));
 	plugin.registerEvent(app.workspace.on("window-open", (_win, win) => listen(win.document)));
 
 	// Live Preview editor lines (ENV-01, INT-01 Q39 a).
@@ -85,7 +97,7 @@ export function registerFeatures(plugin: TtrpgDicePlugin, history: RollHistory):
 	// Pop-out windows have their own body, so every Markdown leaf is unwrapped
 	// as well (review finding 4).
 	plugin.register(() => {
-		unwrapAll(activeDocument.body);
+		unwrapAll(mainDocument.body);
 		app.workspace.iterateAllLeaves((leaf) => {
 			if (leaf.view instanceof MarkdownView) unwrapAll(leaf.view.containerEl);
 		});
