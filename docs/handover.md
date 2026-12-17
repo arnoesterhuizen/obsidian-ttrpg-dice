@@ -26,11 +26,21 @@ This note is for the next agent or person who picks up the work. It records the 
 
 The plan is in `.agents/tasks/product-build-plan.md` (2026-12-17, untracked). It holds the open decisions D1 to D3 and O1 to O10, the milestones M0 to M5, the product test strategy and the first three tasks. Read it before you start the build.
 
+## Decisions on the build plan (the user, 2026-12-17)
+
+- D1: merge. Tag the last spike commit `spike-final`, then fast-forward `main` to `spike/prototype`. Remove the spike-only code in a separate commit.
+- D2: remove all four spike-only items: the diagnostics modal, the console accessor `ttrpgDiagnostics()`, the cumulative tally and the setting **Enable formula recognition**. The support command was for testing only.
+- D3: no automated Obsidian test harness now. Use the unit tests and a short manual regression pass. Check the plugin once by hand on a public Obsidian build. Revisit a harness if an Obsidian update breaks the plugin.
+- O1: the roll history survives a restart (TRY-02 is now requested). This changes the data model before M3.
+- O4: the user has a phone but rarely uses it for this, because the screen is small. Do not limit the plugin to a screen size. Keep phone testing small.
+- O7: GitHub account `arnoesterhuizen`, repository `obsidian-ttrpg-dice`, public. The `gh` command line tool is installed and signed in. Creating and pushing the repository is a step of the release milestone. Confirm with the user before the first push.
+- O2, O3, O5, O6, O8, O9 and O10 of the plan are still open. The plan holds a recommendation for each.
+
 ## Next steps (not decided by the user)
 
-1. Merge `spike/prototype` into `main`, or keep the prototype as reference only. Ask the user.
-2. Plan the product build from section 10.4 of the requirements and the backlog (B1 to B5, B12).
-3. Decide what happens to the spike-only code: the diagnostics modal, the console accessor `ttrpgDiagnostics()`, the cumulative tally (unreliable on the device), and the setting **Enable formula recognition**.
+1. Start with task 1 of section 10 of the build plan: M0, the documentation baseline (requirements revision 15 with B1 to B5, B12, TRY-02 and TRY-03 as user-requested, and the decisions above). Use a separate reviewer.
+2. Then task 2 (M1): the merge and the removal of the spike-only code, as D1 and D2 decide.
+3. Then task 3 (M2): the vertical notice stack (B12), test-first.
 4. Done 2026-12-17: the three stale device tests S47-11, S47-17 and S47-18 are closed in the requirements.
 
 ## Lessons for the next agent
