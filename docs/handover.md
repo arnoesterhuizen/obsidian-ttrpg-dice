@@ -24,7 +24,7 @@ This note is for the next agent or person who picks up the work. It records the 
 
 ## Product build plan
 
-The plan is in `.agents/tasks/product-build-plan.md` (2026-12-17, untracked). It holds the open decisions D1 to D3 and O1 to O10, the milestones M0 to M5, the product test strategy and the first three tasks. Read it before you start the build.
+The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17). The user's decisions below supersede its open-decision sections where they differ. It holds the open decisions D1 to D3 and O1 to O10, the milestones M0 to M5, the product test strategy and the first three tasks. Read it before you start the build.
 
 ## Decisions on the build plan (the user, 2026-12-17)
 
