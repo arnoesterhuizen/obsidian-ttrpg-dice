@@ -11,8 +11,11 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **ASI**: ability score improvement. It appears in one fixture line of the note.
 - **B1 to B12**: backlog item numbers in `docs/backlog.md`, for example B3 and B12. Revision 15 of the requirements accepts B1 to B5 and B12.
 - **Block ID**: a marker such as `^6d7` at the end of a paragraph. Live Preview shows it. Reading view does not draw it.
-- **Build ID**: the short git commit hash that the build came from. The tester writes it in the Build column of the results ledger.
-- **Blocking**: a test is blocking when a failure would change the design or the data model of the next development step (the tray input and tray log features). The protocol marks each test.
+- **Build ID**: the short git commit hash that the build came from. The tester writes it in the Environment column of the results ledger.
+- **Blocking**: a test is blocking when a failure would change the design or the data model of the next development step (the tray input and tray log features). No active hand test is blocking. The protocol marks what each test gates.
+- **Click guide**: the how-to [Check a click after you turn the plugin on in Settings](how-to/verify-click-after-turning-plugin-on.md). The user ran it on 2026-12-17.
+- **Gates**: a test gates a requirement when the maintainer does not accept the requirement until the test passes. A gate does not stop other work.
+- **Shape version**: a version number inside the saved tray log. It tells the code which shape the saved entries have. The saved tray log has none now (backlog item B15).
 - **Bystander**: text in a fixture that the `Expect` lines do not name. It must not roll.
 - **Callout**: an Obsidian block that starts with `> [!type]` and shows a title and a body. It has a box style.
 - **Caret**: the text cursor in an editor.

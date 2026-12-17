@@ -10,11 +10,23 @@ The protocol had 20 active tests and 81 minutes. It now has 3 active tests and a
 
 1. Kept: HT-02 (the click listener moved to the main window, fix `520824d`), HT-03 (the tray log is saved in `data.json`, new since the spike) and HT-22 (the same on the tablet, reduced to the tap, the typed roll, the restart and the setting).
 2. Retired, with a reason against each ID in the protocol: HT-04, HT-06 to HT-09, HT-11 to HT-16, HT-19 to HT-21 and HT-23 to HT-25. The code that they check did not change since the spike, or the test had priority C.
-3. HT-03 is blocking for the next development step (the tray input and tray log features). HT-02 and HT-22 are not blocking.
+3. HT-03 was marked blocking for the next development step. HT-02 and HT-22 were not blocking. The review fixes of 2026-12-17 changed this (see below).
 4. The sentinel entry rule now covers an empty tray log. Prepare the vault deletes the plugin folder, so a new vault starts with an empty tray log.
 5. The phone sitting is gone. HT-23 is retired.
-6. The ledger records that HT-04 ran on the tablet in the pilot and passed. The pilot build ID was not recorded.
+6. The ledger records that HT-04 ran on the tablet in the pilot and passed. The pilot record names the build as `0.1.0`, HEAD `03d127e` plus uncommitted changes.
 7. The change analysis is in `.agents/tasks/test-plan-cut/analysis.md` (untracked).
+
+## Review fixes (2026-12-17)
+
+The protocol now has 2 active tests (HT-03 and HT-22) and about 25 minutes, or about 20 minutes with the skip steps. The source is the test strategy review of the protocol (untracked, in `.agents/tasks/`).
+
+1. HT-02 is retired. The click guide run of 2026-12-17 is the evidence. It is in the results ledger.
+2. A failure of one test no longer stops the other tests.
+3. HT-22 uses the tapped `1d20+9` entry as the restart marker. The typed roll `1d1+3` is cut. Step "Leave the field" is now "Tap a blank area of the settings tab". HT-03 and HT-22 compare the calculation lines of the top entry after the restart. Entries have no expand control, so the check reads the lines that always show.
+4. The Build column reference, the unobservable "or a later commit" check, the tablet step numbering and the term "cold start" are fixed.
+5. The column Blocking is now Gates. HT-03 gates acceptance of TRY-02. The Sync overwrite of `data.json` is a conditional report to the maintainer. Backlog item B15 holds the shape version question.
+6. README and protocol say that the cause of the Tab limit is not proven. Backlog item B14 holds the T45 evidence.
+7. Prepare the vault has skip steps for a desktop that still runs the click guide build.
 
 ## Quality gate pass 1 changes
 

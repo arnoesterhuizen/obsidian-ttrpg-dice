@@ -2,11 +2,11 @@
 
 This protocol is a how-to guide. It tells you how to test the TTRPG Dice plugin by hand on a desktop and on a tablet. You need no other document. The terms are in the [glossary](glossary.md).
 
-The protocol has 3 active tests: HT-02, HT-03 and HT-22. HT means hand test. The IDs run from HT-01 to HT-25. Twenty-two IDs are retired. An ID is stable and is never reused. The plan is about 26 minutes in 2 sittings. The times in the sitting tables are estimates. Measure each test and write the minutes in the Note column of the results ledger.
+The protocol has 2 active tests: HT-03 and HT-22. HT means hand test. The IDs run from HT-01 to HT-25. Twenty-three IDs are retired. An ID is stable and is never reused. The plan is about 25 minutes in 2 sittings, or about 20 minutes if you skip Prepare the vault on desktop. The times in the sitting tables are estimates. Measure each test and write the minutes in the Note column of the results ledger.
 
 The protocol runs only what changed since the spike. The spike is the build with the tag `spike-final`. Every test of the spike passed on desktop and on tablet (2026-12-14 to 2026-12-17). A hand test stays only if the code that it checks changed since the spike and the unit tests cannot reach it in the real app, or if a failure loses data. The table [What changed since the spike](#what-changed-since-the-spike) shows the reasons.
 
-The build under test is commit `427f964` or a later commit. Rebuild and install the plugin files again before the run. The build holds the saved tray log and the fix `520824d` for a dead click after you turn the plugin on in **Settings**. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet at the same time as the desktop. The [revision record](spike-testing-revisions.md) is for the maintainer. Skip it when you run the tests.
+The build under test has source equal to commit `520824d` or a later commit. The build holds the saved tray log and the fix `520824d` for a dead click after you turn the plugin on in **Settings**. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet at the same time as the desktop. The [revision record](spike-testing-revisions.md) is for the maintainer. Skip it when you run the tests.
 
 ## What the plugin does
 
@@ -30,7 +30,7 @@ This table is a reference. It is the reason for the tests below.
 
 | Area | Changed since the spike? | Hand test |
 |---|---|---|
-| Reading view click | The listeners moved to the main window (fix `520824d`). Recognition did not change. | HT-02 |
+| Reading view click | The listeners moved to the main window (fix `520824d`). Recognition did not change. | Click guide run (see the results ledger). HT-03 step 25 and HT-22 step 26 click after a restart. |
 | Live Preview marks, clicks and command | No. Telemetry only was removed. | None |
 | Tables and stat blocks | No. | None |
 | Keyboard | The key logic did not change. The keydown listener uses the same code as the click listener. | None |
@@ -43,25 +43,25 @@ This table is a reference. It is the reason for the tests below.
 
 ## Sittings
 
-Do the tests of a sitting in the order shown. All 3 tests have priority A. Do all of them. HT-03 and HT-22 close the app, so they come last in each sitting.
+Do the tests of a sitting in the order shown. Both tests have priority A. Do both. Each test runs whatever the other test reports. HT-03 and HT-22 close the app, so they come last in each sitting.
 
-| Test | Priority | Blocking | Why |
+| Test | Priority | Gates | Why |
 |---|---|---|---|
-| HT-02 | A | No | A dead click is a defect to fix. It changes no design. It is the gate for HT-03. |
-| HT-03 | A | Yes | The next tray work reads the saved tray log. If the save or the restore fails, the data model of that work changes. |
-| HT-22 | A | No | The tablet uses the same save code as HT-03. A failure only on the tablet is a defect in timing or in the way you close the app. If Obsidian Sync overwrites the tray log, tell the maintainer before the tray work starts. |
+| HT-03 | A | Acceptance of TRY-02 (the saved tray log) | A failure means the tray log or the setting is lost. The likely fix is a bug fix, not a new data model. Do not accept TRY-02 until HT-03 passes. HT-03 does not stop the tray input work. |
+| HT-22 | A | Acceptance of TRY-02 on the tablet | The tablet uses the same save code as HT-03. A failure only on the tablet is a defect in timing or in the way you close the app. |
 
-Blocking means that a failure would change the design or the data model of the next development step. That step is the tray input and the tray log features (the example list, the click on a tray entry, the **Clear** button, and the input that clears only after a typed roll).
+No hand test blocks development. Blocking means that a failure would change the design or the data model of the next development step. One case can do this. If Obsidian Sync overwrites `data.json` in HT-22, tell the maintainer before the tray work starts. This would reopen how the plugin stores the tray log. This case is conditional. It is not a failure of a step.
 
-### Sitting 1: desktop, about 15 minutes
+The saved tray log has no shape version. Removing the repeated formula line (backlog item B1) may change the stored lines. The maintainer decides on a shape version before B1 is built. See the backlog. No hand test settles this.
 
-| Order | Test | Subject | Priority | Minutes |
+### Sitting 1: desktop, about 13 minutes, or about 8 minutes if you skip Prepare the vault
+
+| Order | Test | Subject | Priority | Minutes (estimate) |
 |---|---|---|---|---|
-| 0 | Prepare the vault | Install the plugin | A | 7 |
-| 1 | HT-02 | Click a formula in Reading view | A | 3 |
-| 2 | HT-03 | Keep the tray log and the setting after a restart | A | 5 |
+| 0 | Prepare the vault | Install the plugin | A | 7, or 2 if you skip it |
+| 1 | HT-03 | Keep the tray log and the setting after a restart | A | 6 |
 
-### Sitting 2: tablet, about 11 minutes
+### Sitting 2: tablet, about 12 minutes
 
 The tablet has a hardware keyboard. The user confirmed this.
 
@@ -70,9 +70,9 @@ Obsidian Sync copies `data.json` from the desktop. After a sync, the tray log of
 | Order | Test | Subject | Priority | Minutes |
 |---|---|---|---|---|
 | 0 | Prepare the vault | Install the plugin (tablet part) | A | 5 |
-| 1 | HT-22 | Tap, type, restart and keep the tray log and the setting | A | 6 |
+| 1 | HT-22 | Tap, restart and keep the tray log and the setting | A | 7 |
 
-If HT-02 fails, stop. Do not start HT-03 or the tablet sitting.
+Totals: 13 + 12 = 25 minutes with Prepare the vault, 8 + 12 = 20 minutes with the skip. These are estimates.
 
 ## How to read a test
 
@@ -102,44 +102,63 @@ Words that the tests use:
 
 Do this once for each device. Do it again if the plugin files change.
 
+### Skip on desktop
+
+If the scratch vault from the [click guide](how-to/verify-click-after-turning-plugin-on.md) still has the plugin installed with source equal to commit `520824d` or later, skip the install steps 1 to 19. Do these four skip steps instead:
+
+1. Close Obsidian.
+2. In the folder `.obsidian/plugins/ttrpg-dice` of the scratch vault, delete `data.json` if it exists.
+3. Start Obsidian and open the scratch vault.
+4. Go to HT-03.
+
+You cannot see the installed build in Obsidian. The version `0.1.0` is the same for every build. To check the files, run `Get-FileHash main.js` in the repository root. Run it again in the plugin folder. Expected: the two hashes are equal. Equal hashes show only that the installed file is the same as the file in the repository root. They do not show which commit built that file. If the hashes differ, or you are not sure, do the install steps 1 to 19.
+
+If you run HT-22, do the tablet steps 1 to 11 in the section Tablet steps.
+
+### Install steps
+
 1. In the repository, run `npm run build`. The build writes `main.js` at the repository root.
 2. In the repository, run `git rev-parse --short HEAD`.
-3. Write down the result. This is the build ID. Write it in the Build column of the results ledger.
-   - Expected: the build ID is `427f964` or a later commit.
-4. In the repository, run `git status --short -- src styles.css manifest.json`.
+3. Write down the result. This is the build ID.
+4. Write the build ID in the Environment column of the results ledger.
+5. In the repository, run `git branch --contains 520824d`.
+   - Expected: the list shows your current branch, marked with `*`. The branch then holds commit `520824d`.
+6. In the repository, run `git status --short -- src styles.css manifest.json`.
    - Expected: the command prints nothing. If it prints file names, the build has changes that the build ID does not show. Write the file names in the Note column of the results ledger.
-5. Create a scratch vault. Do not use your real vault.
-6. Copy `docs/spike-test-note.md` into the vault.
-7. Open **Settings → Community plugins**.
-8. Select **Turn on community plugins** if the button shows.
-9. Close **Settings**.
-10. In the vault folder, create the folder `.obsidian/plugins` if it is missing.
-11. In the folder `plugins`, delete the folder `ttrpg-dice` if it exists. The plugin then starts with no `data.json`.
-12. Create the folder `ttrpg-dice`.
-13. Copy `main.js`, `manifest.json` and `styles.css` from the repository root into that folder.
-14. Restart Obsidian.
-15. Open **Settings → Community plugins**.
-16. Turn on **TTRPG Dice**.
-17. In **Settings → Community plugins**, read the version in the row of **TTRPG Dice**.
-    - Expected: the version is `0.1.0`. If it is not, the old files are still in use. Stop and repeat from step 11.
+7. Create a scratch vault. Do not use your real vault.
+8. Copy `docs/spike-test-note.md` into the vault.
+9. Open **Settings → Community plugins**.
+10. If the button **Turn on community plugins** shows, select it.
+11. Close **Settings**.
+12. If the folder `.obsidian/plugins` is missing in the vault folder, create it.
+13. If the folder `ttrpg-dice` exists in the folder `plugins`, delete it. The plugin then starts with no `data.json`.
+14. Create the folder `ttrpg-dice`.
+15. Copy `main.js`, `manifest.json` and `styles.css` from the repository root into that folder.
+16. Restart Obsidian.
+17. Open **Settings → Community plugins**.
+18. Turn on **TTRPG Dice**.
+19. In **Settings → Community plugins**, read the version in the row of **TTRPG Dice**.
+    - Expected: the version is `0.1.0`. If it is not, the old files are still in use. Stop and repeat from install step 13.
 
-The version `0.1.0` is the same for every build. It does not prove which build runs. This is a known residual risk (U-30). The deleted folder in step 11 lowers it.
+The version `0.1.0` is the same for every build. It does not prove which build runs. This is a known residual risk (U-30). The deleted folder in install step 13 lowers it.
 
-If a click on a formula does nothing right after you turn the plugin on in step 16, the fix `520824d` did not work in the real app, or the plugin files are old. HT-02 is the test for this. Write down the build ID and report it.
+If a click on a formula does nothing right after you turn the plugin on in install step 18, the fix `520824d` did not work in the real app, or the plugin files are old. HT-03 step 25 and HT-22 step 26 click a formula and report their own result. Write down the build ID and report it.
 
-Tablet only. Obsidian Sync copies the plugin files and the test note. The scratch vault must be a vault that Obsidian Sync already syncs to the tablet.
+### Tablet steps
 
-- Do steps 1 to 17 on the desktop. Do not do them on the tablet.
-- In **Settings → Sync**, turn on **Installed community plugins** and **Active community plugin list**. These names are UNVERIFIED. Write down the names that you see.
-- Wait until Sync shows that it is up to date on both devices.
-- On the tablet, open **Settings → Community plugins** and turn on **TTRPG Dice**.
-- Do steps 18 to 21 on the tablet. Skip them if the Quick Action is already set.
-- If a plugin file or the test note is missing on the tablet, write that down.
+Do these steps only for HT-22. Obsidian Sync copies the plugin files and the test note. The scratch vault must be a vault that Obsidian Sync already syncs to the tablet. First do the install steps 1 to 19 on the desktop, or the skip steps if they apply. The names of the Sync controls in tablet steps 2 and 3 are UNVERIFIED. Write down the names that you see.
 
-18. Open **Settings**.
-19. Find **Configure mobile Quick Action** in **Settings → Mobile**, or with the settings search.
-20. Select **Command palette** as the action.
-21. Check the action. Expected: a swipe down from the top of a note shows the command palette. Use this swipe wherever a test says "open the command palette".
+1. On the desktop, open **Settings → Sync**.
+2. Turn on **Installed community plugins**.
+3. Turn on **Active community plugin list**.
+4. Wait until Sync shows that it is up to date on both devices.
+5. On the tablet, open **Settings → Community plugins**.
+6. Turn on **TTRPG Dice**.
+7. If a plugin file or the test note is missing on the tablet, write that down.
+8. If the Quick Action is not set, open **Settings** on the tablet. If it is set, stop here.
+9. Find **Configure mobile Quick Action** in **Settings → Mobile**, or with the settings search.
+10. Select **Command palette** as the action.
+11. Check the action. Expected: a swipe down from the top of a note shows the command palette. Use this swipe wherever a test says "open the command palette".
 
 ### Open the tray
 
@@ -173,44 +192,12 @@ If the command palette does not list the command, write that down. On desktop, t
 
 ---
 
-## HT-02 Click a formula in Reading view
-
-- Goal: find out if one click on a formula in Reading view rolls exactly one time and shows the result in the notice and the tray log, right after you turn the plugin on in **Settings**. Prepare the vault deletes the plugin folder, so the plugin starts with no `data.json`. A failure means the main feature does not work, or it rolls two times. This test is the gate for HT-03.
-- Environment: desktop, build under test, scratch vault, `spike-test-note.md`.
-- Mode or state: Reading view. The tray is open.
-- Precondition: Prepare the vault is done on this desktop. Do this test right after Prepare the vault. Use the procedure Open the tray before step 1.
-- Traces to: PE-02, RES-01, RES-03, INT-01, TRY-01, U-01, U-02, U-13, U-17.
-
-Steps:
-
-1. Open `spike-test-note.md`.
-2. Switch to Reading view if the note is in an editing mode. Use the procedure Switch to Reading view.
-3. Find the text `+9 to hit` in Section 1.
-4. Look at `+9` and at `to hit`.
-   - Expected: only `+9` has link style.
-5. Write down the header formula and the result of the top entry of the tray log. This is the sentinel entry. Write none if the tray log is empty.
-6. Click `+9` one time.
-   - Expected: a notice shows one number from 10 to 29.
-7. Write down the number in the notice.
-8. Look at the tray log.
-   - Expected: exactly one new entry shows above the sentinel entry, and its header formula is `1d20+9`.
-9. Compare the result in the new entry with the number from step 7.
-   - Expected: the two numbers are equal.
-
-Cleanup: none. The entries stay in the tray log.
-
-On failure: take a screenshot of the note and the tray. Write down the number in the notice, the number of new tray entries, if `+9` had link style, and what you did to recover. If the click did nothing, restart Obsidian and click `+9` again. Write down the result. This UNVERIFIED recovery lets you run the other tests. Report the failure with the build ID.
-
-Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
-
----
-
 ## HT-03 Keep the tray log and the setting after a restart
 
-- Goal: find out if a typed formula rolls, if the tray log shows the same entries in the same order after you close and start Obsidian, if the setting **Notification duration** keeps its value, and if a click rolls in the note that Obsidian restores. The plugin saves the tray log and the setting in one file. A failure means the tray log or the setting is lost or changed, or a restored note does not roll. This test is blocking.
+- Goal: find out if the tray log (with its calculation lines) and the setting **Notification duration** keep their values after you close and start Obsidian, and if a click rolls in the note that Obsidian restores. A failure means the tray log or the setting is lost or changed, or a restored note does not roll. This test gates the acceptance of TRY-02. It does not stop the tray input work.
 - Environment: desktop, build under test, scratch vault.
 - Mode or state: the plugin is on. The setting **Notification duration** is 5.
-- Precondition: HT-02 passed. Obsidian on the tablet is closed. Obsidian Sync copies `data.json`, so an open tablet can change the tray log of the desktop.
+- Precondition: Prepare the vault is done on this desktop, or its skip steps are done. Obsidian on the tablet is closed. Obsidian Sync copies `data.json`, so an open tablet can change the tray log of the desktop. This test runs whatever any other test reports.
 - Traces to: PE-02, TRY-01, TRY-02, RES-03, RES-07, U-13, U-31, U-16, U-17.
 
 Steps:
@@ -231,43 +218,46 @@ Steps:
 11. Open `spike-test-note.md` in Reading view. Leave it open.
 12. Look at the top entry of the tray log.
     - Expected: the entry header has the formula `1d1+3` and the result `4`.
-13. Write down the header formula and the result of the top 3 entries of the tray log. Write all entries if the log has fewer than 3.
-14. Wait 5 seconds.
-15. Close every Obsidian window with the **X** button of the window.
-16. Check the screen.
+13. Write down the header formula and the result of the top 3 entries of the tray log. If the log has fewer than 3 entries, write all entries.
+14. Write down the calculation lines under the header of the top entry.
+15. Wait 5 seconds.
+16. Close every Obsidian window with the **X** button of the window.
+17. Check the screen.
     - Expected: no Obsidian window shows.
-17. Wait 5 seconds.
-18. Start Obsidian and open the scratch vault.
-19. Look at the tab of the note.
+18. Wait 5 seconds.
+19. Start Obsidian and open the scratch vault.
+20. Look at the tab of the note.
     - Expected: `spike-test-note.md` is open in Reading view. If it is not, write that down and open the note in Reading view. This is a record, not a pass or fail.
-20. Open the tray.
+21. Open the tray.
     - Expected: the entries have the same header formulas, the same results and the same order as the list from step 13.
-21. Open **Settings → TTRPG Dice**.
+22. Look at the calculation lines under the header of the top entry. Do not select the entry.
+    - Expected: the lines are the same as the lines from step 14.
+23. Open **Settings → TTRPG Dice**.
     - Expected: the setting **Notification duration** shows 7.
-22. Close **Settings**.
-23. Click `+9` in Section 1 one time.
-    - Expected: exactly one notice shows, with one number from 10 to 29. The plugin rolls after a cold start.
+24. Close **Settings**.
+25. Click `+9` in Section 1 one time.
+    - Expected: exactly one notice shows, with one number from 10 to 29. The plugin rolls after the restart.
 
-Cleanup: set **Notification duration** to `5` and click a blank area of the settings tab. Click the tray input, press Ctrl+A and press Backspace if the input holds text.
+Cleanup: set **Notification duration** to `5` and click a blank area of the settings tab. If the tray input holds text, click it, press Ctrl+A and press Backspace.
 
-On failure: take a screenshot of the tray log. Write down the list from step 13 and the list that you see after step 20. Write down the value of the setting. Write down if Obsidian Sync was on and if the tablet was open.
+On failure: take a screenshot of the tray log. Write down the list from step 13, the lines from step 14, and what you see after steps 21 and 22. Write down the value of the setting. Write down if Obsidian Sync was on and if the tablet was open. If the click in step 25 does nothing, write down the build ID. This is the dead click of backlog item B13.
 
 Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
 ---
 
-## HT-22 Tap, type, restart and keep the tray log and the setting (tablet)
+## HT-22 Tap, restart and keep the tray log and the setting (tablet)
 
-- Goal: find out if a tap on a formula rolls one time on the tablet, if a typed formula rolls, if the tray log and the setting **Notification duration** survive a close and start of the app on the tablet, and if a tap rolls in the note that Obsidian restores. A failure means a tablet user loses the tray log or the setting, or the tap does nothing on the new build. The touch gestures and the drawing of the tray entry did not change since the spike, so this test does not check them.
-- Environment: tablet with a hardware keyboard, build under test, scratch vault.
+- Goal: find out if a tap rolls one time on the tablet, and if the tray log (with its calculation lines) and the setting **Notification duration** keep their values after you close and start the app. A failure means a tablet user loses the tray log or the setting, or the tap does nothing on the new build. This test gates the acceptance of TRY-02 on the tablet. The touch gestures, the typed roll and the drawing of the tray entry did not change since the spike, so this test does not check them.
+- Environment: tablet, build under test, scratch vault.
 - Mode or state: the plugin is on. The setting **Notification duration** is 5. The drawer is closed.
-- Precondition: HT-02 passed. Obsidian on the desktop is closed. Obsidian Sync copies `data.json`, so an open desktop can change the tray log of the tablet. Obsidian Sync can also copy the desktop entries to the tablet. This is expected. The plugin version is `0.1.0`.
-- Traces to: TRY-01, TRY-02, RES-01, RES-03, RES-07, INT-01, ENV-02, U-13, U-31, U-19, U-22, U-16, U-17.
+- Precondition: the tablet steps of Prepare the vault are done. Obsidian on the desktop is closed. Obsidian Sync copies `data.json`, so an open desktop can change the tray log of the tablet. Obsidian Sync can also copy the desktop entries to the tablet. This is expected. The plugin version is `0.1.0`. This test runs whatever any other test reports.
+- Traces to: TRY-02, RES-01, RES-03, RES-07, INT-01, ENV-02, U-31, U-19, U-22, U-16, U-17.
 
 Steps:
 
 1. Open `spike-test-note.md`.
-2. Switch to Reading view if the note is in an editing mode. Use the procedure Switch to Reading view.
+2. If the note is in an editing mode, switch to Reading view. Use the procedure Switch to Reading view.
 3. Open the tray.
 4. Write down the header formula and the result of the top entry of the tray log. This is the sentinel entry. Write none if the tray log is empty.
 5. Close the drawer.
@@ -275,42 +265,36 @@ Steps:
    - Expected: exactly one notice shows, with one number from 10 to 29. The drawer stays closed.
 7. Write down the number in the notice.
 8. Open the tray.
-   - Expected: exactly one new entry shows above the sentinel entry. Its header formula is `1d20+9`. Its result equals the number from step 7.
-9. Tap the tray input.
-10. Press Ctrl+A on the hardware keyboard.
-11. Press Backspace.
-    - Expected: the input is empty.
-12. Type `1d1+3` in the tray input.
-13. Press Enter.
-    - Expected: a notice shows the text `4`.
-14. Open **Settings → TTRPG Dice**.
+   - Expected: exactly one new entry shows above the sentinel entry. Its header formula is `1d20+9`. Its result equals the number from step 7. This is the restart marker.
+9. Write down the header formula and the result of the top 3 entries of the tray log. If the log has fewer than 3 entries, write all entries.
+10. Write down the calculation lines under the header of the top entry.
+11. Close the drawer.
+12. Open **Settings → TTRPG Dice**.
     - Expected: the settings tab shows the setting **Notification duration**.
-15. Set **Notification duration** to `7`.
-16. Leave the field.
+13. Set **Notification duration** to `7`.
+14. Tap a blank area of the settings tab, outside the field.
     - Expected: the field shows 7.
-17. Close **Settings**.
-18. Open the tray.
-    - Expected: the top entry has the header formula `1d1+3` and the result `4`.
-19. Write down the header formula and the result of the top 3 entries of the tray log. Write all entries if the log has fewer than 3.
-20. Close the drawer.
-21. Wait 5 seconds.
-22. Close the app from the app switcher.
-23. Wait 5 seconds.
-24. Start Obsidian and open the scratch vault.
-25. Look at the tab of the note.
+15. Close **Settings**.
+16. Wait 5 seconds.
+17. Close the app from the app switcher.
+18. Wait 5 seconds.
+19. Start Obsidian and open the scratch vault.
+20. Look at the tab of the note.
     - Expected: `spike-test-note.md` is open in Reading view. If it is not, write that down and open the note in Reading view. This is a record, not a pass or fail.
-26. Open the tray.
-    - Expected: the entries have the same header formulas, the same results and the same order as the list from step 19.
-27. Open **Settings → TTRPG Dice**.
+21. Open the tray.
+    - Expected: the entries have the same header formulas, the same results and the same order as the list from step 9.
+22. Look at the calculation lines under the header of the top entry. Do not select the entry.
+    - Expected: the lines are the same as the lines from step 10.
+23. Close the drawer.
+24. Open **Settings → TTRPG Dice**.
     - Expected: the setting **Notification duration** shows 7.
-28. Close **Settings**.
-29. Close the drawer.
-30. Tap `+9` in Section 1 one time.
-    - Expected: exactly one notice shows, with one number from 10 to 29. The plugin rolls after a cold start.
+25. Close **Settings**.
+26. Tap `+9` in Section 1 one time.
+    - Expected: exactly one notice shows, with one number from 10 to 29. The plugin rolls after the restart.
 
-Cleanup: set **Notification duration** to `5`. Open the tray. Tap the tray input, press Ctrl+A on the hardware keyboard, press Backspace, then close the drawer.
+Cleanup: set **Notification duration** to `5`. Open the tray, tap the tray input, press Ctrl+A on the hardware keyboard if the input holds text, press Backspace, then close the drawer.
 
-On failure: take a screenshot of the tray log. Write down the failed step, both lists of steps 19 and 26, the value of the setting, and how you closed the app. Write down if Obsidian Sync was on, and if entries that you rolled on the tablet are missing. Report that before the tray work starts.
+On failure: take a screenshot of the tray log. Write down the failed step, the lists of steps 9 and 21, the lines of steps 10 and 22, the value of the setting, and how you closed the app. Write down if Obsidian Sync was on. If an entry that you rolled on the tablet is missing after the restart, Obsidian Sync may have overwritten `data.json`. Tell the maintainer before the tray work starts, because this would reopen how the plugin stores the tray log. If the tap in step 26 does nothing, write down the build ID.
 
 Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
@@ -322,13 +306,13 @@ The question IDs (U-nn) of each test are on its Traces to line.
 
 | Requirement | Tests | Question that the tests answer |
 |---|---|---|
-| PE-02 | HT-02, HT-03 | Does a click roll after you turn the plugin on in **Settings**, and after a restart? |
-| RES-01 | HT-02, HT-22 | Does one click or tap roll once, show a notice, and fill the tray without moving the screen? |
-| RES-03 | HT-02, HT-03, HT-22 | Does the notice show the total or the outcome? |
+| PE-02 | HT-03 | Does a click roll after a restart? The click guide run covers a click after you turn the plugin on in **Settings**. |
+| RES-01 | HT-22 | Does one tap roll once and show a notice? The click guide run covers one click on desktop. |
+| RES-03 | HT-03, HT-22 | Does the notice show the total or the outcome? |
 | RES-07 | HT-03, HT-22 | Does the setting **Notification duration** survive a restart? |
-| INT-01 | HT-02, HT-22 | Does one click or tap roll once? |
-| TRY-01 | HT-02, HT-03, HT-22 | Does the tray open and roll a typed formula? |
-| TRY-02 | HT-03, HT-22 | Does the tray log survive a restart? |
+| INT-01 | HT-22 | Does one tap roll once? The click guide run covers one click on desktop. |
+| TRY-01 | HT-03 | Does the tray open and roll a typed formula? |
+| TRY-02 | HT-03, HT-22 | Does the tray log, with its calculation lines, survive a restart? |
 | ENV-02 | HT-22 | Does the new build load and roll by touch on a tablet? |
 
 ## What each result settles
@@ -337,26 +321,26 @@ Use this table when you fill the results ledger. Copy the decision into the last
 
 | Test | A pass settles | A fail leads to |
 |---|---|---|
-| HT-02 | The main click works, and the fix `520824d` holds in the real app. HT-03 can run. | Stop the sittings. Report the build ID. |
-| HT-03 | The typed roll, the tray log and the setting survive a desktop restart. The tray work can build on the saved tray log. | A bug report. TRY-02 is not met. Do not start the tray work until it is fixed. |
-| HT-22 | The new build loads on the tablet. A tap rolls. The tray log and the setting survive a tablet restart. | A bug report. TRY-02 is not met on the tablet. |
+| HT-03 | The typed roll, the tray log with its calculation lines, and the setting survive a desktop restart. A click rolls after the restart. TRY-02 can be accepted on desktop. | A bug report. TRY-02 is not accepted. The tray input work can continue. |
+| HT-22 | The new build loads on the tablet. A tap rolls. The tray log with its calculation lines and the setting survive a tablet restart. TRY-02 can be accepted on the tablet. | A bug report. TRY-02 is not accepted on the tablet. If Obsidian Sync overwrote `data.json`, tell the maintainer before the tray work starts. |
 
 ## Retired tests
 
-A retired test keeps its ID. The ID is never reused. Its steps are not in this protocol. Each row says why, and where the check went. The date of the cut is 2026-12-17.
+A retired test keeps its ID. The ID is never reused. Its steps are not in this protocol. To read the old steps, run `git show 6239936:docs/spike-testing.md`. Each row says why, and where the check went. The date of the cut is 2026-12-17.
 
 A row that starts with "Cut" is a test that was cut on 2026-12-17. The cut keeps only the tests that check code that changed since the spike, or a risk of data loss. The evidence is the diff `git diff spike-final..HEAD` of `src/`, `styles.css` and `manifest.json`.
 
 | Test | Reason | Where the check went |
 |---|---|---|
-| HT-01 | Open the tray and roll a typed formula. Duplicate. The typed roll and the entry are in HT-03 steps 5, 6 and 12. The unit tests in `test/ui/tray-view.test.ts` cover the typed roll. The pilot passed this test. The pilot build ID was not recorded. | Open the tray, HT-03 |
-| HT-04 | Cut. Tap a formula with the tray closed. The user confirmed that HT-04 ran on the tablet in the pilot and passed. The pilot build ID was not recorded. The tap code and the fill code did not change since the spike (spike tests T59, T60 and T73). HT-22 step 6 taps once on the new build. | HT-22 |
-| HT-05 | Click a formula after you turn the plugin on again. Prepare the vault step 16 and HT-02 run the trigger on every new install. The unit tests in `test/plugin-first-run.test.ts` cover the turn-off. | Prepare the vault, HT-02 |
-| HT-06 | Cut. Roll different text shapes in Reading view. `src/reading/dom-map.ts`, `src/reading/wrap.ts` and `src/recognise/` did not change. The spike walked every section (T02 to T22). HT-02 checks that the click listener reaches the note. | HT-02 |
+| HT-01 | Open the tray and roll a typed formula. Duplicate. The typed roll and the entry are in HT-03 steps 5, 6 and 12. The unit tests in `test/ui/tray-view.test.ts` cover the typed roll. The pilot passed this test. The pilot record names the build as `0.1.0`, HEAD `03d127e` plus uncommitted changes. What the user installed is not confirmed. | Open the tray, HT-03 |
+| HT-02 | Retired 2026-12-17. Click a formula in Reading view after you turn the plugin on in **Settings**. The user ran the [click guide](how-to/verify-click-after-turning-plugin-on.md) on desktop on 2026-12-17, on source equal to commit `520824d` or later. All steps passed except the Tab step (step 12), which is a known limit. That run covers the same path: no `data.json`, turn the plugin on in **Settings**, click `+9`, one new tray entry. The run has no per-step ledger and the installed build was not recorded. HT-03 step 25 and HT-22 step 26 click after a restart. | The click guide, HT-03, HT-22 |
+| HT-04 | Cut. Tap a formula with the tray closed. The user confirmed that HT-04 ran on the tablet in the pilot and passed. The pilot record names the build as `0.1.0`, HEAD `03d127e` plus uncommitted changes. What the user installed is not confirmed. The tap code and the fill code did not change since the spike (spike tests T59, T60 and T73). HT-22 step 6 taps once on the new build. | HT-22 |
+| HT-05 | Click a formula after you turn the plugin on again. Install step 18 of Prepare the vault and the click guide run the trigger. The unit tests in `test/plugin-first-run.test.ts` cover the turn-off. | Prepare the vault, click guide |
+| HT-06 | Cut. Roll different text shapes in Reading view. `src/reading/dom-map.ts`, `src/reading/wrap.ts` and `src/recognise/` did not change. The spike walked every section (T02 to T22). The click guide run shows that the click listener reaches the note. | Click guide |
 | HT-07 | Cut. Text that must not roll in Reading view. Priority C. The recogniser did not change. A failure only offers an extra roll. | None |
 | HT-08 | Cut. Roll in tables and stat blocks in Reading view. The table-cell path did not change (spike tests T30 to T38 and T78). | None |
 | HT-09 | Cut. Fill the tray with an unfinished formula. `src/roll/pending.ts` and `src/ui/open-tray.ts` did not change. A click never focuses the tray. The spike passed T40, T41 and T73. | None |
-| HT-10 | Roll with the keyboard. Step 4 cannot pass in `spike-test-note.md`. The note has properties, and Tab does not reach a formula in Reading view of a note with properties. This is Obsidian behaviour. The user accepted this limit on 2026-12-17. | None |
+| HT-10 | Roll with the keyboard. Step 4 cannot pass in `spike-test-note.md`. The note has properties, and Tab does not reach a formula in Reading view of a note with properties. The cause is not proven. It is most likely native Obsidian behaviour of the properties area (backlog item B14). The user accepted this limit on 2026-12-17. | None |
 | HT-11 | Cut. Marks in Live Preview and Source mode. The mark logic did not change. Only the tally and the log were removed from `src/live-preview/extension.ts`. The spike passed T23, T29, T77 and T78. | None |
 | HT-12 | Cut. Click, select and edit in Live Preview. `src/live-preview/click.ts` lost only the enabled check and the log call. The spike passed T24 and T25. | None |
 | HT-13 | Cut. Click in tables and callouts in Live Preview. The guard against a double roll did not change. The spike passed T32, T38 and T78. | None |
@@ -369,7 +353,7 @@ A row that starts with "Cut" is a test that was cut on 2026-12-17. The cut keeps
 | HT-20 | Cut. Count how many taps hit a formula. Priority C. It had no pass or fail. The stylesheet has no new padding rule. | None |
 | HT-21 | Cut. Touch in Live Preview. The code did not change. The spike passed T59 and T32 on the tablet. | None |
 | HT-23 | Cut. Tap a formula on a phone. Priority C. The user rarely uses a phone. The code is the same as on the tablet. | None |
-| HT-24 | Cut. Roll with the keyboard in a note with no properties. Priority C. The key logic did not change. HT-02 shows that the listener setup runs for the main window. Tab in Reading view of a note with properties does not reach a formula. This is Obsidian behaviour and a known limit that the user accepted. | None |
+| HT-24 | Cut. Roll with the keyboard in a note with no properties. Priority C. The key logic did not change. The click guide run shows that the listener setup runs for the main window. Tab in Reading view of a note with properties does not reach a formula. The cause is not proven. It is most likely native Obsidian behaviour (backlog item B14). The user accepted this limit. | None |
 | HT-25 | Cut. Open and scroll the largest note of your vault. Priority C. It had no pass or fail. The post-processor does less work than in the spike. | None |
 
 Steps that were cut inside HT-22:
@@ -378,6 +362,7 @@ Steps that were cut inside HT-22:
 |---|---|
 | Type `15d12+75`, tap the dice line, look at all dice | `src/ui/tray-render.ts` did not change. The unit tests in `test/ui/tray-render.test.ts` cover the drawing. The spike had no hand step for it. Test it again when the tray entry changes (the click on a tray entry). |
 | Type `2d20kh1`, look at the struck die | Same reason. |
+| Type `1d1+3` and compare the entries before and after the restart | The tapped `1d20+9` entry is the restart marker. The unit tests in `test/ui/tray-view.test.ts` cover the typed roll. HT-03 keeps the typed roll on desktop. |
 
 ## Not tested by hand
 
@@ -386,14 +371,14 @@ These questions have no hand test. The reason is in the last column.
 | Question | Why there is no hand test |
 |---|---|
 | A pop-out window that is open when you turn the plugin on | New code in `src/features.ts` (`iterateAllLeaves`). No unit test reaches it. A failure is a dead click in that window. Residual risk. |
-| The keydown listener on the main window | It uses the same code as the click listener. The unit tests cover the key logic, not the listener. HT-02 shows that the click listener runs. This is INFERRED for the keydown listener. |
-| Tab reaches a formula in Reading view of a note that has properties | Known limit. The user accepted it on 2026-12-17. It is Obsidian behaviour. The README lists it under **Known limits**. |
+| The keydown listener on the main window | It uses the same code as the click listener. The unit tests cover the key logic, not the listener. The click guide run shows that the click listener runs. This is INFERRED for the keydown listener. |
+| Tab reaches a formula in Reading view of a note that has properties | Known limit. The user accepted it on 2026-12-17. The cause is not proven. It is most likely native Obsidian behaviour. Spike test T45 passed in the same test note on 2026-12-14. The Obsidian version of that run is not recorded. The README lists the limit under **Known limits**. |
 | Several notices at the same time | Obsidian draws its own notices. The spike tested the same behaviour (T70). |
 | A damaged tray log file starts an empty tray (U-33) | The unit tests. The how-to [verify roll history after restart](how-to/verify-roll-history-after-restart.md) holds that check. HT-03 and HT-22 check only a normal restart. |
 | A roll made less than 1 second before you close the app is saved (U-32) | Not reliably testable by hand. HT-03 and HT-22 wait 5 seconds. This stays open. |
-| Obsidian Sync copies `data.json` between devices | UNVERIFIED and out of scope. HT-22 asks you to report a missing entry. |
+| Obsidian Sync copies `data.json` between devices | UNVERIFIED and out of scope. HT-22 asks you to report a missing entry. If Sync overwrites `data.json`, tell the maintainer before the tray work starts. |
 | A screen reader says the notice text (U-29) | Nothing. No screen reader is available. This stays open. |
-| Two builds with the same version number look the same (U-30) | Residual risk. The step in Prepare the vault that deletes the old folder lowers it. It does not remove it. |
+| Two builds with the same version number look the same (U-30) | Residual risk. The install step in Prepare the vault that deletes the old folder lowers it. The hash check in the skip steps shows only that two files are equal. It does not remove it. |
 | The minimum Obsidian version (U-28) | The type definitions. No older build is available. |
 | The tray features that follow (the example list, the click on a tray entry, the **Clear** button) | Not built. Write the hand tests when they are built. |
 
@@ -405,7 +390,7 @@ Record each result in one row. Do not delete a row.
 |---|---|
 | Test | The test ID. |
 | Date | The date of the run, as year-month-day. |
-| Environment | The device, the Obsidian version and the build ID from Prepare the vault. |
+| Environment | The device, the Obsidian version and the build ID from Prepare the vault. If you used the skip steps, write "skip steps" and the hash result. |
 | Outcome | Pass, fail, blocked or not run. |
 | Note | Minutes that the test took, what you did to recover, and the facts that the On failure line asks for. |
 | Settles | The decision that the result settles. Copy it from the table What each result settles. |
@@ -421,11 +406,12 @@ Rules:
 
 | Test | Date | Environment | Outcome | Note | Settles |
 |---|---|---|---|---|---|
-| Prepare the vault | pilot, date not recorded | Desktop, build not recorded | Pass | The files may be older than the latest build. Install again if in doubt. | |
-| HT-01 | pilot, date not recorded | Desktop, build not recorded | Pass | Retired. The tray input keeps its text after a typed roll. This is not a defect. | |
-| HT-02 | pilot, date not recorded | Desktop, build not recorded | Fail, then pass | The first click on `+9` did nothing. After a plugin reload it passed. The cause is in commit `520824d`. Run again on the current build. | |
-| HT-03 | pilot, date not recorded | Desktop, build not recorded | Pass, then changed | The tray log survived a restart. The steps changed. Run again. | |
-| HT-04 | pilot, date not recorded | Tablet, build not recorded | Pass | The user confirmed that HT-04 ran on the tablet in the pilot and passed. The pilot build ID was not recorded. Retired 2026-12-17: cut to changed behaviour. HT-22 step 6 taps once on the new build. | |
+| Prepare the vault | pilot, date not recorded | Desktop, `0.1.0`, HEAD `03d127e` plus uncommitted changes (pilot record; what the user installed is not confirmed) | Pass | The files may be older than the latest build. Install again if in doubt. | |
+| Click guide run | 2026-12-17 | Desktop, source equal to commit `520824d` or later. The installed build and the Obsidian version were not recorded. | Pass, except the Tab step | The user ran [the click guide](how-to/verify-click-after-turning-plugin-on.md). All steps passed except step 12, where Tab does not reach a formula in a note with properties (accepted known limit, backlog item B14). The guide has no per-step ledger, so the result of each step was not recorded. This run is the evidence for the retirement of HT-02. | A click rolls once after you turn the plugin on in **Settings** (RES-01, INT-01 on desktop). |
+| HT-01 | pilot, date not recorded | Desktop, `0.1.0`, HEAD `03d127e` plus uncommitted changes (pilot record) | Pass | Retired. The tray input keeps its text after a typed roll. This is not a defect. | |
+| HT-02 | pilot, date not recorded | Desktop, `0.1.0`, HEAD `03d127e` plus uncommitted changes (pilot record) | Fail, then pass | The first click on `+9` did nothing. After a plugin reload it passed. The cause is in commit `520824d`. Retired 2026-12-17. The click guide run of 2026-12-17 is the evidence (see the row Click guide run). | |
+| HT-03 | pilot, date not recorded | Desktop, `0.1.0`, HEAD `03d127e` plus uncommitted changes (pilot record) | Pass, then changed | The tray log survived a restart. The steps changed. Run again. | |
+| HT-04 | pilot, date not recorded | Tablet, `0.1.0`, HEAD `03d127e` plus uncommitted changes (pilot record; what the user installed is not confirmed) | Pass | The user confirmed that HT-04 ran on the tablet in the pilot and passed. Retired 2026-12-17: cut to changed behaviour. HT-22 step 6 taps once on the new build. | |
 | HT-05 | | | Not run | Retired. | |
 | HT-06 | | | Not run | Retired 2026-12-17: cut to changed behaviour. The recogniser did not change since the spike. | |
 | HT-07 | | | Not run | Retired 2026-12-17: cut. Priority C, the recogniser did not change. | |
@@ -443,7 +429,7 @@ Rules:
 | HT-19 | | | Not run | Retired 2026-12-17: cut. The click code did not change. | |
 | HT-20 | | | Not run | Retired 2026-12-17: cut. Priority C, no pass or fail. | |
 | HT-21 | | | Not run | Retired 2026-12-17: cut. The Live Preview touch code did not change. | |
-| HT-22 | | | Not run | Reduced 2026-12-17: the dice line and the struck die steps were cut. Run on the current build. | |
+| HT-22 | | | Not run | Reduced 2026-12-17: the dice line, the struck die and the typed roll steps were cut. Run on the current build. | |
 | HT-23 | | | Not run | Retired 2026-12-17: cut. Priority C. | |
 | HT-24 | | | Not run | Retired 2026-12-17: cut. Priority C. Tab with properties stays a known limit. | |
 | HT-25 | | | Not run | Retired 2026-12-17: cut. Priority C. | |

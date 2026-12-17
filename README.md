@@ -19,7 +19,7 @@ For development, run `npm run dev` and reload the plugin after each build.
 
 ## Known limits
 
-- Keyboard in Reading view: in a note that has properties, Tab does not reach a formula after you click in the note. Tab stays in the properties. This is Obsidian behaviour. The plugin does not change it. In a note without properties, Tab reaches each formula, and Enter or Space rolls it.
+- Keyboard in Reading view: in a note that has properties, Tab does not reach a formula after you click in the note. Tab stays in the properties. The cause is not proven. It is most likely native Obsidian behaviour of the properties area (backlog item B14). The plugin does not change it. In a note without properties, Tab reaches each formula, and Enter or Space rolls it.
 
 ## Scripts
 
