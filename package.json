@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-ttrpg-dice",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"description": "Click dice formulas in TTRPG notes and roll them.",
 	"main": "main.js",
 	"type": "module",

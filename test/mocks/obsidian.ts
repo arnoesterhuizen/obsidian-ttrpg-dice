@@ -40,7 +40,26 @@ export const Platform = {
 
 export const apiVersion = "test";
 
-export class ItemView {}
+/** View stand-in: a content element, DOM event wiring and recorded cleanups. */
+export class ItemView {
+	contentEl: HTMLElement = document.createElement("div");
+	cleanups: Array<() => void> = [];
+
+	constructor(public leaf?: unknown) {}
+
+	registerDomEvent(el: EventTarget, type: string, callback: (evt: Event) => void): void {
+		el.addEventListener(type, callback);
+	}
+
+	register(cleanup: () => void): void {
+		this.cleanups.push(cleanup);
+	}
+
+	/** Run the recorded cleanups, as Obsidian does when a view unloads. */
+	unload(): void {
+		for (const cleanup of this.cleanups.splice(0)) cleanup();
+	}
+}
 export class Modal {}
 export class MarkdownView {}
 

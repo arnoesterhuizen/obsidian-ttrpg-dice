@@ -7,7 +7,7 @@ tags: [spike-test]
 
 # TTRPG Dice spike test note
 
-Copy this whole note into a scratch vault (never your real vault). It holds the real text shapes from the spike corpus, each with the corpus case ids and the result a click should give. `docs/spike-testing.md` says which section each manual test uses. Revision 2 of this note: the sections were renumbered and reordered; the table in `docs/spike-testing.md` maps old section numbers to the new ones.
+Copy this whole note into a scratch vault (never your real vault). It holds the real text shapes from the spike corpus, each with the corpus case ids and the result a click should give.
 
 Sections 1 to 12 are plain text shapes, tested in Reading mode. Sections 13 and 14 mix Reading mode and Live Preview. Sections 15 to 17 are tables and stat blocks. Section 18 is the twenty-span list. Each heading ends with the mode to test in.
 
@@ -416,18 +416,18 @@ One nonmagical weapon in your possession becomes a [[item/1 Weapon|+1 Weapon]] w
 
 - Expect: nothing
 
-## Section 13. Heading, callout title and the Live Preview body line (no corpus case; used by tests T21 to T25, T29, T46, T48, T49, T58, T59, T64 and T74). Test in: Reading mode, then Live Preview, then Source mode
+## Section 13. Heading, callout title and the Live Preview body line (no corpus case). Test in: Reading mode, then Live Preview, then Source mode
 
 #### Heading 1d20
 
 - Expect (UNVERIFIED): `1d20` rolls `1d20` (1 to 20)
-- Note (T22, T64): a click on the heading formula must roll and must not fold the heading.
+- Note: a click on the heading formula must roll and must not fold the heading.
 
 > [!reference] Callout title 1d20
 > Callout text 2d8 + 2.
 
 - Expect (UNVERIFIED): `1d20` rolls `1d20` (1 to 20); `2d8 + 2` rolls `2d8 + 2` (4 to 18)
-- Note (T22): a click on the callout title formula must roll and must not fold the callout.
+- Note: a click on the callout title formula must roll and must not fold the callout.
 
 Hit for 2d6 + 3 damage, DC 15 Dexterity, +7 to hit, 135 (15d12 + 75).
 
@@ -448,12 +448,12 @@ code 1d4 and DC 15
 ```
 
 - Expect (UNVERIFIED): nothing
-- Note (T29): the recogniser works one line at a time and does not know fences, so this result depends on Obsidian. Reading mode draws a `pre` element, which the post-processor treats as code. Live Preview relies on the syntax tree, whose token names are not verified.
+- Note: the recogniser works one line at a time and does not know fences, so this result depends on Obsidian. Reading mode draws a `pre` element, which the post-processor treats as code. Live Preview relies on the syntax tree, whose token names are not verified.
 
 Block id line ^6d7
 
 - Expect: nothing
-- Note: the properties at the top of this note hold `id: "0d7"` and `bonus_weapon: "+1"`. Expect: nothing is clickable there (T27, T29).
+- Note: the properties at the top of this note hold `id: "0d7"` and `bonus_weapon: "+1"`. Expect: nothing is clickable there.
 
 ## Section 15. Tables: die headers, body cells, several formulas in a cell (c079, c102 to c118). Test in: Reading mode, then Live Preview with the caret outside the table
 
@@ -548,7 +548,7 @@ Block id line ^6d7
 | Save | +2 | +0 | +1 | +1 | +2 | +4 |
 
 - Expect: `+4` rolls `1d20+4` (5 to 24); `+1` rolls `1d20+1` (2 to 21); `+4` rolls `1d20+4` (5 to 24); `+3` rolls `1d20+3` (4 to 23); `+2` rolls `1d20+2` (3 to 22); `+3` rolls `1d20+3` (4 to 23); `+2` rolls `1d20+2` (3 to 22); `+0` rolls `1d20+0` (1 to 20); `+1` rolls `1d20+1` (2 to 21); `+1` rolls `1d20+1` (2 to 21); `+2` rolls `1d20+2` (3 to 22); `+4` rolls `1d20+4` (5 to 24)
-- Note (UNVERIFIED, T37, T38): in Live Preview a plain table is probably a table widget, which the editor extension cannot reach. The Reading-mode post-processor then handles each cell, and whether the row label is available at that moment is what T38 tests. The list above is the recogniser result for the raw rows.
+- Note (UNVERIFIED): in Live Preview a plain table is probably a table widget, which the editor extension cannot reach. The Reading-mode post-processor then handles each cell, and whether the row label is available at that moment is what the table test checks. The list above is the recogniser result for the raw rows.
 
 ## Section 17. Callout stat block (c022, c023). Test in: Reading mode, then Live Preview with the caret outside the callout, then Live Preview with the caret inside it
 
@@ -566,10 +566,10 @@ Block id line ^6d7
 > | Save | +2 | +0 | +1 | +1 | +2 | +4 |
 
 - Expect: `6d6` rolls `6d6` (6 to 36); `+2` rolls `1d20+2` (3 to 22); `+4` rolls `1d20+4` (5 to 24); `+1` rolls `1d20+1` (2 to 21); `+4` rolls `1d20+4` (5 to 24); `+3` rolls `1d20+3` (4 to 23); `+2` rolls `1d20+2` (3 to 22); `+3` rolls `1d20+3` (4 to 23); `+2` rolls `1d20+2` (3 to 22); `+0` rolls `1d20+0` (1 to 20); `+1` rolls `1d20+1` (2 to 21); `+1` rolls `1d20+1` (2 to 21); `+2` rolls `1d20+2` (3 to 22); `+4` rolls `1d20+4` (5 to 24)
-- Note (T37, observed 2026-12-14): in Live Preview with the caret outside, Obsidian draws this callout as a rendered widget with a real table; with the caret inside, it shows editable lines with pipe text and the formulas are marked, except the `Score` row.
-- Note (UNVERIFIED, T36, T38): the `Mod` and `Save` cells roll because the first cell of the row names the row. The `Score` row has bare numbers, which never roll. The first `+2` after `Initiative` comes from the `12 (+2)` shape.
+- Note (observed 2026-12-14): in Live Preview with the caret outside, Obsidian draws this callout as a rendered widget with a real table; with the caret inside, it shows editable lines with pipe text and the formulas are marked, except the `Score` row.
+- Note (UNVERIFIED): the `Mod` and `Save` cells roll because the first cell of the row names the row. The `Score` row has bare numbers, which never roll. The first `+2` after `Initiative` comes from the `12 (+2)` shape.
 
-## Section 18. Twenty spans for tab order, touch and quick clicks (no corpus case; used by tests T39, T43 to T45, T48, T49, T51, T60 and T68 to T72). Test in: Reading mode
+## Section 18. Twenty spans for tab order, touch and quick clicks (no corpus case). Test in: Reading mode
 
 - Alpha 1d4
 - Bravo 1d6
