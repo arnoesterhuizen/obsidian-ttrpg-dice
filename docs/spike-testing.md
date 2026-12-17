@@ -104,14 +104,18 @@ Do this once for each device. Do it again if the plugin files change.
 
 ### Skip on desktop
 
-If the scratch vault from the [click guide](how-to/verify-click-after-turning-plugin-on.md) still has the plugin installed with source equal to commit `520824d` or later, skip the install steps 1 to 19. Do these four skip steps instead:
+You can skip the install steps 1 to 19 if the scratch vault from the [click guide](how-to/verify-click-after-turning-plugin-on.md) still has the plugin installed. Check the installed file first. You cannot see the installed build in Obsidian, because the version `0.1.0` is the same for every build.
 
-1. Close Obsidian.
-2. In the folder `.obsidian/plugins/ttrpg-dice` of the scratch vault, delete `data.json` if it exists.
-3. Start Obsidian and open the scratch vault.
-4. Go to HT-03.
+1. In the repository root, run `Get-FileHash main.js`.
+2. In the folder `.obsidian/plugins/ttrpg-dice` of the scratch vault, run `Get-FileHash main.js`.
+   - Expected: the two hashes are equal.
+3. If the hashes differ, or you are not sure, stop here and do the install steps 1 to 19.
+4. Close Obsidian.
+5. In the folder `.obsidian/plugins/ttrpg-dice` of the scratch vault, delete `data.json` if it exists.
+6. Start Obsidian and open the scratch vault.
+7. Go to HT-03.
 
-You cannot see the installed build in Obsidian. The version `0.1.0` is the same for every build. To check the files, run `Get-FileHash main.js` in the repository root. Run it again in the plugin folder. Expected: the two hashes are equal. Equal hashes show only that the installed file is the same as the file in the repository root. They do not show which commit built that file. If the hashes differ, or you are not sure, do the install steps 1 to 19.
+Equal hashes show only that the installed file is the same as the file in the repository root. They do not show which commit built that file. The root `main.js` comes from your last `npm run build`. No source file changed after commit `520824d` (the click fix; the click guide names the same fix by its earlier commit `3f80b84`).
 
 If you run HT-22, do the tablet steps 1 to 11 in the section Tablet steps.
 
