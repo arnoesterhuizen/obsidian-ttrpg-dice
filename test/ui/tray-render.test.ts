@@ -79,7 +79,40 @@ describe("history", () => {
 		expect(entries).toHaveLength(2);
 		expect(entries[0]?.querySelector(".ttrpg-tray-entry-formula")?.textContent).toBe("1d6");
 		expect(entries[1]?.querySelector(".ttrpg-tray-entry-result")?.textContent).toBe("4 - failed");
-		expect(renderEntry(document, history.list()[1]!).querySelectorAll(".ttrpg-tray-line").length).toBe(first.lines.length);
+		const stepLines = first.lines.filter((line) => line.kind !== "formula").length;
+		expect(renderEntry(document, history.list()[1]!).querySelectorAll(".ttrpg-tray-line").length).toBe(stepLines);
+	});
+
+	it("skips the formula step line, because the head shows the formula (B1)", () => {
+		const history = new RollHistory();
+		const result = ok("1d20+5", faces(20, 7));
+		expect(result.lines.some((line) => line.kind === "formula")).toBe(true);
+		const entry = history.add(result.formula, result);
+		const el = renderEntry(document, entry);
+		expect(el.querySelector(".ttrpg-tray-line-formula")).toBeNull();
+		expect(el.querySelectorAll(".ttrpg-tray-entry-formula")).toHaveLength(1);
+		expect(el.querySelector(".ttrpg-tray-line-result")?.textContent).toBe("12");
+	});
+
+	it("is not interactive without a use callback", () => {
+		const history = new RollHistory();
+		const result = ok("1d6", faces(6, 3));
+		const el = renderEntry(document, history.add(result.formula, result));
+		expect(el.querySelector(".ttrpg-tray-entry-head")?.hasAttribute("role")).toBe(false);
+	});
+
+	it("calls the use callback with the formula on a click and on Enter or Space", () => {
+		const history = new RollHistory();
+		const result = ok("1d6", faces(6, 3));
+		const used: string[] = [];
+		const el = renderEntry(document, history.add(result.formula, result), (formula) => used.push(formula));
+		el.click();
+		const head = el.querySelector<HTMLElement>(".ttrpg-tray-entry-head")!;
+		head.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+		head.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true }));
+		head.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true, cancelable: true }));
+		expect(used).toEqual(["1d6", "1d6", "1d6"]);
+		expect(head.getAttribute("aria-label")).toBe("Put formula 1d6 in the input");
 	});
 
 	it("limits the rendered entries", () => {

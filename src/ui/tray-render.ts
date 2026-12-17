@@ -67,7 +67,11 @@ export function renderTraceLine(doc: Document, line: TraceLine): HTMLElement {
 			el.setAttribute("aria-expanded", String(expanded));
 			fillParts(doc, el, line.parts, expanded);
 		};
-		el.addEventListener("click", toggle);
+		el.addEventListener("click", (evt) => {
+			// The entry refills the input on a click (TRY-03). This line only expands.
+			evt.stopPropagation();
+			toggle();
+		});
 		el.addEventListener("keydown", (evt) => {
 			if (evt.isComposing) return;
 			if (evt.key === "Enter" || evt.key === " ") {
@@ -79,12 +83,35 @@ export function renderTraceLine(doc: Document, line: TraceLine): HTMLElement {
 	return el;
 }
 
-/** One history entry: the formula, the notice text, then the step lines. */
-export function renderEntry(doc: Document, entry: HistoryEntry): HTMLElement {
+/**
+ * One history entry: the formula, the notice text, then the step lines. The
+ * formula step line is skipped, because the head already shows the formula
+ * (RES-04, B1). The saved lines keep it, so no saved shape changes.
+ *
+ * With `onUse`, a click anywhere on the entry calls it with the formula
+ * (TRY-03, B4). The head is the keyboard control: Enter or Space on it does
+ * the same. A step line that expands stops its own click from reaching the
+ * entry.
+ */
+export function renderEntry(doc: Document, entry: HistoryEntry, onUse?: (formula: string) => void): HTMLElement {
 	const item = doc.createElement("div");
 	item.className = "ttrpg-tray-entry";
 	const head = doc.createElement("div");
 	head.className = "ttrpg-tray-entry-head";
+	if (onUse) {
+		item.classList.add("ttrpg-tray-entry-use");
+		head.setAttribute("role", "button");
+		head.setAttribute("tabindex", "0");
+		head.setAttribute("aria-label", `Put formula ${entry.formula} in the input`);
+		item.addEventListener("click", () => onUse(entry.formula));
+		head.addEventListener("keydown", (evt) => {
+			if (evt.isComposing) return;
+			if (evt.key === "Enter" || evt.key === " ") {
+				evt.preventDefault();
+				onUse(entry.formula);
+			}
+		});
+	}
 	const formula = doc.createElement("span");
 	formula.className = "ttrpg-tray-entry-formula";
 	formula.textContent = entry.formula;
@@ -93,12 +120,21 @@ export function renderEntry(doc: Document, entry: HistoryEntry): HTMLElement {
 	result.textContent = rollMessage(entry.result);
 	head.append(formula, result);
 	item.appendChild(head);
-	for (const line of entry.result.lines) item.appendChild(renderTraceLine(doc, line));
+	for (const line of entry.result.lines) {
+		if (line.kind === "formula") continue;
+		item.appendChild(renderTraceLine(doc, line));
+	}
 	return item;
 }
 
 /** The history list, newest first, at most `limit` entries. */
-export function renderHistory(doc: Document, container: HTMLElement, entries: readonly HistoryEntry[], limit = 50): void {
+export function renderHistory(
+	doc: Document,
+	container: HTMLElement,
+	entries: readonly HistoryEntry[],
+	limit = 50,
+	onUse?: (formula: string) => void,
+): void {
 	container.textContent = "";
-	for (const entry of entries.slice(0, limit)) container.appendChild(renderEntry(doc, entry));
+	for (const entry of entries.slice(0, limit)) container.appendChild(renderEntry(doc, entry, onUse));
 }

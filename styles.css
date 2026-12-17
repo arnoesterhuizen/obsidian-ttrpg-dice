@@ -47,8 +47,46 @@
 	gap: var(--size-4-2);
 }
 
+.ttrpg-tray-input-row {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+}
+
 .ttrpg-tray-input {
-	width: 100%;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* Icon buttons keep the height of the input, so they are easy to hit by touch. */
+.ttrpg-tray-input-row .clickable-icon {
+	flex: 0 0 auto;
+	min-height: var(--input-height);
+	min-width: var(--input-height);
+	justify-content: center;
+}
+
+/* `.clickable-icon` sets `display`, which would beat the `hidden` attribute. */
+.ttrpg-tray-input-row .clickable-icon[hidden] {
+	display: none;
+}
+
+.ttrpg-example-formula {
+	font-family: var(--font-monospace);
+	margin-right: var(--size-4-2);
+}
+
+.ttrpg-example-hint {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.ttrpg-tray-entry-use {
+	cursor: var(--cursor-link);
+}
+
+.ttrpg-tray-entry-head:focus-visible {
+	outline: 2px solid var(--background-modifier-border-focus);
 }
 
 .ttrpg-tray-error {

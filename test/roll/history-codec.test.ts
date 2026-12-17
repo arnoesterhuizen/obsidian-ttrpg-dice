@@ -42,6 +42,18 @@ describe("history codec round trip (TRY-02)", () => {
 		expect(b).toBe(a);
 	});
 
+	it("loads an entry saved before B1, with its formula step line, and the tray still shows the formula once (B15)", () => {
+		const saved = viaJson(encodeHistory([entry(1, "1d20+5", 9)]));
+		const [stored] = saved as Array<{ lines: Array<{ kind: string }> }>;
+		// The saved lines keep the formula line: B1 changes only what the tray draws.
+		expect(stored?.lines[0]?.kind).toBe("formula");
+		const [restored] = decodeHistory(saved);
+		expect(restored).toBeDefined();
+		const el = renderEntry(document, restored as HistoryEntry);
+		expect(el.querySelector(".ttrpg-tray-line-formula")).toBeNull();
+		expect(el.querySelectorAll(".ttrpg-tray-entry-formula")).toHaveLength(1);
+	});
+
 	it("stores only what the tray shows: no normalised text and no dice groups", () => {
 		const [stored] = encodeHistory([entry(1, "2d20kh", 4, 19)]) as unknown as Array<Record<string, unknown>>;
 		expect(Object.keys(stored ?? {}).sort()).toEqual(["at", "formula", "id", "lines", "outcome", "total"]);
