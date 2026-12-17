@@ -11,7 +11,13 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **B1 to B15**: backlog item numbers in `docs/backlog.md`, for example B3 and B14. Revision 15 of the requirements accepts B1 to B5 and B12. The user withdrew B12 later.
 - **Block ID**: a marker such as `^6d7` at the end of a paragraph. Live Preview shows it. Reading view does not draw it.
 - **Build ID**: the short git commit hash that the build came from. The tester writes it in the Environment column of the results ledger.
-- **Blocking**: a test is blocking when a failure would change the design or the data model of the next development step. No active hand test is blocking. [Manual test coverage](reference/test-coverage.md) names what each test gates.
+- **Blocking**: a test blocks development when a failure would change the design or the data model of the next development step. No hand test blocks development. [Manual test coverage](reference/test-coverage.md) names what each test gates and which tests block the release.
+- **Blocks release**: a test blocks the release when it must pass before the release candidate (milestone M5). A failure of such a test is a defect in a feature that a user meets first, or in the manifest.
+- **minAppVersion**: the field of `manifest.json` that names the lowest Obsidian version that can load the plugin. It is `1.13.0` (decision O6). HT-33 tests it.
+- **Popover**: a small window that Obsidian shows next to a control, for example the example list under the tray input.
+- **Rank**: the order of the hand tests by information for each minute of your time. Rank 1 gives the most. [Manual test coverage](reference/test-coverage.md) gives the reason for each rank.
+- **Row**: one line of the example list. It shows a formula and a short hint.
+- **Tooltip**: the small text that shows when you point at a control with a mouse. A tablet shows none.
 - **Calculation line**: a line of a tray entry under the entry header. It shows one step of the roll.
 - **Click guide**: the how-to [Check a click after you turn the plugin on in Settings](how-to/verify-click-after-turning-plugin-on.md). The user ran it on 2026-12-17.
 - **Gates**: a test gates a requirement when the maintainer does not accept the requirement until the test passes. A gate does not stop other work.

@@ -2,28 +2,39 @@
 
 Use this guide to test the TTRPG Dice plugin by hand on a desktop and on a tablet. You need no other document. For terms, see the [Glossary](../glossary.md). For the reasons behind the tests, see [Manual test coverage](../reference/test-coverage.md).
 
-The guide has 2 tests: HT-03 on desktop and HT-22 on tablet. HT means hand test. The other IDs from HT-01 to HT-25 are retired. An ID is never reused.
+The guide has 4 tests to run: HT-30 and HT-33 on desktop, and HT-31 and HT-32 on tablet. HT means hand test. HT-03 and HT-22 passed on 2026-12-17. Do not run them again unless the tray log code changes or their steps change. The other IDs from HT-01 to HT-25 are retired. An ID is never reused.
 
-The plan takes about 25 minutes in 2 sittings. It takes about 20 minutes if you skip the install on desktop. The minutes are estimates. Measure each test and write the minutes in the Note column of the results ledger.
+The plan takes about 40 minutes in 3 sittings. It takes about 35 minutes if you skip the install on desktop. It takes about 25 minutes without HT-33. The minutes are estimates. Measure each test and write the minutes in the Note column of the results ledger.
 
-The build under test has source equal to commit `520824d` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
+The build under test has source equal to commit `e239cc6` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
 
-Do not report these known faults:
+The tray has no control that clears the tray log. This is a known limit. Do not report it.
 
-- The tray input keeps its text after a typed roll.
-- A tray entry shows its formula twice: in the entry header and in the first calculation line.
-- The tray has no **Roll** button, **Clear** button, list of examples or control that clears the tray log.
+## Rank and blocking
+
+Each test has a rank. Rank 1 gives the most information for each minute of your time. A test that blocks development stops the next development step until it passes. No test blocks development. The next step, M4, does not use the tray code. A test that blocks release must pass before the release candidate (M5). The reasons are in [Manual test coverage](../reference/test-coverage.md).
+
+| Test | Rank | Priority | Minutes (estimate) | Blocks development | Blocks release |
+|---|---|---|---|---|---|
+| HT-30 | 1 | A | 5 | No | Yes |
+| HT-31 | 2 | A | 5 | No | Yes |
+| HT-32 | 3 | B | 3 | No | No |
+| HT-33 | 4 | B | 15 | No | Yes |
 
 ## Sittings
 
-Do the tests of a sitting in the order shown. Do both tests. Run each test whatever the other test reports.
+Do the tests of a sitting in the order shown. Run each test whatever the other tests report.
 
 | Sitting | Order | Test | Minutes (estimate) |
 |---|---|---|---|
 | 1, desktop | 0 | Prepare the vault | 7, or 2 if you skip the install |
-| 1, desktop | 1 | HT-03 | 6 |
+| 1, desktop | 1 | HT-30 | 5 |
 | 2, tablet | 0 | Prepare the vault, tablet steps | 5 |
-| 2, tablet | 1 | HT-22 | 7 |
+| 2, tablet | 1 | HT-31 | 5 |
+| 2, tablet | 2 | HT-32 | 3 |
+| 3, desktop | 1 | HT-33 | 15 |
+
+Do sitting 3 last. HT-33 replaces the Obsidian version on your desktop.
 
 ## Prepare the vault
 
@@ -33,14 +44,15 @@ Do this once for each device. Do it again if the plugin files change.
 
 If the scratch vault of the [click guide](verify-click-after-turning-plugin-on.md) has the plugin installed, you can skip the install steps. The version `0.1.0` is the same for every build, so you cannot see the installed build in Obsidian. Compare the files instead.
 
-1. In the repository root, run `Get-FileHash main.js`.
-2. In the folder `.obsidian/plugins/ttrpg-dice` of the scratch vault, run `Get-FileHash main.js`.
+1. In the repository root, run `npm run build`.
+2. In the repository root, run `Get-FileHash main.js`.
+3. In the folder `.obsidian/plugins/ttrpg-dice` of the scratch vault, run `Get-FileHash main.js`.
    - Expected: the two hashes are equal.
-3. If the hashes differ, or you are not sure, do the install steps instead.
-4. Close Obsidian.
-5. If the file `data.json` exists in the folder `.obsidian/plugins/ttrpg-dice` of the scratch vault, delete it.
-6. Start Obsidian and open the scratch vault.
-7. Go to HT-03.
+4. If the hashes differ, or you are not sure, do the install steps instead.
+5. Close Obsidian.
+6. If the file `data.json` exists in the folder `.obsidian/plugins/ttrpg-dice` of the scratch vault, delete it.
+7. Start Obsidian and open the scratch vault.
+8. Go to HT-30.
 
 Equal hashes show only that the installed file equals the file in the repository root. They do not show which commit built it. The root `main.js` comes from your last `npm run build`.
 
@@ -50,7 +62,7 @@ Equal hashes show only that the installed file equals the file in the repository
 2. In the repository root, run `git rev-parse --short HEAD`.
 3. Write down the result. This is the build ID.
 4. Write the build ID in the Environment column of the results ledger.
-5. In the repository root, run `git branch --contains 520824d`.
+5. In the repository root, run `git branch --contains e239cc6`.
    - Expected: the list shows your current branch, marked with `*`.
 6. In the repository root, run `git status --short -- src styles.css manifest.json`.
    - Expected: the command prints nothing.
@@ -75,7 +87,7 @@ If a click on a formula does nothing after install step 18, report it with the b
 
 ### Tablet steps
 
-Do these steps before HT-22. Obsidian Sync copies the plugin files and the test note to the tablet. The scratch vault must be a vault that Obsidian Sync already syncs to the tablet. First do the install steps or the skip steps on the desktop.
+Do these steps before HT-31. Obsidian Sync copies the plugin files and the test note to the tablet. The scratch vault must be a vault that Obsidian Sync already syncs to the tablet. First do the install steps or the skip steps on the desktop.
 
 The names of the controls in tablet steps 1 to 3 and 9 are UNVERIFIED. Write down the names that you see.
 
@@ -101,7 +113,7 @@ Use this swipe wherever a test says "open the command palette" on the tablet.
 1. Open the command palette. On desktop, press Ctrl+P.
 2. Type `Open dice tray`.
 3. On desktop, press Enter. On a tablet, select the command.
-   - Expected: the tab **Dice tray** shows in the right sidebar (desktop) or in the drawer (tablet). A caret blinks in the tray input.
+   - Expected: the tab **Dice tray** shows in the right sidebar (desktop) or in the drawer (tablet). A caret blinks in the tray input. The example list can show under the input. This is not a fault.
    - The tab shows an icon. Its name shows when you point at the icon, or in the pane header. This is UNVERIFIED.
 
 ### Close the drawer
@@ -121,6 +133,205 @@ The drawer is the panel that holds the tray on a tablet.
 4. Click text that is not a formula.
    - Expected: no caret shows.
 5. If the command palette does not list the command, write that down.
+
+---
+
+## HT-30 Use the example list in the tray (desktop)
+
+- Goal: does the example list open on focus of the tray input without breaking a typed roll, and stay closed on a note click?
+- Environment: desktop with a mouse and a keyboard, build under test, scratch vault.
+- Mode or state: the plugin is on. The note is in Reading view. The tray input is empty.
+- Precondition: the install or the skip steps are done on this desktop with a build from commit `e239cc6` or later.
+- Traces to: TRY-01, TRY-04, RES-01.
+
+The tray buttons show icons, not text. Their names **Roll** and **Clear** show when you point at them. This is UNVERIFIED.
+
+Steps:
+
+1. Open `spike-test-note.md`.
+2. If the note is not in Reading view, switch to Reading view. Use the procedure Switch to Reading view.
+3. Open the tray.
+   - Expected: the example list shows under the input. It has 7 rows. The first row is `d20`. The last row is `1d20>=15`.
+4. Type `kh` in the tray input.
+   - Expected: the list has one row, `2d20kh`.
+5. Click the row `2d20kh`.
+   - Expected: the input shows `2d20kh`. The list closes.
+6. Look at the right side of the input.
+   - Expected: a **Clear** button (x icon) and a **Roll** button (dice icon) show.
+7. Click the **Clear** button.
+   - Expected: the input is empty. The **Clear** button is gone.
+8. Type `2d6+3` in the tray input.
+9. Press Enter.
+   - Expected: one notice shows a number from 5 to 15. The input is empty.
+10. Write down if the example list shows. This is a record, not a failure.
+11. Click `DC 8` in Section 6, in the sentence that starts "The target must succeed".
+    - Expected: the input shows `1d20>=8+`. The example list does not show.
+12. Look at the input.
+    - Expected: no caret blinks in it.
+
+Cleanup:
+
+1. If the tray input holds text, click the **Clear** button.
+2. Click a word in the note that is not a formula.
+
+On failure:
+
+1. Take a screenshot.
+2. Write down the failed step.
+3. If the list does not show in step 3, tell the maintainer before more work on the example list. Do not build a custom list.
+4. If Enter in step 9 does not roll, write down what the input shows.
+5. Write down the Obsidian version and the build ID.
+6. Write down what you did to recover.
+
+Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
+
+---
+
+## HT-31 Use the tray input by touch (tablet)
+
+- Goal: on a tablet, does a tap choose an example, the **Roll** button roll it and the **Clear** button empty the input?
+- Environment: tablet with no hardware keyboard, build under test, scratch vault.
+- Mode or state: the plugin is on. The note is in Reading view. The drawer is closed. The tray input is empty.
+- Precondition: the tablet steps of Prepare the vault are done with a build from commit `e239cc6` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
+- Traces to: TRY-01, ENV-02.
+
+The tray buttons show icons, not text. Use the icons to find them: a dice icon for **Roll** and an x icon for **Clear**.
+
+Steps:
+
+1. Open `spike-test-note.md`.
+2. If the note is not in Reading view, switch to Reading view. Use the procedure Switch to Reading view.
+3. Open the tray.
+   - Expected: the example list shows under the input. The first row is `d20`.
+4. Tap the row `2d6+3`.
+   - Expected: the input shows `2d6+3`. The list closes.
+5. Tap the **Roll** button (dice icon).
+   - Expected: one notice shows a number from 5 to 15.
+6. Look at the input.
+   - Expected: the input is empty. No **Clear** button shows.
+7. Tap the input.
+   - Expected: the example list shows 7 rows.
+8. Tap the row `d20`.
+   - Expected: the input shows `d20`.
+9. Tap the **Clear** button (x icon).
+   - Expected: the input is empty. No notice shows.
+10. If a tap needed more than one try, write down the step and the taps.
+
+Cleanup:
+
+1. Close the drawer.
+
+On failure:
+
+1. Take a screenshot.
+2. Write down the failed step.
+3. If the on-screen keyboard hides the list in step 3, write down how many rows you can see.
+4. Write down the Obsidian version and the build ID.
+5. Write down what you did to recover.
+
+Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
+
+---
+
+## HT-32 Tap a tray log entry by touch (tablet)
+
+- Goal: on a tablet, does a tap on a tray log entry put its formula in the input, and does a swipe on the log leave the input alone?
+- Environment: tablet, build under test, scratch vault.
+- Mode or state: the plugin is on. The note is in Reading view. The drawer is closed.
+- Precondition: the tablet steps of Prepare the vault are done with a build from commit `e239cc6` or later. Obsidian on the desktop is closed.
+- Traces to: TRY-03, ENV-02.
+
+Steps:
+
+1. Open `spike-test-note.md`.
+2. If the note is not in Reading view, switch to Reading view. Use the procedure Switch to Reading view.
+3. If the drawer is open, close the drawer.
+4. In Section 1, tap `+9` one time.
+   - Expected: one notice shows a number from 10 to 29.
+5. Open the tray.
+6. If the input holds text, tap the **Clear** button (x icon).
+   - Expected: the input is empty.
+7. If a notice shows, wait until the notice is gone.
+8. Swipe up and down on the entries of the tray log one time.
+   - Expected: the input stays empty.
+9. Tap the formula `1d20+9` in the top entry of the tray log.
+   - Expected: the input shows `1d20+9`. No notice shows.
+10. Write down if the on-screen keyboard shows. This is a record, not a failure.
+
+Cleanup:
+
+1. Tap the **Clear** button (x icon).
+2. Close the drawer.
+
+On failure:
+
+1. Take a screenshot.
+2. Write down the failed step.
+3. If the swipe in step 8 fills the input, write down the text that it shows.
+4. Write down the build ID.
+5. Write down what you did to recover.
+
+Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
+
+---
+
+## HT-33 Load the plugin in Obsidian 1.13.0 (desktop)
+
+- Goal: does the plugin load and work in Obsidian 1.13.0, the version in the field `minAppVersion` of `manifest.json`?
+- Environment: desktop, Obsidian 1.13.0, build under test, a scratch vault named `scratch-113` with no Obsidian Sync.
+- Mode or state: Obsidian 1.13.0 is installed. The plugin is off.
+- Precondition: sittings 1 and 2 are done. You can install your usual Obsidian version again after the test.
+- Traces to: ENV-02, the decision O6 of `docs/handover.md` (keep `minAppVersion` 1.13.0 and test it).
+
+The steps that name a control of Obsidian 1.13.0, or the page of the installer, are UNVERIFIED. Write down the names that you see.
+
+Steps:
+
+1. In Obsidian, create a vault named `scratch-113`. Do not turn on Obsidian Sync for it.
+2. Do install steps 8 to 15 for `scratch-113`. Use the build under test.
+3. Close Obsidian.
+4. Open `https://github.com/obsidianmd/obsidian-releases/releases` in a browser.
+5. Find the release `v1.13.0`. If it is not in the list, write that down and stop. The result is blocked.
+6. Download the installer for your system from the release.
+7. Run the installer. It replaces your installed Obsidian.
+8. Start Obsidian.
+9. If another vault opens, open `scratch-113` in the vault switcher.
+10. Open **Settings**.
+11. If **Settings** shows **Automatic updates**, turn it off.
+12. Find the line that shows the Obsidian version.
+    - Expected: the line shows `1.13.0`. If it shows another version, stop. The result is blocked.
+13. Open **Community plugins**.
+14. Turn on **TTRPG Dice**.
+    - Expected: no error notice shows. The toggle is on.
+15. Open the tab **TTRPG Dice** in **Settings**.
+    - Expected: the tab shows **Notification duration**.
+16. Close **Settings**.
+17. Open `spike-test-note.md` in Reading view.
+18. Click `+9` in Section 1 one time.
+    - Expected: one notice shows a number from 10 to 29.
+19. Open the tray.
+    - Expected: the example list shows under the input. A **Roll** button (dice icon) shows at the right of the input.
+
+Cleanup:
+
+1. Install your usual Obsidian version again.
+2. If you turned off **Automatic updates**, turn it on again.
+
+On failure:
+
+1. Take a screenshot.
+2. Write down the failed step and the text of any error notice.
+3. Write down the Obsidian version and the build ID.
+4. Tell the maintainer. Decision O6: raise `minAppVersion` to the lowest version that works. The maintainer then repeats this test with the next higher version.
+5. Write down what you did to recover.
+
+Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
+
+---
+
+## Carried tests
+
+HT-03 and HT-22 passed on 2026-12-17. Their steps stay here. Run them again only when the tray log code changes or their steps change.
 
 ---
 
@@ -272,13 +483,15 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 | Requirement | Tests | Question that the tests answer |
 |---|---|---|
 | PE-02 | HT-03 | Does a click roll after a restart? |
-| RES-01 | HT-22 | Does one tap roll once and show a notice? |
+| RES-01 | HT-22, HT-30 | Does one tap roll once and show a notice? Does a note click leave the example list closed? |
 | RES-03 | HT-03, HT-22 | Does the notice show the total? |
 | RES-07 | HT-03, HT-22 | Does the setting **Notification duration** survive a restart? |
 | INT-01 | HT-22 | Does one tap roll once? |
-| TRY-01 | HT-03 | Does the tray open and roll a typed formula? |
+| TRY-01 | HT-03, HT-30, HT-31 | Does the tray roll a typed formula? Does the example list open on focus? Do **Roll** and **Clear** work by touch? |
 | TRY-02 | HT-03, HT-22 | Does the tray log, with its calculation lines, survive a restart? |
-| ENV-02 | HT-22 | Does the new build load and roll by touch on a tablet? |
+| TRY-03 | HT-32 | Does a tap on a log entry put its formula in the input? |
+| TRY-04 | HT-30 | Does a note click put a partial formula in the input without focus? |
+| ENV-02 | HT-22, HT-31, HT-32, HT-33 | Does the build load and work by touch on a tablet? Does it load in the lowest Obsidian version? |
 
 ## Results ledger
 
@@ -296,7 +509,7 @@ Record each result in one row. Do not delete a row.
 Rules:
 
 1. When this guide changes, carry every existing row over. Do not erase a result.
-2. If a test passed, do not run it again, unless its steps changed or its build ID differs.
+2. If a test passed, do not run it again, unless its steps changed or the code that it checks changed. A different build ID alone does not count.
 3. If a row has no build ID, it is an older build. Run that test again if its subject changed.
 4. For a retired test, write "retired" and the date in the Note column. The steps are in the git history (see "Retired tests" in [Manual test coverage](../reference/test-coverage.md)).
 5. Add a new test as a new row with a new ID.
@@ -330,5 +543,9 @@ Rules:
 | HT-22 | | | Not run | Reduced 2026-12-17: the dice line, the struck die and the typed roll steps were cut. | |
 | HT-22 | 2026-12-17 | Tablet, build from current `main`. The build ID, the Obsidian version and the minutes were not recorded. | Pass | Reported by the user. | A tap rolls once. The tray log and the setting survive a tablet restart. TRY-02 accepted on the tablet. |
 | HT-23 | | | Not run | Retired 2026-12-17. Priority C. | |
+| HT-30 | | | Not run | New 2026-12-17. Rank 1, priority A. Blocks release, not development. | The native example list opens on focus, leaves a typed roll alone and stays closed on a note click (TRY-01, TRY-04, RES-01). |
+| HT-31 | | | Not run | New 2026-12-17. Rank 2, priority A. Blocks release, not development. | A tap chooses an example. **Roll** and **Clear** work by touch (TRY-01, ENV-02). |
+| HT-32 | | | Not run | New 2026-12-17. Rank 3, priority B. Blocks neither. | A tap on a tray log entry refills the input, and a swipe does not (TRY-03, ENV-02). |
+| HT-33 | | | Not run | New 2026-12-17. Rank 4, priority B. Blocks release, not development. | The plugin loads and works in Obsidian 1.13.0. The value of `minAppVersion` stands, or the maintainer raises it (decision O6). |
 | HT-24 | | | Not run | Retired 2026-12-17. Priority C. Tab with properties stays a known limit. | |
 | HT-25 | | | Not run | Retired 2026-12-17. Priority C. | |
