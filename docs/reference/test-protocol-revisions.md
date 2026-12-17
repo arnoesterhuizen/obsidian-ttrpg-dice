@@ -1,8 +1,15 @@
 # Manual test protocol: revision record
 
-This note is for the person who maintains the [manual test protocol](spike-testing.md). Skip it when you run the tests. The terms are in the [glossary](glossary.md).
+This record is history for the person who maintains [Run the manual tests](../how-to/run-manual-tests.md). Skip it when you run the tests. The current reasons and the retired tests are in [Manual test coverage](test-coverage.md). For terms, see the [Glossary](../glossary.md).
 
-This record is history. The protocol does not need it. The maintainer can delete it if the history has no use.
+The file was `docs/spike-testing-revisions.md` before 2026-12-17. The entries below name steps and tests as they were when each change was made.
+
+## Restructure (2026-12-17)
+
+1. HT-03 and HT-22 passed on 2026-12-17. The user accepted TRY-02. The results are in the ledger of the how-to guide.
+2. The protocol moved from `docs/spike-testing.md` to `docs/how-to/run-manual-tests.md`. The guide now holds only the procedure: preparation, the two tests, the trace table and the results ledger.
+3. The explanation moved to [Manual test coverage](test-coverage.md): what changed since the spike, gates, blocking, retired tests, cut steps and the questions that no hand test covers.
+4. Each Goal is one question. Conditions come before commands. The uncertainty IDs (U-nn) are gone from the guide, because their register is untracked.
 
 ## Cut to changed behaviour (2026-12-17)
 

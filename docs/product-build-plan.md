@@ -11,7 +11,7 @@ Update of 2026-12-17: the user withdrew B12 (the plugin-owned vertical notice st
 ## 1. Summary
 
 1. The prototype is close to a product. It meets every requirement except the backlog tray items B1 to B5. (When written, B12 was a second gap. The user withdrew B12.) [VERIFIED by the spike ledger and the source]
-2. All 63 active spike tests passed on a desktop and a tablet. No other requirement failed on a device. [VERIFIED, `docs/spike-testing.md`, Part 1]
+2. All 63 active spike tests passed on a desktop and a tablet. No other requirement failed on a device. [VERIFIED, `spike-final:docs/spike-testing.md`, Part 1]
 3. The first release needs five work blocks: remove the spike-only code, (B12 stack: withdrawn) build the tray items, align the corpus and the recogniser with the baseline, and release the build. A sixth block is the cut-over in the user's vault.
 4. (Withdrawn.) The riskiest block was B12. The user chose Obsidian's own notices and accepts the mobile pile, so this risk is gone.
 5. The biggest unmeasured risk is the Obsidian build. Every device test ran on Obsidian 1.16.1, which has no public release. The latest public release is 1.15.1. [VERIFIED, `desktop-test-tooling.md`, section 2]
@@ -58,7 +58,7 @@ Two hidden dependencies must survive the removal:
 - `EventLog` is also the place where failures are recorded (`pushError` in `src/notify/notices.ts`). Whether a product keeps any error record is open point O5.
 
 Option A: remove all four items from the product.
-- Consequence: the tester loses the tablet event log. The tablet needed it only because the old newest-in-front mode hid notices (`spike-testing.md`, Part 0). B12 is withdrawn, so on a tablet the mobile pile can still hide a notice. The tray holds every roll. [INFERRED]
+- Consequence: the tester loses the tablet event log. The tablet needed it only because the old newest-in-front mode hid notices (`spike-final:docs/spike-testing.md`, Part 0). B12 is withdrawn, so on a tablet the mobile pile can still hide a notice. The tray holds every roll. [INFERRED]
 - Consequence: tests T01, T23, T51, T77 and T78 use the modal or the accessor, so they need new steps (section 6.4).
 
 Option B: keep the modal and the event log as a user-facing support command.
@@ -332,7 +332,7 @@ Likelihood figures are my estimates.
 | U-11 | Does a clean install from the release assets work on the tablet? | Release | High | Low | Level 5 (install steps of the spike protocol, Part 2.1) |
 | U-12 | Does a formula show the theme link colour in light and dark themes and with the user's snippet? | RES-05 | Low | Low | Level 5, two minutes |
 
-Settled by the spike, no new test: Reading and Live Preview recognition, the table-cell path, the tray pull model, off and on and restart, split pane and pop-out, the performance of the largest note on a desktop and a tablet, taps and caret on the tablet, the hardware keyboard. [VERIFIED, Part 1 of `spike-testing.md`]
+Settled by the spike, no new test: Reading and Live Preview recognition, the table-cell path, the tray pull model, off and on and restart, split pane and pop-out, the performance of the largest note on a desktop and a tablet, taps and caret on the tablet, the hardware keyboard. [VERIFIED, Part 1 of `spike-final:docs/spike-testing.md`]
 
 ### 6.2 Level split (B)
 
@@ -509,7 +509,7 @@ Each is sized for one workflow. They are ranked by what they unblock.
 
 ## Sources
 
-- `docs/handover.md`, `docs/dice-roller-requirements.md`, `docs/backlog.md`, `docs/spike-testing.md`, `docs/glossary.md`, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `manifest.json`, `package.json`, `versions.json`.
+- `docs/handover.md`, `docs/dice-roller-requirements.md`, `docs/backlog.md`, `docs/how-to/run-manual-tests.md`, `docs/glossary.md`, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `manifest.json`, `package.json`, `versions.json`.
 - `src/main.ts`, `src/features.ts`, `src/settings.ts`, `src/notify/notices.ts`, `src/ui/settings-tab.ts`, `src/ui/tray-view.ts`, `src/ui/tray-render.ts`, `src/roll/history.ts`, `test/fixtures/known-deviations.json`.
 - `.agents/tasks/desktop-test-tooling.md`, `.agents/tasks/protocol-redundancy-risk.md`.
 - `c:\Users\arnoe\GitHub\fivetools-md\fivetools-md.yaml` (lines 376 to 382).

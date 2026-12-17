@@ -4,19 +4,18 @@ This glossary defines the abbreviations and project terms of the documents in th
 
 ## Terms and abbreviations
 
-- **AND**: capital letters for emphasis in one recorded result. It is not an abbreviation.
 - **API**: application programming interface. In this project it means the Obsidian API that the plugin calls.
 - **App switcher**: the screen of a tablet or a phone that lists the open apps. You close an app there.
 - **ASCII**: the basic character set. The notice dash is the ASCII hyphen U+002D, not an en dash.
 - **ASI**: ability score improvement. It appears in one fixture line of the note.
-- **B1 to B12**: backlog item numbers in `docs/backlog.md`, for example B3 and B12. Revision 15 of the requirements accepts B1 to B5 and B12.
+- **B1 to B15**: backlog item numbers in `docs/backlog.md`, for example B3 and B14. Revision 15 of the requirements accepts B1 to B5 and B12. The user withdrew B12 later.
 - **Block ID**: a marker such as `^6d7` at the end of a paragraph. Live Preview shows it. Reading view does not draw it.
 - **Build ID**: the short git commit hash that the build came from. The tester writes it in the Environment column of the results ledger.
-- **Blocking**: a test is blocking when a failure would change the design or the data model of the next development step (the tray input and tray log features). No active hand test is blocking. The protocol marks what each test gates.
+- **Blocking**: a test is blocking when a failure would change the design or the data model of the next development step. No active hand test is blocking. [Manual test coverage](reference/test-coverage.md) names what each test gates.
+- **Calculation line**: a line of a tray entry under the entry header. It shows one step of the roll.
 - **Click guide**: the how-to [Check a click after you turn the plugin on in Settings](how-to/verify-click-after-turning-plugin-on.md). The user ran it on 2026-12-17.
 - **Gates**: a test gates a requirement when the maintainer does not accept the requirement until the test passes. A gate does not stop other work.
 - **Shape version**: a version number inside the saved tray log. It tells the code which shape the saved entries have. The saved tray log has none now (backlog item B15).
-- **Bystander**: text in a fixture that the `Expect` lines do not name. It must not roll.
 - **Callout**: an Obsidian block that starts with `> [!type]` and shows a title and a body. It has a box style.
 - **Caret**: the text cursor in an editor.
 - **Clear button**: the button in the tray input that empties the input. It shows only while the input holds text (B2).
@@ -28,55 +27,52 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **DevTools**: Developer Tools of the app window. They open with Ctrl+Shift+I on desktop. A tablet has none.
 - **DOM**: document object model, the tree of elements that the app draws.
 - **DR**: Dale Reckoning, a calendar. It appears in one no-roll fixture line.
-- **Drawer**: on a tablet, the right sidebar that slides in over the note.
+- **Drawer**: on a tablet, the right sidebar that slides in over the note. It holds the tray.
 - **ENV-nn, INT-nn, PE-nn, REC-nn, RES-nn, TBL-nn, TRY-nn**: requirement IDs of `docs/dice-roller-requirements.md`, for example INT-03, PE-01 and PE-07. The prefix names the topic (environment, interaction, progressive enhancement, recognition, result, table, tray).
 - **Entry header**: the first line of a tray entry. It shows the formula and the result.
 - **Example list**: the list of syntax examples that the tray shows while the tray input has focus (B3). It starts with `d20` and adds complexity step by step.
-- **Expect line**: a line of the test note that starts with `- Expect` and names the formulas that roll or fill, with their ranges.
 - **Fenced block**: a block of text between two lines of three backticks. The plugin does not roll formulas in it.
 - **Fill**: a click on a partial formula such as `DC 8`. A fill rolls nothing and shows the notice `Formula waiting in the tray`.
-- **Fixture**: the text above an `Expect` line in the test note. A test clicks the formulas of a fixture.
+- **Fixture**: a block of text in the test note with a line below it that starts with `- Expect`. A test clicks the formulas of a fixture.
 - **Focus ring**: the outline that shows which element has the keyboard focus.
 - **Folded**: a test or a group of steps that moved into another test. The test keeps its row and its ID in the retired tests table.
 - **GP, XP**: gold pieces and experience points. They appear in fixture text only.
+- **Hand test**: a test that a person runs by hand in the real app. Its ID has the form HT-nn.
 - **Hardware keyboard**: a physical keyboard that you connect to a tablet.
-- **HT-nn**: the ID of a hand test in `docs/spike-testing.md`, for example HT-01. It replaces the old test IDs.
+- **HT-nn**: the ID of a hand test in [Run the manual tests](how-to/run-manual-tests.md), for example HT-03. An ID is stable and is never reused.
 - **ID**: identifier. A test ID is stable and is never reused.
 - **INFERRED**: a label for a statement that follows from the source code or from other results. Nobody has observed it in Obsidian.
-- **JSON**: JavaScript Object Notation. The plugin stores its settings as JSON.
 - **K1 to K5**: keep or drop lines of the requirements (section 11). K1 and K2 are closed in revision 15.
 - **KB**: kilobyte. It gives the size of the largest note.
 - **Link style**: the colour and underline of a link. A recognised formula shows link style.
-- **Live Preview**: the editing mode of Obsidian that draws Markdown while you type. The abbreviation is LP.
+- **Live Preview**: the editing mode of Obsidian that draws Markdown while you type.
 - **Long-press**: a touch that stays on one point for about one second.
-- **LP**: Live Preview.
 - **M0 to M5**: milestones of `docs/product-build-plan.md`. M0 is the documentation baseline (requirements revision 15).
 - **Mark**: an editor decoration on a recognised formula in Live Preview. It has the classes `ttrpg-roll ttrpg-roll-lp`.
 - **Modal**: a window that opens over the app.
 - **Notice**: the pop-up message that Obsidian shows at the top right (desktop) or top (tablet).
 - **NVDA**: NonVisual Desktop Access, a screen reader for Windows.
 - **On-screen keyboard**: the keyboard that the touch screen draws when a text field has focus.
-- **Optional**: a test that you do only if the reason in its row applies to you. It is not in the total minutes.
 - **Partial fill**: a formula that lacks a value, such as `DC 8`. A click puts it in the tray and rolls nothing.
 - **Path**: the way the plugin found a formula. The values are `reading`, `live-preview` and `post-processor-cell`.
 - **PDF**: portable document format.
 - **Pile**: the stack of notices that Obsidian shows on a tablet or a phone when several notices are open at the same time. The user accepts the pile (B12 withdrawn).
 - **Pop-out window**: a second Obsidian window that holds one note. You make it with the tab menu item **Move to new window**.
-- **Post-processor**: the Obsidian hook that the plugin uses to wrap formulas in Reading mode and in rendered tables.
+- **Post-processor**: the Obsidian hook that the plugin uses to wrap formulas in Reading view and in rendered tables.
 - **Qnn**: a question that you answered in `docs/dice-roller-requirements.md` (section 11). The answer is a decision that a test can check. Q23 is where a click puts the formula (the tray, with no focus change). Q36 is the tablet notice pile. Q37 is the touch target. Q38 is the keyboard path in editable lines. Q39 is click and caret in Live Preview. Q41 is the tray text of a penalty.
-- **Reading**: Reading view, the mode of Obsidian that shows the rendered note without editing.
 - **Reading mode**: Reading view. The test note uses this name in its section headings.
-- **Reading view**: the mode of Obsidian that shows the rendered note without editing. Same as Reading and Reading mode.
+- **Reading view**: the mode of Obsidian that shows the rendered note without editing. Same as Reading mode.
 - **Record**: a step that asks you to write down a fact. A record has no pass or fail.
-- **Revision record**: `docs/spike-testing-revisions.md`. It lists the changes of the protocol for the maintainer. A tester does not need it.
-- **Source mode**: the mode of Obsidian that shows the raw Markdown. Same as Source.
-- **Priority**: the letter A, B or C of a test in the protocol. A tests carry the most risk for the time they take. Drop C tests first when time is short. The cut protocol has only A tests.
+- **Restart marker**: the tray entry that the tap of step 6 creates in HT-22. You look for it again after the restart.
+- **Revision record**: [Manual test protocol: revision record](reference/test-protocol-revisions.md). It lists the changes of the protocol for the maintainer. A tester does not need it.
+- **Source mode**: the mode of Obsidian that shows the raw Markdown. The plugin does nothing there.
+- **Priority**: the letter A, B or C of a test. A tests carry the most risk for the time they take. Drop C tests first when time is short.
 - **Properties panel**: the block at the top of a note that shows the frontmatter fields.
 - **Recogniser**: the plugin code that finds formulas in text.
-- **Results ledger**: the table at the end of the protocol where you record the outcome of each test. A revised protocol keeps every existing row.
+- **Results ledger**: the table at the end of [Run the manual tests](how-to/run-manual-tests.md) where you record the outcome of each test. A revised guide keeps every existing row.
 - **Mobile Quick Action**: the action that a swipe down from the top of a note runs on a tablet or a phone. You set it in **Settings → Mobile**.
 - **Obsidian Sync**: the Obsidian service that copies the files of a vault, with `data.json`, between devices.
-- **Retired**: a test that no longer runs. The retired tests table says why and keeps its ID. A test that was cut because its code did not change since the spike is also retired.
+- **Retired**: a test that no longer runs. [Manual test coverage](reference/test-coverage.md) says why and keeps its ID. A test that was cut because its code did not change since the spike is also retired.
 - **Roll**: a click or tap on a formula. It shows a notice with the total.
 - **Revision**: a numbered version of `docs/dice-roller-requirements.md`. Revision 15 is the current baseline.
 - **Roll button**: the button at the right of the tray input that rolls the typed formula (B2).
@@ -84,23 +80,20 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Section**: a part of `spike-test-note.md` under a heading such as `Section 18`.
 - **Selection handle**: the drag marker at each end of selected text on a tablet.
 - **Sentinel entry**: the top entry of the tray log that you write down before your first roll in a test. New entries show above it. You count new entries from it.
-- **Sitting**: a group of tests that one person finishes in one session. The protocol has a desktop sitting and a tablet sitting.
-- **spike-final**: the git tag of the last commit of the spike (`d22cf21`). Every test of the spike passed on that build. The protocol runs only what changed after it.
+- **Sitting**: a group of tests that one person finishes in one session. The manual tests have a desktop sitting and a tablet sitting.
+- **spike-final**: the git tag of the last commit of the spike (`d22cf21`). Every test of the spike passed on that build. The manual tests cover only what changed after it.
 - **Snn**: a spike of `docs/dice-roller-requirements.md` (section 10), for example S8 (performance on large notes). A spike is a short investigation of one technical question.
-- **Source**: Source mode, the mode of Obsidian that shows the raw Markdown. The plugin does nothing there.
-- **Span**: one recognised formula in the active note. In Reading it is an element with the class `ttrpg-roll`.
-- **STE**: Simplified Technical English (ASD-STE100), the controlled writing standard of these documents.
+- **Span**: one recognised formula in the active note. In Reading view it is an element with the class `ttrpg-roll`.
 - **Stat block**: a table or a callout in the test note that lists the numbers of a creature, such as Score, Mod and Save.
 - **Stall**: a pause of about one second or more in which the page does not respond. Judge it by eye.
-- **T**: tablet. A "T" followed by two digits (T01 to T79) is a test ID of the first protocol.
+- **T**: tablet. A "T" followed by two digits (T01 to T79) is a test ID of the spike protocol (`git show spike-final:docs/spike-testing.md`).
 - **Table-cell path**: the plugin route that handles a formula in a table cell through the post-processor, also in Live Preview.
 - **Tray**: the tab "Dice tray" in the right sidebar. It holds the formula input and the tray log.
 - **Tray log**: the list of past rolls in the tray. Each entry shows the formula, the result and the calculation lines. It persists across a restart (TRY-02).
 - **Tray entry**: one item of the tray log. It has an entry header and calculation lines.
 - **Tray input**: the text box in the tray where you type a formula.
 - **TTRPG**: tabletop role-playing game.
-- **U-nn**: the ID of an uncertainty in `.agents/tasks/test-plan-rebuild/01-register.md`. A test names the uncertainty that it resolves.
-- **UNRELIABLE**: a label for a feature that failed on the device and that no test may use.
+- **U-nn**: the ID of an uncertainty in `.agents/tasks/test-plan-rebuild/01-register.md`. That register is not tracked in git. The manual test guide no longer cites it.
 - **UNVERIFIED**: a label for an expected result that depends on how Obsidian behaves. Only a run in Obsidian can confirm it.
 - **URL**: uniform resource locator, a web address.
 - **Widget**: a rendered block that Live Preview draws in place of the source text, for example a table.

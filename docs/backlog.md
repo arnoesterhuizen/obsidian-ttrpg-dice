@@ -15,7 +15,7 @@ The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements r
 | B5 | Accepted, not built | TRY-01 (clear the input only after a successful typed roll, decision O2) |
 | B12 | Withdrawn by the user, 2026-12-17 | None. Obsidian's own notice is used on every platform. |
 
-The saved roll history (TRY-02, decision O1) is not a backlog item. It is built on branch `feat/persist-history`. A restart check on a device is still to do: see [Check the roll history after a restart](how-to/verify-roll-history-after-restart.md).
+The saved roll history (TRY-02, decision O1) is not a backlog item. The user accepted it on 2026-12-17: HT-03 (desktop) and HT-22 (tablet) passed. See [Run the manual tests](how-to/run-manual-tests.md).
 
 Source of every item: the user, during manual testing of the spike prototype (2026-12-15), unless stated otherwise.
 

@@ -4,6 +4,9 @@
 - [handover.md](handover.md): the current state, the decisions and the next steps. Read it first.
 - [backlog.md](backlog.md): the items from manual testing and their status.
 - [glossary.md](glossary.md): the shared terms and abbreviations.
+- [how-to/run-manual-tests.md](how-to/run-manual-tests.md): the manual test procedure (HT-03 on desktop, HT-22 on tablet) and the results ledger.
+- [reference/test-coverage.md](reference/test-coverage.md): why the manual tests exist, the retired tests and what no hand test covers.
+- [reference/test-protocol-revisions.md](reference/test-protocol-revisions.md): the history of the manual test protocol. History only.
 - [how-to/verify-roll-history-after-restart.md](how-to/verify-roll-history-after-restart.md): the manual check that the roll history survives a restart (desktop and tablet).
 - [how-to/verify-click-after-turning-plugin-on.md](how-to/verify-click-after-turning-plugin-on.md): the manual check that a click in Reading view rolls after you turn the plugin on in **Settings** (desktop).
 - [dice-roller-requirements-audit.md](dice-roller-requirements-audit.md): first audit. History only.
