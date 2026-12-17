@@ -6,11 +6,12 @@ The file was `docs/spike-testing-revisions.md` before 2026-12-17. The entries be
 
 ## Tray feature tests (2026-12-17)
 
-1. The tray features B1 to B5 are built (commits `aa4a0ef` and `e239cc6`). Four hand tests are new: HT-30 (example list, desktop), HT-31 (tray input by touch, tablet), HT-32 (tap on a log entry, tablet) and HT-33 (Obsidian 1.13.0, desktop). Each answers a question that the mock of Obsidian cannot answer.
+1. The tray features B1 to B5 are built (commits `aa4a0ef` and `e239cc6`). Three hand tests are new: HT-30 (example list, desktop), HT-31 (tray input by touch, tablet) and HT-33 (Obsidian 1.13.0, desktop). Each answers a question that the mock of Obsidian cannot answer. HT-32 (tap on a log entry, tablet) was planned and retired on review before any run. Its tap is step 11 of HT-31.
 2. The tests are ranked and marked for blocking. No test blocks development. HT-30, HT-31 and HT-33 block the release. The reasons and the checklist walk are in [Manual test coverage](test-coverage.md).
 3. HT-03 and HT-22 are not run again. The tray features changed no code that saves or loads the tray log. Ledger rule 2 now says that a different build ID alone does not make a passed test run again.
-4. The guide has 3 sittings and about 40 minutes. HT-33 is 15 of them and runs last, because it replaces the installed Obsidian.
+4. The guide has 3 sittings and about 40 minutes. HT-33 is 17 of them and runs last, because it replaces the installed Obsidian.
 5. The list of known faults in the guide is now one line. The faults of backlog item B1 are fixed. The build check names commit `e239cc6`. The skip steps run `npm run build` first, because the hash must match the new build.
+6. A review of the first draft found three faults, and the draft was changed. HT-32 was folded into HT-31. Each Goal is one question. The steps of HT-33 are written out in full, and a step that moves a newer Obsidian app file `obsidian-*.asar` to a scratch folder was added (UNVERIFIED, with a restore in Cleanup).
 
 ## Restructure (2026-12-17)
 

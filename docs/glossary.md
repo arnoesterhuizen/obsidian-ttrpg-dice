@@ -87,7 +87,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Section**: a part of `spike-test-note.md` under a heading such as `Section 18`.
 - **Selection handle**: the drag marker at each end of selected text on a tablet.
 - **Sentinel entry**: the top entry of the tray log that you write down before your first roll in a test. New entries show above it. You count new entries from it.
-- **Sitting**: a group of tests that one person finishes in one session. The manual tests have a desktop sitting and a tablet sitting.
+- **Sitting**: a group of tests that one person finishes in one session. The manual tests have 3 sittings: a desktop sitting, a tablet sitting and a last desktop sitting for HT-33.
 - **spike-final**: the git tag of the last commit of the spike (`d22cf21`). Every test of the spike passed on that build. The manual tests cover only what changed after it.
 - **Snn**: a spike of `docs/dice-roller-requirements.md` (section 10), for example S8 (performance on large notes). A spike is a short investigation of one technical question.
 - **Span**: one recognised formula in the active note. In Reading view it is an element with the class `ttrpg-roll`.
