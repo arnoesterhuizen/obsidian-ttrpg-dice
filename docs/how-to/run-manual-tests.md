@@ -205,31 +205,34 @@ Steps:
    - Expected: the input shows `2d6+3`. The list closes.
 5. Tap the **Roll** button (dice icon).
    - Expected: one notice shows a number from 5 to 15.
-6. Look at the input.
+6. Wait until the notice is gone.
+7. Look at the input.
    - Expected: the input is empty. No **Clear** button shows.
-7. Tap the input.
+8. Tap the input.
    - Expected: the example list shows 7 rows.
-8. Tap the row `d20`.
+9. Tap the row `d20`.
    - Expected: the input shows `d20`.
-9. Tap the **Clear** button (x icon).
-   - Expected: the input is empty. No notice shows.
-10. If a notice shows, wait until the notice is gone.
+10. If the example list or the on-screen keyboard covers the tray log, tap an empty area of the drawer. UNVERIFIED: if the keyboard stays, use the hide key of the keyboard.
 11. Tap the formula `2d6+3` in the top entry of the tray log.
     - Expected: the input shows `2d6+3`. No notice shows.
-12. If a tap needed more than one try, write down the step and the taps.
+12. Tap the **Clear** button (x icon).
+    - Expected: the input is empty. No **Clear** button shows.
+13. If a tap needed more than one try, write down the step and the taps.
 
 Cleanup:
 
-1. Tap the **Clear** button (x icon).
-2. Close the drawer.
+1. If the on-screen keyboard shows, use the hide key of the keyboard.
+2. If the tray input holds text, tap the **Clear** button (x icon).
+3. Close the drawer.
 
 On failure:
 
 1. Take a screenshot.
 2. Write down the failed step.
-3. If the on-screen keyboard hides the list in step 3, write down how many rows you can see.
-4. Write down the Obsidian version and the build ID.
-5. Write down what you did to recover.
+3. If the on-screen keyboard or the example list hides the tray log in step 10 or 11, write down what covers the log and how many log rows you can see.
+4. If the list in step 3 shows fewer than 7 rows, write down how many rows you can see.
+5. Write down the Obsidian version and the build ID.
+6. Write down what you did to recover.
 
 Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 

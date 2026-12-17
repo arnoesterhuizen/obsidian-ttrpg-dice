@@ -12,6 +12,7 @@ The file was `docs/spike-testing-revisions.md` before 2026-12-17. The entries be
 4. The guide has 3 sittings and about 40 minutes. HT-33 is 17 of them and runs last, because it replaces the installed Obsidian.
 5. The list of known faults in the guide is now one line. The faults of backlog item B1 are fixed. The build check names commit `e239cc6`. The skip steps run `npm run build` first, because the hash must match the new build.
 6. A review of the first draft found three faults, and the draft was changed. HT-32 was folded into HT-31. Each Goal is one question. The steps of HT-33 are written out in full, and a step that moves a newer Obsidian app file `obsidian-*.asar` to a scratch folder was added (UNVERIFIED, with a restore in Cleanup).
+7. A fresh-eyes review found one fault in HT-31. The check for no notice came before the wait for the notice, and **Clear** puts the focus in the input, so the list or the keyboard can cover the tray log. HT-31 now has 13 steps: the wait is step 6, the close of the list and keyboard is step 10, the log tap is step 11 and **Clear** is step 12.
 
 ## Restructure (2026-12-17)
 
