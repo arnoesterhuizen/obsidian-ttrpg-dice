@@ -100,6 +100,7 @@ export const apiVersion = "test";
 /** View stand-in: a content element, DOM event wiring and recorded cleanups. */
 export class ItemView {
 	contentEl: HTMLElement = document.createElement("div");
+	app: unknown = {};
 	cleanups: Array<() => void> = [];
 
 	constructor(public leaf?: unknown) {}
@@ -118,6 +119,86 @@ export class ItemView {
 	}
 }
 export class Modal {}
+
+/** Icon stand-in: records the icon id on the element, draws nothing. */
+export function setIcon(parent: HTMLElement, iconId: string): void {
+	parent.setAttribute("data-icon", iconId);
+}
+
+/**
+ * Button stand-in. The real component creates a `<button>` in the container.
+ * It records the icon, class and tooltip as attributes the tests can read.
+ */
+export class ButtonComponent {
+	buttonEl: HTMLButtonElement;
+
+	constructor(containerEl: HTMLElement) {
+		this.buttonEl = containerEl.ownerDocument.createElement("button");
+		this.buttonEl.type = "button";
+		containerEl.appendChild(this.buttonEl);
+	}
+
+	setIcon(icon: string): this {
+		setIcon(this.buttonEl, icon);
+		return this;
+	}
+
+	setClass(cls: string): this {
+		this.buttonEl.classList.add(cls);
+		return this;
+	}
+
+	setTooltip(tooltip: string): this {
+		this.buttonEl.setAttribute("data-tooltip", tooltip);
+		return this;
+	}
+
+	setButtonText(text: string): this {
+		this.buttonEl.textContent = text;
+		return this;
+	}
+
+	onClick(callback: (evt: MouseEvent) => unknown): this {
+		this.buttonEl.addEventListener("click", (evt) => {
+			callback(evt);
+		});
+		return this;
+	}
+}
+
+/**
+ * Native input suggest stand-in. The real one opens a popover on focus and on
+ * input and calls `getSuggestions`. The mock opens nothing. It records every
+ * instance so a test can find the suggest that a view attached to its input.
+ */
+export abstract class AbstractInputSuggest<T> {
+	static instances: Array<AbstractInputSuggest<unknown>> = [];
+	limit = 100;
+	closed = 0;
+
+	constructor(
+		public app: unknown,
+		public textInputEl: HTMLInputElement | HTMLDivElement,
+	) {
+		AbstractInputSuggest.instances.push(this);
+	}
+
+	setValue(value: string): void {
+		(this.textInputEl as HTMLInputElement).value = value;
+	}
+
+	getValue(): string {
+		return (this.textInputEl as HTMLInputElement).value;
+	}
+
+	close(): void {
+		this.closed += 1;
+	}
+
+	protected abstract getSuggestions(query: string): T[] | Promise<T[]>;
+	abstract renderSuggestion(value: T, el: HTMLElement): void;
+	abstract selectSuggestion(value: T, evt: MouseEvent | KeyboardEvent): void;
+}
 export class MarkdownView {}
 
 /**
