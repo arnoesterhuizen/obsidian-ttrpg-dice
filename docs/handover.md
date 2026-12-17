@@ -39,7 +39,7 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
 - O5 (revised): remove the diagnostics modal and the event log. Keep no error record and do not log to the console. This follows the rule "No `console` in plugin code" in `AGENTS.md`. Isolate errors silently (REC-07). Add a record later only if a bug needs evidence.
 - O6: first version `0.1.0`. Keep `minAppVersion` 1.13.0 and test it. If it fails, raise it to the lowest build that works.
 - O10: release by hand first (`gh release create` or the web page). A workflow can follow later.
-- O8: accepted by Q12. Record the table lookup gap in the README. O9: resolved by U-05. No open decisions remain.
+- O8 (revised): table lookup is a separate plugin, to be built. This plugin (0.1.0) never had it, so nothing stops working. The README states that this plugin does not do table lookup and points to the separate plugin once it exists. It is a departure from the old plugin, not a loss. O9: resolved by U-05. No open decisions remain.
 
 ## Next steps
 

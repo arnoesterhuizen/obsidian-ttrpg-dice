@@ -1547,7 +1547,7 @@ These are the user's decisions on the product build plan (`docs/product-build-pl
 - Screen size (O4): the user has a phone but rarely uses it for this plugin, because the screen is small. The plugin has no screen-size limit. Phone testing stays small. If no phone test is run, the README says "tablet tested" (ENV-02; plan, U-02).
 - Version (O6): the first version is `0.1.0`. Keep `minAppVersion` at `1.13.0` (the first version with the declarative settings API that the settings tab uses [V, plan, section 3.1]) and test it. If the test fails, raise it to the lowest build that works. `isDesktopOnly` stays `false`.
 - Repository (O7): GitHub account `arnoesterhuizen`, repository `obsidian-ttrpg-dice`, public. Creating and pushing the repository is a step of the release milestone. Confirm with the user before the first push.
-- Table lookup gap (O8): the README records that table lookup is not in this plugin (Q12, TBL-01), so the loss at cut-over is visible.
+- Table lookup (O8): table lookup is a separate plugin, to be built (Q12, TBL-01). This plugin never had it, so nothing is lost. The README states the scope of this plugin.
 - Release method (O10): release by hand first (`gh release create` or the web page). A release workflow can follow later.
 - Atlas VTT (O9): resolved by the plan (U-05). The requirements make no claim on whether it is enabled.
 

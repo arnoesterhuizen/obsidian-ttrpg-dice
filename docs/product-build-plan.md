@@ -440,7 +440,7 @@ Decisions the mechanics need:
 
 Context. The old plugin reads inline code spans that start with `dice:`. The new plugin ignores inline code and reads plain text. [VERIFIED, requirements 3.3 and PE-01] The generator switch is `dice_roller`. Today `fivetools-md.yaml` line 377 reads `false`. [VERIFIED] With `false`, formulas keep the thousands separator. [VERIFIED, config comment lines 380 to 382] Pre-scan of 2026-12-13: the literal `` `dice: `` has 236 matches on 148 lines in 32 notes. The areas are `_templates/` (9 notes), `character/` (3), `Test.md`, `campaign/` (15) and `table/` (4). [VERIFIED, requirements header]
 
-Cross-note table rolls (1,928 references in the baseline vault) have no replacement in this plugin. They belong to a separate table plugin (Q12). The user accepted that. [VERIFIED] At cut-over these rolls stop working until that plugin exists (open point O8).
+Cross-note table rolls (1,928 references in the baseline vault) have no replacement in this plugin. They belong to a separate table plugin (Q12). The user accepted that. [VERIFIED] This plugin never had this feature. The old plugin's table rolls have no counterpart until that plugin exists (open point O8).
 
 Procedure. Tier 1. Each step names who acts.
 
@@ -475,7 +475,7 @@ The evidence leaves these undecided. I did not decide any of them.
 | O5 | Does the product keep an error record after D2? REC-07 needs error isolation, not a log. | Recommend: no persistent log. Isolate errors silently. Revisit if a bug needs evidence. |
 | O6 | First version number and `minAppVersion`. | See section 7. |
 | O7 | GitHub repository name, owner and visibility. `manifest.json` names `github.com/arnoesterhuizen`. Whether it is the right account is UNVERIFIED. | User. |
-| O8 | Table lookup gap at cut-over. | Accepted by Q12. Record it in the README so the loss is visible. |
+| O8 | Table lookup at cut-over. | Decided: a separate plugin, to be built. This plugin never had the feature, so nothing is lost. State the scope in the README. |
 | O9 | Does Atlas VTT overlap with this plugin in the real vault? | Resolved by U-05. The requirements make no claim on whether it is enabled. |
 | O10 | Release automation. | Manual first, workflow later. User choice. |
 
