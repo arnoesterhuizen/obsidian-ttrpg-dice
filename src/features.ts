@@ -16,6 +16,7 @@ import { createLivePreviewExtension } from "./live-preview/extension";
 import { ViewRegistry, type LivePreviewDeps } from "./live-preview/context";
 import { ROLL_AT_CURSOR_ID, rollAtCursor } from "./live-preview/roll-at-cursor";
 import { LiveRegion } from "./notify/live-region";
+import { NoticeStack } from "./notify/notice-stack";
 import { createNotice, Notifier } from "./notify/notices";
 import { handleClick, handleKeydown, type ActivateFn } from "./reading/click";
 import { createPostProcessor, POST_PROCESSOR_ORDER } from "./reading/post-processor";
@@ -29,11 +30,14 @@ import { TRAY_VIEW_TYPE, TrayView } from "./ui/tray-view";
 export function registerFeatures(plugin: TtrpgDicePlugin): void {
 	const { app } = plugin;
 	const liveRegion = new LiveRegion();
+	// B12: Obsidian's notice on desktop, the plugin-owned vertical stack on mobile.
+	const noticeStack = new NoticeStack(activeDocument);
+	plugin.register(() => noticeStack.detach());
 	const notifier = new Notifier({
 		getSeconds: () => plugin.settings.notificationSeconds,
-		getBehaviour: () => plugin.settings.mobileNotificationBehaviour,
 		isMobile: () => Platform.isMobile,
-		create: createNotice,
+		createNative: createNotice,
+		createStacked: (message, ms) => noticeStack.show(message, ms),
 	});
 
 	const deps: ActivateDeps = {

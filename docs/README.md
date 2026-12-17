@@ -4,6 +4,10 @@
 - [dice-roller-requirements-audit.md](dice-roller-requirements-audit.md): first audit. History only.
 - [dice-roller-requirements-audit-2.md](dice-roller-requirements-audit-2.md): second audit. History only.
 
+How-to guides:
+
+- [how-to/test-notice-stack-on-tablet.md](how-to/test-notice-stack-on-tablet.md): the device test for the notice stack (B12, T80).
+
 The audits explain how the baseline got its current shape. Do not use them as requirements.
 The files were copied unchanged from the frozen `dice-roller-lite` repository.
 

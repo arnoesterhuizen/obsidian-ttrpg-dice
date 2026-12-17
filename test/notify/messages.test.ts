@@ -1,10 +1,10 @@
-// Notice text (RES-03, Q31) and notice behaviour (RES-01, RES-07, Q36).
+// Notice text (RES-03, Q31) and notice behaviour (RES-01, RES-07, Q36 revised).
 import { beforeEach, describe, expect, it } from "vitest";
 import { evaluate } from "../../src/core/evaluate";
 import type { EvalOk } from "../../src/core/types";
 import { LiveRegion } from "../../src/notify/live-region";
 import { rollMessage, WAITING_MESSAGE } from "../../src/notify/messages";
-import { durationMs, Notifier, shouldHideOlder, type NoticeHandle } from "../../src/notify/notices";
+import { durationMs, Notifier, type NoticeHandle } from "../../src/notify/notices";
 import { faces } from "../helpers/rng";
 
 function ok(formula: string, rng: () => number): EvalOk {
@@ -55,96 +55,88 @@ describe("durationMs (RES-07)", () => {
 	});
 });
 
-describe("shouldHideOlder (Q36)", () => {
-	it("hides only on mobile with option c", () => {
-		expect(shouldHideOlder(true, "newest-in-front")).toBe(true);
-		expect(shouldHideOlder(true, "obsidian-default")).toBe(false);
-		expect(shouldHideOlder(false, "newest-in-front")).toBe(false);
-		expect(shouldHideOlder(false, "obsidian-default")).toBe(false);
-	});
-});
-
 class FakeNotice implements NoticeHandle {
 	hidden = false;
 	constructor(
 		readonly message: string,
 		readonly ms: number,
-		private readonly throwOnHide = false,
 	) {}
 	hide(): void {
-		if (this.throwOnHide) throw new Error("already closed");
 		this.hidden = true;
 	}
 }
 
-describe("Notifier", () => {
-	let shown: FakeNotice[];
+describe("Notifier (B12)", () => {
+	let native: FakeNotice[];
+	let stacked: FakeNotice[];
 	beforeEach(() => {
-		shown = [];
+		native = [];
+		stacked = [];
 	});
 
-	function notifier(mobile: boolean, behaviour: "newest-in-front" | "obsidian-default", seconds = 5): Notifier {
+	function notifier(mobile: boolean, seconds = 5): Notifier {
 		return new Notifier({
 			getSeconds: () => seconds,
-			getBehaviour: () => behaviour,
 			isMobile: () => mobile,
-			create: (message, ms) => {
+			createNative: (message, ms) => {
 				const notice = new FakeNotice(message, ms);
-				shown.push(notice);
+				native.push(notice);
+				return notice;
+			},
+			createStacked: (message, ms) => {
+				const notice = new FakeNotice(message, ms);
+				stacked.push(notice);
 				return notice;
 			},
 		});
 	}
 
-	it("stacks on desktop: nothing is hidden when a new roll arrives", () => {
-		const n = notifier(false, "newest-in-front");
+	it("uses Obsidian's notice on desktop and never hides an older one (Q15b)", () => {
+		const n = notifier(false);
 		n.show("4");
 		n.show("7");
 		n.show("12");
-		expect(shown.map((s) => s.hidden)).toEqual([false, false, false]);
+		expect(native.map((s) => s.message)).toEqual(["4", "7", "12"]);
+		expect(native.map((s) => s.hidden)).toEqual([false, false, false]);
+		expect(stacked).toHaveLength(0);
 	});
 
-	it("on mobile with option c hides the older notices so the newest is in front", () => {
-		const n = notifier(true, "newest-in-front");
+	it("uses the plugin stack on mobile and never hides an older notice (RES-01)", () => {
+		const n = notifier(true);
 		n.show("4");
 		n.show("7");
-		expect(shown.map((s) => s.hidden)).toEqual([true, false]);
 		n.show("12");
-		expect(shown.map((s) => s.hidden)).toEqual([true, true, false]);
-	});
-
-	it("on mobile with option a leaves Obsidian's pile alone", () => {
-		const n = notifier(true, "obsidian-default");
-		n.show("4");
-		n.show("7");
-		expect(shown.map((s) => s.hidden)).toEqual([false, false]);
+		expect(stacked.map((s) => s.message)).toEqual(["4", "7", "12"]);
+		expect(stacked.map((s) => s.hidden)).toEqual([false, false, false]);
+		expect(native).toHaveLength(0);
 	});
 
 	it("passes the duration from the setting, and 0 to persist", () => {
-		notifier(false, "newest-in-front", 8).show("4");
-		notifier(false, "newest-in-front", 0).show("5");
-		expect(shown.map((s) => s.ms)).toEqual([8000, 0]);
+		notifier(false, 8).show("4");
+		notifier(true, 0).show("5");
+		expect(native[0]?.ms).toBe(8000);
+		expect(stacked[0]?.ms).toBe(0);
 	});
 
-	it("isolates a failing hide silently and still shows the new notice (REC-07)", () => {
+	it("isolates a failing factory silently (REC-07)", () => {
 		const bad = new Notifier({
 			getSeconds: () => 5,
-			getBehaviour: () => "newest-in-front",
 			isMobile: () => true,
-			create: (message, ms) => {
-				const notice = new FakeNotice(message, ms, shown.length === 0);
-				shown.push(notice);
-				return notice;
+			createNative: () => {
+				throw new Error("no");
+			},
+			createStacked: () => {
+				throw new Error("no");
 			},
 		});
-		bad.show("4");
-		expect(() => bad.show("7")).not.toThrow();
-		expect(shown).toHaveLength(2);
+		expect(() => bad.show("4")).not.toThrow();
 	});
 
 	it("honours a duration override", () => {
-		notifier(false, "obsidian-default", 5).show("note", 1500);
-		expect(shown[0]?.ms).toBe(1500);
+		notifier(false).show("note", 1500);
+		notifier(true).show("note", 2500);
+		expect(native[0]?.ms).toBe(1500);
+		expect(stacked[0]?.ms).toBe(2500);
 	});
 });
 

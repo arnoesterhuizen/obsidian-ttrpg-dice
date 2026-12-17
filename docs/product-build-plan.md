@@ -224,7 +224,7 @@ Known facts for the design:
 - The stack may sit where Obsidian shows its notices and may cover the sidebar toggle button. [VERIFIED, Q42]
 - Duration 0 means "until clicked". A click or tap dismisses. Desktop stays on Obsidian's default (Q15b). [VERIFIED, RES-07]
 - A swipe does not dismiss an Obsidian notice (T68). The user did not ask for swipe dismissal. [VERIFIED]
-- The first design step is not started. [VERIFIED, backlog B12]
+- Built (history note): `src/notify/notice-stack.ts` draws the column on mobile. `Notifier` picks Obsidian's notice on desktop and the column on mobile. The setting is removed. The device test T80 is the guide `docs/how-to/test-notice-stack-on-tablet.md`. [VERIFIED by unit tests in a simulated page; UNVERIFIED on a device]
 
 Risks:
 - Notice internals are not an Obsidian API contract. The spike read the 1.16.1 bundle only. A plugin-drawn stack avoids that dependency but adds its own DOM, theme styling and layering against the mobile drawer and the status bar. [INFERRED]

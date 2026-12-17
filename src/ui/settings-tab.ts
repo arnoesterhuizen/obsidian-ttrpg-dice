@@ -1,14 +1,10 @@
 // Settings tab, declared with Obsidian's declarative settings API (1.13.0+).
 //
-// Requirement IDs: RES-07 (notification duration, Q36 mobile behaviour).
+// Requirement IDs: RES-07 (notification duration).
 
 import { App, PluginSettingTab, SettingDefinitionItem } from "obsidian";
 import type TtrpgDicePlugin from "../main";
-import {
-	isMobileBehaviour,
-	MOBILE_BEHAVIOUR_OPTIONS,
-	parseNotificationSeconds,
-} from "../settings";
+import { parseNotificationSeconds } from "../settings";
 
 export class TtrpgDiceSettingTab extends PluginSettingTab {
 	private plugin: TtrpgDicePlugin;
@@ -33,42 +29,18 @@ export class TtrpgDiceSettingTab extends PluginSettingTab {
 						parseNotificationSeconds(value) === null ? "Enter 0 or more seconds." : undefined,
 				},
 			},
-			{
-				name: "Mobile notification behaviour",
-				desc: "On a phone or tablet, choose whether a new roll hides the older notices.",
-				aliases: ["mobile", "tablet", "pile"],
-				control: {
-					type: "dropdown",
-					key: "mobileNotificationBehaviour",
-					options: MOBILE_BEHAVIOUR_OPTIONS,
-				},
-			},
 		];
 	}
 
 	override getControlValue(key: string): unknown {
-		switch (key) {
-			case "notificationSeconds":
-				return this.plugin.settings.notificationSeconds;
-			case "mobileNotificationBehaviour":
-				return this.plugin.settings.mobileNotificationBehaviour;
-			default:
-				return undefined;
-		}
+		return key === "notificationSeconds" ? this.plugin.settings.notificationSeconds : undefined;
 	}
 
 	override async setControlValue(key: string, value: unknown): Promise<void> {
-		const settings = this.plugin.settings;
-		if (key === "notificationSeconds") {
-			const seconds = parseNotificationSeconds(value);
-			if (seconds === null) return;
-			settings.notificationSeconds = seconds;
-		} else if (key === "mobileNotificationBehaviour") {
-			if (!isMobileBehaviour(value)) return;
-			settings.mobileNotificationBehaviour = value;
-		} else {
-			return;
-		}
+		if (key !== "notificationSeconds") return;
+		const seconds = parseNotificationSeconds(value);
+		if (seconds === null) return;
+		this.plugin.settings.notificationSeconds = seconds;
 		await this.plugin.saveSettings();
 	}
 }

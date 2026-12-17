@@ -4,7 +4,6 @@ import type TtrpgDicePlugin from "../src/main";
 import {
 	DEFAULT_SETTINGS,
 	mergeSettings,
-	MOBILE_BEHAVIOUR_OPTIONS,
 	parseNotificationSeconds,
 	type TtrpgDiceSettings,
 } from "../src/settings";
@@ -15,12 +14,8 @@ describe("DEFAULT_SETTINGS", () => {
 		expect(DEFAULT_SETTINGS.notificationSeconds).toBe(5);
 	});
 
-	it("defaults the mobile behaviour to option c (RES-07)", () => {
-		expect(DEFAULT_SETTINGS.mobileNotificationBehaviour).toBe("newest-in-front");
-	});
-
-	it("holds no recognition switch: recognition is always on (PE-02)", () => {
-		expect(Object.keys(DEFAULT_SETTINGS).sort()).toEqual(["mobileNotificationBehaviour", "notificationSeconds"]);
+	it("holds only the duration: no recognition switch (PE-02), no mobile behaviour (Q43)", () => {
+		expect(Object.keys(DEFAULT_SETTINGS)).toEqual(["notificationSeconds"]);
 	});
 });
 
@@ -42,7 +37,7 @@ describe("mergeSettings", () => {
 	});
 
 	it("drops values of the wrong type", () => {
-		expect(mergeSettings({ notificationSeconds: -4, mobileNotificationBehaviour: "x" })).toEqual(DEFAULT_SETTINGS);
+		expect(mergeSettings({ notificationSeconds: -4 })).toEqual(DEFAULT_SETTINGS);
 	});
 
 	it("ignores a stored enableRecognition from an older data.json (recognition stays on)", () => {
@@ -61,20 +56,17 @@ function tab(): { tab: TtrpgDiceSettingTab; settings: TtrpgDiceSettings; save: R
 }
 
 describe("TtrpgDiceSettingTab", () => {
-	it("declares the two controls with sentence case names and no recognition toggle", () => {
+	it("declares one control with a sentence case name, no recognition toggle and no mobile dropdown (Q43)", () => {
 		const { tab: t } = tab();
-		const items = t.getSettingDefinitions() as Array<{ name: string; control: { type: string; key: string; options?: unknown } }>;
+		const items = t.getSettingDefinitions() as Array<{ name: string; control: { type: string; key: string } }>;
 		expect(items.map((i) => [i.name, i.control.type, i.control.key])).toEqual([
 			["Notification duration", "number", "notificationSeconds"],
-			["Mobile notification behaviour", "dropdown", "mobileNotificationBehaviour"],
 		]);
-		expect(items[1]?.control.options).toEqual(MOBILE_BEHAVIOUR_OPTIONS);
 	});
 
-	it("reads both keys and nothing else", () => {
+	it("reads the one key and nothing else", () => {
 		const { tab: t } = tab();
 		expect(t.getControlValue("notificationSeconds")).toBe(5);
-		expect(t.getControlValue("mobileNotificationBehaviour")).toBe("newest-in-front");
 		expect(t.getControlValue("enableRecognition")).toBeUndefined();
 		expect(t.getControlValue("other")).toBeUndefined();
 	});
@@ -82,19 +74,14 @@ describe("TtrpgDiceSettingTab", () => {
 	it("saves valid values", async () => {
 		const { tab: t, settings, save } = tab();
 		await t.setControlValue("notificationSeconds", 0);
-		await t.setControlValue("mobileNotificationBehaviour", "obsidian-default");
-		expect(settings).toEqual({
-			notificationSeconds: 0,
-			mobileNotificationBehaviour: "obsidian-default",
-		});
-		expect(save).toHaveBeenCalledTimes(2);
+		expect(settings).toEqual({ notificationSeconds: 0 });
+		expect(save).toHaveBeenCalledTimes(1);
 	});
 
-	it("rejects a negative or non-numeric duration, an unknown dropdown key and the removed recognition key", async () => {
+	it("rejects a negative or non-numeric duration and an unknown or removed key", async () => {
 		const { tab: t, settings, save } = tab();
 		await t.setControlValue("notificationSeconds", -2);
 		await t.setControlValue("notificationSeconds", "3");
-		await t.setControlValue("mobileNotificationBehaviour", "newest");
 		await t.setControlValue("enableRecognition", false);
 		await t.setControlValue("unknown", 1);
 		expect(settings).toEqual(DEFAULT_SETTINGS);
