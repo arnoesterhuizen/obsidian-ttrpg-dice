@@ -47,7 +47,7 @@ The tray input keeps its text after a typed roll. A tray entry shows its formula
 
 | Area | Changed since the spike? | Hand test |
 |---|---|---|
-| Reading view click | The listeners moved to the main window (fix `520824d`). Recognition did not change. | Click guide run. HT-03 step 25 and HT-22 step 26 click after a restart. |
+| Reading view click | The listeners moved to the main window (fix `520824d`). Recognition did not change. | Click guide run. HT-03 step 29 and HT-22 step 31 click after a restart. |
 | Live Preview marks, clicks and command | No. Telemetry only was removed. | None |
 | Tables and stat blocks | No. | None |
 | Keyboard | The key logic did not change. The keydown listener uses the same code as the click listener. | None |
@@ -74,7 +74,7 @@ The cut of 2026-12-17 keeps only the tests that check changed code or a risk of 
 | Test | Reason | Where the check went |
 |---|---|---|
 | HT-01 | Open the tray and roll a typed formula. Duplicate. HT-03 steps 5, 6 and 12 hold the typed roll. The unit tests in `test/ui/tray-view.test.ts` cover it. The pilot passed it. | HT-03 |
-| HT-02 | Click a formula in Reading view after you turn the plugin on in **Settings**. Retired 2026-12-17. The user ran the [click guide](../how-to/verify-click-after-turning-plugin-on.md) on desktop on 2026-12-17. All steps passed except the Tab step. The run covers the same path. HT-03 step 25 and HT-22 step 26 click after a restart. | Click guide, HT-03, HT-22 |
+| HT-02 | Click a formula in Reading view after you turn the plugin on in **Settings**. Retired 2026-12-17. The user ran the [click guide](../how-to/verify-click-after-turning-plugin-on.md) on desktop on 2026-12-17. All steps passed except the Tab step. The run covers the same path. HT-03 step 29 and HT-22 step 31 click after a restart. | Click guide, HT-03, HT-22 |
 | HT-04 | Tap a formula with the tray closed. The pilot passed it on the tablet. The tap code and the fill code did not change since the spike (T59, T60, T73). | HT-22 |
 | HT-05 | Click a formula after you turn the plugin on again. The click guide runs the trigger. The unit tests in `test/plugin-first-run.test.ts` cover the turn-off. | Click guide |
 | HT-06 | Roll different text shapes in Reading view. The recogniser and the wrapping code did not change. The spike walked every section (T02 to T22). | Click guide |
@@ -86,7 +86,7 @@ The cut of 2026-12-17 keeps only the tests that check changed code or a risk of 
 | HT-12 | Click, select and edit in Live Preview. The code lost only the enabled check and the log call (T24, T25). | None |
 | HT-13 | Click in tables and callouts in Live Preview. The guard against a double roll did not change (T32, T38, T78). | None |
 | HT-14 | Run the command **Roll formula at cursor**. Priority C. The unit tests in `test/live-preview/roll-at-cursor.test.ts` cover it (T46). | None |
-| HT-15 | Change the notification duration. The control did not change. HT-03 steps 7 to 9 and 23 check the save (T44). | HT-03 |
+| HT-15 | Change the notification duration. The control did not change. HT-03 steps 7 to 9 and 27 check the save (T44). | HT-03 |
 | HT-16 | Roll in a pop-out window. Priority C. The listener for a new pop-out window did not change (T51). A pop-out window that is open when you turn the plugin on has no hand test. | None |
 | HT-17 | Scroll the long note. A stall is judged by eye, so a result leads to no clear action. | None |
 | HT-18 | Type a roll and open all dice. Duplicate of the typed roll in HT-22 and in the unit tests. | HT-22 |

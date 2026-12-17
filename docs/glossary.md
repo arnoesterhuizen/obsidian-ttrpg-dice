@@ -63,7 +63,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Reading mode**: Reading view. The test note uses this name in its section headings.
 - **Reading view**: the mode of Obsidian that shows the rendered note without editing. Same as Reading mode.
 - **Record**: a step that asks you to write down a fact. A record has no pass or fail.
-- **Restart marker**: the tray entry that the tap of step 6 creates in HT-22. You look for it again after the restart.
+- **Restart marker**: the tray entry that the tap of step 7 creates in HT-22. You look for it again after the restart.
 - **Revision record**: [Manual test protocol: revision record](reference/test-protocol-revisions.md). It lists the changes of the protocol for the maintainer. A tester does not need it.
 - **Source mode**: the mode of Obsidian that shows the raw Markdown. The plugin does nothing there.
 - **Priority**: the letter A, B or C of a test. A tests carry the most risk for the time they take. Drop C tests first when time is short.

@@ -126,7 +126,7 @@ The drawer is the panel that holds the tray on a tablet.
 
 ## HT-03 Keep the tray log and the setting after a restart
 
-- Goal: after a restart of Obsidian on desktop, do the tray log and the setting **Notification duration** keep their values, and does a click still roll?
+- Goal: after a restart of Obsidian on desktop, do the tray log and the setting **Notification duration** keep their values?
 - Environment: desktop, build under test, scratch vault.
 - Mode or state: the plugin is on. The setting **Notification duration** is 5.
 - Precondition: the install or the skip steps are done on this desktop. Obsidian on the tablet is closed. An open tablet can change `data.json` through Obsidian Sync.
@@ -150,24 +150,28 @@ Steps:
 11. Open `spike-test-note.md` in Reading view.
 12. Look at the top entry of the tray log.
     - Expected: the entry header has the formula `1d1+3` and the result `4`.
-13. If the tray log has fewer than 3 entries, write down every entry. Otherwise write down the top 3 entries. For each entry write the header formula and the result.
-14. Write down the calculation lines under the header of the top entry.
-15. Wait 5 seconds.
-16. Close every Obsidian window with the **X** button of the window.
-17. Check the screen.
+13. If the tray log has fewer than 3 entries, write down every entry.
+14. If the tray log has 3 entries or more, write down the top 3 entries.
+15. For each entry in your list, write down the header formula and the result.
+16. Write down the calculation lines under the header of the top entry.
+17. Wait 5 seconds.
+18. Close every Obsidian window with the **X** button of the window.
+19. Check the screen.
     - Expected: no Obsidian window shows.
-18. Wait 5 seconds.
-19. Start Obsidian and open the scratch vault.
-20. Look at the tab of the note. If `spike-test-note.md` is not open in Reading view, write that down. Then open it in Reading view.
+20. Wait 5 seconds.
+21. Start Obsidian and open the scratch vault.
+22. Look at the tab of the note.
+23. If `spike-test-note.md` is not open in Reading view, write that down.
+24. Open `spike-test-note.md` in Reading view.
     - Expected: Obsidian restores the note in Reading view. A different state is a record, not a failure.
-21. Open the tray.
-    - Expected: the entries have the same header formulas, the same results and the same order as the list from step 13.
-22. Look at the calculation lines under the header of the top entry. Do not select the entry.
-    - Expected: the lines are the same as the lines from step 14.
-23. Open **Settings → TTRPG Dice**.
+25. Open the tray.
+    - Expected: the entries have the same header formulas, the same results and the same order as the list from step 15.
+26. Look at the calculation lines under the header of the top entry. Do not select the entry.
+    - Expected: the lines are the same as the lines from step 16.
+27. Open **Settings → TTRPG Dice**.
     - Expected: **Notification duration** shows 7.
-24. Close **Settings**.
-25. Click `+9` in Section 1 one time. Section 1 is the first section of `spike-test-note.md`.
+28. Close **Settings**.
+29. Click `+9` in Section 1 one time.
     - Expected: exactly one notice shows, with one number from 10 to 29.
 
 Cleanup:
@@ -179,11 +183,11 @@ Cleanup:
 On failure:
 
 1. Take a screenshot of the tray log.
-2. Write down the list from step 13 and the lines from step 14.
-3. Write down what you see after steps 21 and 22.
+2. Write down the list from step 15 and the lines from step 16.
+3. Write down what you see after steps 25 and 26.
 4. Write down the value of the setting.
 5. Write down if Obsidian Sync was on and if the tablet was open.
-6. If the click in step 25 does nothing, write down the build ID.
+6. If the click in step 29 does nothing, write down the build ID.
 7. Write down what you did to recover.
 
 Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
@@ -192,7 +196,7 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
 ## HT-22 Tap, restart and keep the tray log and the setting (tablet)
 
-- Goal: on the tablet, does a tap roll once, and do the tray log and the setting **Notification duration** keep their values after a restart of the app?
+- Goal: after a restart of the app on the tablet, do the tray log and the setting **Notification duration** keep their values?
 - Environment: tablet with a hardware keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The setting **Notification duration** is 5. The drawer is closed.
 - Precondition: the tablet steps of Prepare the vault are done. Obsidian on the desktop is closed. Obsidian Sync can copy desktop entries to the tablet. This is expected. Do not start until Sync shows that it is up to date.
@@ -203,37 +207,42 @@ Steps:
 1. Open `spike-test-note.md`.
 2. If the note is in an editing mode, switch to Reading view. Use the procedure Switch to Reading view.
 3. Open the tray.
-4. If the tray log is empty, write down none. Otherwise write down the header formula and the result of the top entry. This is the sentinel entry. New entries show above it.
-5. Close the drawer.
-6. In Section 1, tap `+9` one time with one finger.
+4. If the tray log is empty, write down none.
+5. If the tray log is not empty, write down the header formula and the result of the top entry (the sentinel entry).
+6. Close the drawer.
+7. In Section 1, tap `+9` one time with one finger.
    - Expected: exactly one notice shows, with one number from 10 to 29. The drawer stays closed.
-7. Write down the number in the notice.
-8. Open the tray.
-   - Expected: exactly one new entry shows above the sentinel entry. Its header formula is `1d20+9`. Its result equals the number from step 7. This is the restart marker.
-9. If the tray log has fewer than 3 entries, write down every entry. Otherwise write down the top 3 entries. For each entry write the header formula and the result.
-10. Write down the calculation lines under the header of the top entry.
-11. Close the drawer.
-12. Open **Settings → TTRPG Dice**.
+8. Write down the number in the notice.
+9. Open the tray.
+   - Expected: exactly one new entry shows above the sentinel entry. Its header formula is `1d20+9`. Its result equals the number from step 8.
+10. If the tray log has fewer than 3 entries, write down every entry.
+11. If the tray log has 3 entries or more, write down the top 3 entries.
+12. For each entry in your list, write down the header formula and the result.
+13. Write down the calculation lines under the header of the top entry.
+14. Close the drawer.
+15. Open **Settings → TTRPG Dice**.
     - Expected: the settings tab shows **Notification duration**.
-13. Set **Notification duration** to `7`.
-14. Tap a blank area of the settings tab, outside the field.
+16. Set **Notification duration** to `7`.
+17. Tap a blank area of the settings tab, outside the field.
     - Expected: the field shows 7.
-15. Close **Settings**.
-16. Wait 5 seconds.
-17. Close the app from the app switcher.
-18. Wait 5 seconds.
-19. Start Obsidian and open the scratch vault.
-20. Look at the tab of the note. If `spike-test-note.md` is not open in Reading view, write that down. Then open it in Reading view.
+18. Close **Settings**.
+19. Wait 5 seconds.
+20. Close the app from the app switcher.
+21. Wait 5 seconds.
+22. Start Obsidian and open the scratch vault.
+23. Look at the tab of the note.
+24. If `spike-test-note.md` is not open in Reading view, write that down.
+25. Open `spike-test-note.md` in Reading view.
     - Expected: Obsidian restores the note in Reading view. A different state is a record, not a failure.
-21. Open the tray.
-    - Expected: the entries have the same header formulas, the same results and the same order as the list from step 9.
-22. Look at the calculation lines under the header of the top entry. Do not select the entry.
-    - Expected: the lines are the same as the lines from step 10.
-23. Close the drawer.
-24. Open **Settings → TTRPG Dice**.
+26. Open the tray.
+    - Expected: the entries have the same header formulas, the same results and the same order as the list from step 12.
+27. Look at the calculation lines under the header of the top entry. Do not select the entry.
+    - Expected: the lines are the same as the lines from step 13.
+28. Close the drawer.
+29. Open **Settings → TTRPG Dice**.
     - Expected: **Notification duration** shows 7.
-25. Close **Settings**.
-26. Tap `+9` in Section 1 one time.
+30. Close **Settings**.
+31. Tap `+9` in Section 1 one time.
     - Expected: exactly one notice shows, with one number from 10 to 29.
 
 Cleanup:
@@ -247,11 +256,11 @@ On failure:
 
 1. Take a screenshot of the tray log.
 2. Write down the failed step.
-3. Write down the lists of steps 9 and 21, and the lines of steps 10 and 22.
+3. Write down the lists of steps 12 and 26, and the lines of steps 13 and 27.
 4. Write down the value of the setting and how you closed the app.
 5. Write down if Obsidian Sync was on.
 6. If an entry that you rolled on the tablet is missing after the restart, Obsidian Sync may have overwritten `data.json`. Tell the maintainer before the tray work starts.
-7. If the tap in step 26 does nothing, write down the build ID.
+7. If the tap in step 31 does nothing, write down the build ID.
 8. Write down what you did to recover.
 
 Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
@@ -300,7 +309,7 @@ Rules:
 | HT-02 | pilot, date not recorded | Desktop, `0.1.0`, HEAD `03d127e` plus uncommitted changes (pilot record) | Fail, then pass | The first click on `+9` did nothing. After a plugin reload it passed. The cause is in commit `520824d`. Retired 2026-12-17. The click guide run is the evidence. | |
 | HT-03 | pilot, date not recorded | Desktop, `0.1.0`, HEAD `03d127e` plus uncommitted changes (pilot record) | Pass, then changed | The tray log survived a restart. The steps changed. | |
 | HT-03 | 2026-12-17 | Desktop, build from current `main`. The build ID, the Obsidian version and the minutes were not recorded. | Pass | Reported by the user. | The typed roll, the tray log, the setting and a click survive a desktop restart. TRY-02 accepted on desktop. |
-| HT-04 | pilot, date not recorded | Tablet, `0.1.0`, HEAD `03d127e` plus uncommitted changes (pilot record; what the user installed is not confirmed) | Pass | The user confirmed that HT-04 ran on the tablet in the pilot and passed. Retired 2026-12-17. HT-22 step 6 taps once on the new build. | |
+| HT-04 | pilot, date not recorded | Tablet, `0.1.0`, HEAD `03d127e` plus uncommitted changes (pilot record; what the user installed is not confirmed) | Pass | The user confirmed that HT-04 ran on the tablet in the pilot and passed. Retired 2026-12-17. HT-22 step 7 taps once on the new build. | |
 | HT-05 | | | Not run | Retired. | |
 | HT-06 | | | Not run | Retired 2026-12-17. The recogniser did not change since the spike. | |
 | HT-07 | | | Not run | Retired 2026-12-17. Priority C, the recogniser did not change. | |
