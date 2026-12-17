@@ -1,6 +1,10 @@
 # Documentation
 
-- [dice-roller-requirements.md](dice-roller-requirements.md): the requirements baseline (revision 12). This is the document to implement against, and it is the canonical copy.
+- [dice-roller-requirements.md](dice-roller-requirements.md): the requirements baseline (revision 15). This is the document to implement against, and it is the canonical copy.
+- [handover.md](handover.md): the current state, the decisions and the next steps. Read it first.
+- [backlog.md](backlog.md): the items from manual testing and their status.
+- [glossary.md](glossary.md): the shared terms and abbreviations.
+- [how-to/verify-roll-history-after-restart.md](how-to/verify-roll-history-after-restart.md): the manual check that the roll history survives a restart (desktop and tablet).
 - [dice-roller-requirements-audit.md](dice-roller-requirements-audit.md): first audit. History only.
 - [dice-roller-requirements-audit-2.md](dice-roller-requirements-audit-2.md): second audit. History only.
 

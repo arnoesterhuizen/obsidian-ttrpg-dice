@@ -7,7 +7,7 @@ This note is for the next agent or person who picks up the work. It records the 
 - Repository: `obsidian-ttrpg-dice`, plugin id `ttrpg-dice`, name "TTRPG Dice", licence AGPL-3.0. It replaces the frozen plugin `dice-roller-lite` (folder `c:\Users\arnoe\GitHub\dice-roller`). Do not copy code from `dice-roller-lite`.
 - Branch `spike/prototype` holds four commits on top of the scaffold on `main` (`306face`): `db3db6f` prototype code and tests, `624a32b` corpus and build script, `65cf672` test protocol, test note and glossary, `1b845e8` requirements, backlog and agent rules. Nothing is pushed. `main` was fast-forwarded to `spike/prototype` and the tag `spike-final` marks the last spike commit.
 - Untracked on purpose: `.agents/` (spike and review reports) and the throwaway parts of `spikes/` (spike evaluator, prefilter script and results, configs).
-- `npm test` (335 tests), `npm run lint` and `npm run build` pass. The spike branch history before the cleanup is tagged `spike-final`.
+- `npm test` (375 tests on branch `feat/persist-history`), `npm run lint` and `npm run build` pass. The spike branch history before the cleanup is tagged `spike-final`.
 
 ## What the spike proved
 
@@ -47,7 +47,9 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
 1. Done 2026-12-17: task 1 of section 10 of the build plan, M0, the documentation baseline. Requirements revision 15 holds B1 to B5, B12, TRY-02 and TRY-03 as user-requested, and the decisions above. `AGENTS.md`, `CONTRIBUTING.md` and `README.md` name revision 15. A separate reviewer checks the edit, and the user reviews the working tree before the commit.
 2. Done: task 2 (M1), the merge and the removal of the spike-only code, as D1 and D2 decide. The plugin has no diagnostics modal, no console accessor, no tally, no event log and no setting **Enable formula recognition**. Recognition is always on. The test count fell from 396 to 339. The span-count test moved to `test/recognise/test-note-counts.test.ts`. Manual test T49 (parts A and B) is still to do by hand, without the setting steps.
 3. Closed: task 3 (M2), the vertical notice stack (B12). The user withdrew B12 on 2026-12-17. The plugin code, styles, tests and the tablet how-to guide for the stack are removed. Every platform uses Obsidian's notice. The setting **Mobile notification behaviour** stays removed (Q43). No device test T80 is needed. Next: task 4 (M3), the tray items B1 to B5.
-4. Done 2026-12-17: the three stale device tests S47-11, S47-17 and S47-18 are closed in the requirements.
+4. Built on branch `feat/persist-history` (2026-12-17), not merged: the saved roll history (TRY-02, decision O1). The plugin saves the history in the key `history` of `data.json`, next to the settings, with `saveData` and `loadData`. The code is in `src/data-store.ts` and `src/roll/history-codec.ts`. The data model has no version field. The plugin writes after a roll (one second delay) and on unload, and it keeps at most 200 entries. A damaged saved history gives an empty history, with no error and no console output. `npm test` passes with 375 tests. A restart of Obsidian is UNVERIFIED: do [Check the roll history after a restart](how-to/verify-roll-history-after-restart.md) on desktop and on the tablet. Obsidian Sync collisions of `data.json` are UNVERIFIED and the plugin does nothing about them. The control that clears the history is not built.
+5. User decision, 2026-12-17: the history shows only in the tray log. The example list (B3) does not repeat it. The requirements (B3, B4, TRY-03) and the backlog say so. Next: task 4 (M3), the tray items B1 to B5. The tray log click (B4) and the example list (B3) are separate tasks.
+6. Done 2026-12-17: the three stale device tests S47-11, S47-17 and S47-18 are closed in the requirements.
 
 ## Lessons for the next agent
 

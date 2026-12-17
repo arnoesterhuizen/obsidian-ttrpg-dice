@@ -2,7 +2,7 @@
 //
 // Requirement IDs: TRY-01 (typed formulas incl. kh kl dh dl, Enter rolls, an
 // invalid formula shows an inline error, an unfinished one shows none), TRY-04
-// and RES-04 (step lines and session history, in memory), RES-01 and Q23,
+// and RES-04 (step lines and history; TRY-02 saves it, see data-store.ts), RES-01 and Q23,
 // Q32 option A (a click fills the input WITHOUT revealing the view, changing
 // the sidebar or taking keyboard focus), REC-05, REC-09, REC-12 (a partial fill
 // puts the formula in the input and does not roll), INT-03 (keyboard).

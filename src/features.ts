@@ -26,7 +26,7 @@ import { PendingFormula } from "./roll/pending";
 import { OPEN_TRAY_ID, openTray } from "./ui/open-tray";
 import { TRAY_VIEW_TYPE, TrayView } from "./ui/tray-view";
 
-export function registerFeatures(plugin: TtrpgDicePlugin): void {
+export function registerFeatures(plugin: TtrpgDicePlugin, history: RollHistory): void {
 	const { app } = plugin;
 	const liveRegion = new LiveRegion();
 	const notifier = new Notifier({
@@ -35,7 +35,7 @@ export function registerFeatures(plugin: TtrpgDicePlugin): void {
 	});
 
 	const deps: ActivateDeps = {
-		history: new RollHistory(),
+		history,
 		pending: new PendingFormula(),
 		events: new RollEvents(),
 		notify: (message) => notifier.show(message),
