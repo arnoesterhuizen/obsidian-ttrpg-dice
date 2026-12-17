@@ -15,7 +15,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Calculation line**: a line of a tray entry under the entry header. It shows one step of the roll.
 - **Click guide**: the how-to [Check a click after you turn the plugin on in Settings](how-to/verify-click-after-turning-plugin-on.md). The user ran it on 2026-12-17.
 - **Gates**: a test gates a requirement when the maintainer does not accept the requirement until the test passes. A gate does not stop other work.
-- **Shape version**: a version number inside the saved tray log. It tells the code which shape the saved entries have. The saved tray log has none now (backlog item B15).
+- **Shape version**: a version number inside the saved tray log. It tells the code which shape the saved entries have. The saved tray log has none. The decision (backlog item B15): add one in the same change that first alters the saved shape.
 - **Callout**: an Obsidian block that starts with `> [!type]` and shows a title and a body. It has a box style.
 - **Caret**: the text cursor in an editor.
 - **Clear button**: the button in the tray input that empties the input. It shows only while the input holds text (B2).
@@ -31,6 +31,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **ENV-nn, INT-nn, PE-nn, REC-nn, RES-nn, TBL-nn, TRY-nn**: requirement IDs of `docs/dice-roller-requirements.md`, for example INT-03, PE-01 and PE-07. The prefix names the topic (environment, interaction, progressive enhancement, recognition, result, table, tray).
 - **Entry header**: the first line of a tray entry. It shows the formula and the result.
 - **Example list**: the list of syntax examples that the tray shows while the tray input has focus (B3). It starts with `d20` and adds complexity step by step.
+- **Input suggest**: the Obsidian popover (`AbstractInputSuggest`) that shows a list under a text input. The example list uses it.
 - **Fenced block**: a block of text between two lines of three backticks. The plugin does not roll formulas in it.
 - **Fill**: a click on a partial formula such as `DC 8`. A fill rolls nothing and shows the notice `Formula waiting in the tray`.
 - **Fixture**: a block of text in the test note with a line below it that starts with `- Expect`. A test clicks the formulas of a fixture.

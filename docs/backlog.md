@@ -4,15 +4,15 @@ Items captured during manual testing. Each item names the requirement it touches
 
 ## Status (revision 15)
 
-The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements revision 15 records them. The user then withdrew B12 on the same day (see the table). B1 to B5 are not built.
+The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements revision 15 records them. The user then withdrew B12 on the same day (see the table). B1 to B5 are built on branch `tray-features-release-prep` (2026-12-17) and pass unit tests. No hand test has run on them.
 
 | # | Status | Requirement text in revision 15 |
 |---|---|---|
-| B1 | Accepted, not built | RES-04 (no repeated formula in the tray log) |
-| B2 | Accepted, not built | TRY-01 (**Roll** and **Clear** buttons) |
-| B3 | Accepted, not built | TRY-01 (progressive example list, decision O3). The list holds examples only. It does not repeat the history. |
-| B4 | Accepted, not built | TRY-03 (label [USER]). It works on the tray log only. |
-| B5 | Accepted, not built | TRY-01 (clear the input only after a successful typed roll, decision O2) |
+| B1 | Built, unit tests only | RES-04 (no repeated formula in the tray log). The tray skips the formula line. The saved lines are unchanged. |
+| B2 | Built, unit tests only | TRY-01 (**Roll** and **Clear** buttons). Obsidian's `ButtonComponent`. |
+| B3 | Built, unit tests only | TRY-01 (progressive example list, decision O3). Obsidian's `AbstractInputSuggest`. The list holds examples only. It does not repeat the history. Final list: `d20`, `2d20`, `d20+5`, `2d6+3`, `4d6dl`, `2d20kh`, `1d20>=15`. The user has not approved it yet. |
+| B4 | Built, unit tests only | TRY-03 (label [USER]). It works on the tray log only. |
+| B5 | Built, unit tests only | TRY-01 (clear the input only after a successful typed roll, decision O2) |
 | B12 | Withdrawn by the user, 2026-12-17 | None. Obsidian's own notice is used on every platform. |
 
 The saved roll history (TRY-02, decision O1) is not a backlog item. The user accepted it on 2026-12-17: HT-03 (desktop) and HT-22 (tablet) passed. See [Run the manual tests](how-to/run-manual-tests.md).
@@ -40,7 +40,7 @@ Source of every item: the user, during manual testing of the spike prototype (20
 
 | # | Item | Touches | Notes |
 |---|---|---|---|
-| B15 | The saved tray log has no shape version field. Removing the repeated formula line (B1) may change the stored calculation lines. Decide whether to add a shape version before B1 is built. Without a version, the code cannot tell old entries from new ones. Per the comment in `src/data-store.ts`, `decodeHistory` starts an empty history when a saved entry does not fit the shape. Whether a B1 change would trigger that is not known (INFERRED). Source: the test strategy review of the manual test protocol (2026-12-17). | TRY-02, RES-04 | The comment in `src/data-store.ts` says to add a version when the saved shape first changes. No hand test settles this. A user decision is needed before B1 starts. |
+| B15 | DECIDED (2026-12-17): no shape version now. The saved tray log has no shape version field. The question was whether removing the repeated formula line (B1) changes the stored calculation lines. Source: the test strategy review of the manual test protocol (2026-12-17). | TRY-02, RES-04 | B1 is built in the tray drawing code (`renderEntry` skips the lines of kind `formula`). The saved lines are not changed, so old and new entries have one shape and the question of telling them apart does not arise. `decodeHistory` already ignores an entry that does not fit, never throws and never writes to the console. A saved list with no version is read as version 1 if a version is added later. Rule: add a version in the same change that first alters the saved shape. A unit test loads an entry saved with the formula line and checks that the formula shows once. Reasoning in TRY-02 of the requirements. The comment in `src/data-store.ts` is unchanged and still correct. |
 
 ## Notices
 
