@@ -5,7 +5,8 @@
 // O3). The native filter makes a sorted list easy to scan. Every formula must
 // be accepted by the evaluator: a unit test checks each one. The only
 // comparisons are `>=` and `<=` (the TRY-01 limitation). The `×` of `2d6×10`
-// is U+00D7. The evaluator reads it as `*` (REC-08).
+// is U+00D7. The evaluator reads it as `*` (REC-08). `2d6*10` follows it
+// because `×` is hard to type (user decision of 2026-12-17).
 //
 // Pure module: no Obsidian or DOM imports.
 
@@ -31,6 +32,7 @@ export const EXAMPLES: readonly Example[] = [
 	{ formula: "1d100", hint: "Roll percentile dice" },
 	{ formula: "2d6", hint: "Roll two dice and add them" },
 	{ formula: "2d6\u00d710", hint: "Multiply the total (treasure)" },
+	{ formula: "2d6*10", hint: "Multiply with * (easier to type)" },
 	{ formula: "2d20kh", hint: "Advantage: keep the highest die" },
 	{ formula: "2d20kl", hint: "Disadvantage: keep the lowest die" },
 	{ formula: "3d6", hint: "Roll three dice and add them" },

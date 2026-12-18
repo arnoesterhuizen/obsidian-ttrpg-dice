@@ -22,6 +22,7 @@ const EXPECTED: ReadonlyArray<readonly [string, string, number, number]> = [
 	["1d100", "Roll percentile dice", 1, 100],
 	["2d6", "Roll two dice and add them", 2, 12],
 	["2d6\u00d710", "Multiply the total (treasure)", 20, 120],
+	["2d6*10", "Multiply with * (easier to type)", 20, 120],
 	["2d20kh", "Advantage: keep the highest die", 1, 20],
 	["2d20kl", "Disadvantage: keep the lowest die", 1, 20],
 	["3d6", "Roll three dice and add them", 3, 18],
@@ -31,8 +32,8 @@ const EXPECTED: ReadonlyArray<readonly [string, string, number, number]> = [
 ];
 
 describe("EXAMPLES", () => {
-	it("holds the 21 approved examples, in order, each with its hint", () => {
-		expect(EXAMPLES).toHaveLength(21);
+	it("holds the 22 approved examples, in order, each with its hint", () => {
+		expect(EXAMPLES).toHaveLength(22);
 		expect(EXAMPLES.map((example) => [example.formula, example.hint])).toEqual(
 			EXPECTED.map(([formula, hint]) => [formula, hint]),
 		);
@@ -64,6 +65,21 @@ describe("EXAMPLES", () => {
 			const result = evaluate("2d6\u00d710");
 			if (result.status !== "ok") throw new Error("2d6\u00d710 did not evaluate");
 			expect(result.total % 10).toBe(0);
+		}
+	});
+
+	it("puts 2d6*10 directly after 2d6\u00d710", () => {
+		const formulas = EXAMPLES.map((example) => example.formula);
+		expect(formulas.indexOf("2d6*10")).toBe(formulas.indexOf("2d6\u00d710") + 1);
+	});
+
+	it("gives 2d6*10 a multiple of ten from 20 to 120", () => {
+		for (let roll = 0; roll < 50; roll += 1) {
+			const result = evaluate("2d6*10");
+			if (result.status !== "ok") throw new Error("2d6*10 did not evaluate");
+			expect(result.total % 10).toBe(0);
+			expect(result.total).toBeGreaterThanOrEqual(20);
+			expect(result.total).toBeLessThanOrEqual(120);
 		}
 	});
 
