@@ -204,7 +204,7 @@ On failure:
 1. Take a screenshot.
 2. Write down the failed step.
 3. If the circle sits outside the input box, or looks different from the circle of the Search pane, write down what you see.
-4. If the circle stays visible after step 19, write that down. The style may depend on the placeholder text of the input.
+4. If the circle stays visible at step 15 or step 20, write that down. The style may depend on the placeholder text of the input.
 5. If the example list does not show in step 7, tell the maintainer before more work on the tray input. Do not build a custom list.
 6. If the input scrolls out of view in step 29, write down the height of the window.
 7. Write down the Obsidian version and the build ID.
