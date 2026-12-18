@@ -19,7 +19,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Reduction line**: a calculation line that folds each innermost group of parentheses into its value. `57/2` is a reduction line of `(8d8 + 16) ÷ 2`. A formula shows at most 4 of them (RES-04, B18). A division in it shows its operands, not its rounded quotient.
 - **Round down**: the rule for a division. The result is the next lower whole number, as the floor function gives. 28.5 gives 28 and -3.5 gives -4 (REC-08, Q44, B19).
 - **Round half up**: the rule for every other fraction. Add one half and take the floor. 2.5 gives 3 and -2.5 gives -2 (REC-08, Q40).
-- **Search pane**: the Obsidian pane for search in the left sidebar. The tray input copies its input box (B16). Open it with Ctrl+Shift+F on desktop.
+- **Search pane**: the Obsidian pane for search in the left sidebar. The tray copies its DOM, so Obsidian's search styles apply (B16, B20). Open it with Ctrl+Shift+F on desktop.
 - **Search box**: Obsidian's `SearchComponent`. It draws an input with a search icon at the left and a circled X clear button inside at the right. The tray input is a search box.
 - **Row**: one line of the example list. It shows a formula and a short hint.
 - **Tooltip**: the small text that shows when you point at a control with a mouse. A tablet shows none.
@@ -91,7 +91,8 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Retired**: a test that no longer runs. [Manual test coverage](reference/test-coverage.md) says why and keeps its ID. A test that was cut because its code did not change since the spike is also retired.
 - **Roll**: a click or tap on a formula. It shows a notice with the total.
 - **Revision**: a numbered version of `docs/dice-roller-requirements.md`. Revision 15 is the current baseline.
-- **Roll button**: the button at the right of the tray input that rolls the typed formula (B2).
+- **Right decorator**: a control inside an Obsidian search box at the right edge, with the class `input-right-decorator`. **Match case** in the Search pane is one. **Roll** is one in the tray (B20).
+- **Roll button**: the dice control inside the tray input box, at the right edge. It rolls the typed formula (B2, B20).
 - **Scratch vault**: a vault that you create only for these tests. Never test in your real vault.
 - **Section**: a part of `spike-test-note.md` under a heading such as `Section 18`.
 - **Selection handle**: the drag marker at each end of selected text on a tablet.

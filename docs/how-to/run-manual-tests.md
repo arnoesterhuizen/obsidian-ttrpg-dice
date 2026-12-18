@@ -6,7 +6,7 @@ The guide has 2 tests to run: HT-34 on desktop and HT-35 on tablet. HT means han
 
 The plan takes about 26 minutes in 2 sittings. It takes about 21 minutes if you skip the install on desktop. The minutes are estimates. Measure each test and write the minutes in the Note column of the results ledger.
 
-The build under test has source equal to commit `b4a2d32` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
+The build under test has source equal to commit `fd482f6` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
 
 The tray has no control that clears the tray log. This is a known limit. Do not report it.
 
@@ -47,7 +47,7 @@ Equal hashes show only that the installed file equals the file in the repository
 2. In the repository root, run `git rev-parse --short HEAD`.
 3. Write down the result. This is the build ID.
 4. Write the build ID in the Environment column of the results ledger.
-5. In the repository root, run `git branch --contains b4a2d32`.
+5. In the repository root, run `git branch --contains fd482f6`.
    - Expected: the list shows your current branch, marked with `*`.
 6. In the repository root, run `git status --short -- src styles.css manifest.json`.
    - Expected: the command prints nothing.
@@ -126,10 +126,12 @@ The drawer is the panel that holds the tray on a tablet.
 - Goal: does the tray input look like the Search pane input, keep the example list and the typed roll, stay in view while the log scrolls, and show the new calculation line `N/2` and a result rounded down?
 - Environment: desktop with a mouse and a keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The tray input is empty. The tray log can hold older entries.
-- Precondition: the install or the skip steps are done on this desktop with a build from commit `b4a2d32` or later.
+- Precondition: the install or the skip steps are done on this desktop with a build from commit `fd482f6` or later.
 - Traces to: TRY-01, TRY-03, RES-04, backlog items B16 to B18.
 
 The look of the input, the scroll of the log and the hotkey of the Search pane are UNVERIFIED. Write down what you see.
+
+The tray uses the DOM of the Search pane, so Obsidian's own style draws **Roll** inside the box. Obsidian's style is expected to move **Roll** to the left of the circle while the input holds text. This is UNVERIFIED. Write down the order that you see.
 
 Steps:
 
@@ -151,7 +153,7 @@ Steps:
 10. Compare the circle of the tray with the circle of the Search pane.
     - Expected: the two circles look the same.
 11. Look at the **Roll** button (dice icon).
-    - Expected: the button is outside the input box, to the right of it.
+    - Expected: the button is inside the input box, at the right, next to the circle with an X.
 12. Click the row `2d20kh`.
     - Expected: the input shows `2d20kh`.
 13. Look under the tray input.
@@ -192,6 +194,8 @@ Steps:
     - Expected: the input is in view and you did not scroll.
 33. Click the circle with an X.
     - Expected: the input is empty.
+34. Look at the entries of the tray log.
+    - Expected: the entries sit in the padded result area of the Search pane look, one under the other.
 
 Cleanup:
 
@@ -205,10 +209,12 @@ On failure:
 2. Write down the failed step.
 3. If the circle sits outside the input box, or looks different from the circle of the Search pane, write down what you see.
 4. If the circle stays visible at step 15 or step 20, write that down. The style may depend on the placeholder text of the input.
-5. If the example list does not show in step 7, tell the maintainer before more work on the tray input. Do not build a custom list.
-6. If the input scrolls out of view in step 29, write down the height of the window.
-7. Write down the Obsidian version and the build ID.
-8. Write down what you did to recover.
+5. If a long formula runs under the **Roll** button or the circle, write down the length of the formula.
+6. If the entries of the tray log sit against the edge of the tray, or the tray has a double margin, write down what you see.
+7. If the example list does not show in step 7, tell the maintainer before more work on the tray input. Do not build a custom list.
+8. If the input scrolls out of view in step 29, write down the height of the window.
+9. Write down the Obsidian version and the build ID.
+10. Write down what you did to recover.
 
 Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
@@ -219,10 +225,12 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 - Goal: on a tablet, can you clear the input with one tap on the circle with an X, and does the input stay in view while the log scrolls?
 - Environment: tablet with no hardware keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The drawer is closed. The tray input is empty.
-- Precondition: the tablet steps of Prepare the vault are done with a build from commit `b4a2d32` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
+- Precondition: the tablet steps of Prepare the vault are done with a build from commit `fd482f6` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
 - Traces to: TRY-01, TRY-03, ENV-02, backlog items B16 and B17.
 
 The native circle with an X is 28 pixels wide. Whether that is enough for a tap is UNVERIFIED. Write down how many taps you needed.
+
+The **Roll** button is a small control inside the input box now. Whether it is large enough for a tap is UNVERIFIED too. Write down how many taps step 11 needed.
 
 Steps:
 
@@ -236,7 +244,7 @@ Steps:
 5. Look at the right edge of the tray input.
    - Expected: a circle with an X shows inside the input box.
 6. Look at the **Roll** button (dice icon).
-   - Expected: the button is outside the input box, to the right of it.
+   - Expected: the button is inside the input box, at the right, next to the circle with an X.
 7. Tap the circle with an X.
    - Expected: the input is empty after one tap.
 8. Look at the right edge of the tray input.
@@ -271,7 +279,7 @@ On failure:
 
 1. Take a screenshot.
 2. Write down the failed step.
-3. If a tap on the circle needed more than one try, write down the step and the number of taps.
+3. If a tap on the circle or on the **Roll** button needed more than one try, write down the step and the number of taps.
 4. If the input scrolls out of view in step 16, write down what moved.
 5. If the on-screen keyboard hides the input row, write down what you see.
 6. Write down the Obsidian version and the build ID.

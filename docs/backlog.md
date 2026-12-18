@@ -4,7 +4,7 @@ Items captured during manual testing. Each item names the requirement it touches
 
 ## Status (revision 15)
 
-The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements revision 15 records them. The user then withdrew B12 on the same day (see the table). B1 to B5 are built and merged. HT-30 and HT-31 passed on 2026-12-17, so the example list (B3) is accepted as built. The user then asked for three follow-ups, B16 to B18, built on branch `ui-tweaks-trace-minver` and covered by unit tests. HT-34 and HT-35 check the look. B19 (a division rounds down, question Q44) is built too.
+The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements revision 15 records them. The user then withdrew B12 on the same day (see the table). B1 to B5 are built and merged. HT-30 and HT-31 passed on 2026-12-17, so the example list (B3) is accepted as built. The user then asked for three follow-ups, B16 to B18, built on branch `ui-tweaks-trace-minver` and covered by unit tests. HT-34 and HT-35 check the look. B19 (a division rounds down, question Q44) is built too. B20 (the tray DOM matches the Search pane) is built on branch `tray-search-dom`.
 
 | # | Status | Requirement text in revision 15 |
 |---|---|---|
@@ -42,10 +42,11 @@ Source of every item: the user, after HT-30 and HT-31 passed, with screenshots o
 
 | # | Status | Item | Touches | Notes |
 |---|---|---|---|---|
-| B16 | Built, unit tests only | The **Clear** button matches the Search pane: a circle with an X, inside the input box. **Roll** stays outside, to the right. | TRY-01 | Native route: Obsidian's `SearchComponent`. Its own style draws the search icon, the circled X inside the box, and hides the X while the input is empty. No custom button exists. The plugin adds a name, a tab stop and Enter or Space to the native `div`. UNVERIFIED in the app: the look and the touch size (the native width is 28 px). HT-34, HT-35. |
-| B17 | Built, unit tests only | The input row stays fixed at the top of the tray. Only the log scrolls. | TRY-01 | The reason: after a click on an earlier log entry, the input scrolled out of view. The tray has a top block (input row and error) and a log with its own scroll. UNVERIFIED in the app: the scroll. HT-34, HT-35. |
+| B16 | Built, unit tests only | The **Clear** button matches the Search pane: a circle with an X, inside the input box. **Roll** sat outside, to the right. B20 moved it inside the box. | TRY-01 | Native route: Obsidian's `SearchComponent`. Its own style draws the search icon, the circled X inside the box, and hides the X while the input is empty. No custom button exists. The plugin adds a name, a tab stop and Enter or Space to the native `div`. UNVERIFIED in the app: the look and the touch size (the native width is 28 px). HT-34, HT-35. |
+| B17 | Built, unit tests only | The input row stays fixed at the top of the tray. Only the log scrolls. | TRY-01 | The reason: after a click on an earlier log entry, the input scrolled out of view. The search row and the error line come before a log with its own scroll. UNVERIFIED in the app: the scroll. HT-34, HT-35. |
 | B18 | Built, unit tests only | The log shows each reduced group before the result, so `(8d8 + 16) ÷ 2` shows `57/2` before the result. | RES-04 | One line per nesting level, at most 4 lines, applied to every formula with parentheses. A reduction line has the saved kind `sum`, so the saved history keeps its shape. HT-34. |
 | B19 | Built, unit tests only. The user answered Q44 on 2026-12-17. | A division rounds down. Example: `(8d8 + 16) ÷ 2` with dice summing to 41 shows `57/2`, then `28`. | REC-08, RES-03, RES-04 | Option (b) of Q44: the evaluator rounds down (floor) where the division happens. Every other fraction keeps round half up (Q40): `5*0.5` gives 3. The user chose this until conclusive guidance says otherwise. HT-34 steps 21 and 22 show it in the tray. |
+| B20 | Built, unit tests only. Branch `tray-search-dom`. | The tray DOM matches the Search pane, so Obsidian's own search styles apply. **Roll** sits inside the input box as a right decorator. Each log entry is a `search-result`. | TRY-01, TRY-03, INT-03 | The user's decisions of 2026-12-17: `enterkeyhint` stays `go`, the class is `search-result-container`, and the tray has no spacer `div`. The plugin adds no new visual override. The user gives the overrides next. UNVERIFIED in the app: the look and the layout. HT-34, HT-35. |
 
 ## Saved history
 
