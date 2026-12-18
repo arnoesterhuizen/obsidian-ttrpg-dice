@@ -135,7 +135,7 @@ The user decided the order of the buttons. While the input holds text, **Roll** 
 
 The user also decided the margins, the text space and the font of the entries. Steps 34, 36, 37 and 38 check them.
 
-The user decided the order of the example list (2026-12-17). Steps 7, 41 and 42 check the first rows, the last row and the order of a filtered list. The unit tests check the full list of 22 rows, so no step counts the rows. The look is UNVERIFIED. A failure there is a bug in the plugin styles.
+The user decided the order of the example list (2026-12-17). Steps 7, 41 and 42 check the first rows, the last row and the order of a list filtered by formula text. Step 43 checks a list filtered by hint text (the user decision of 2026-12-17: the filter matches the formula or the hint). The unit tests check the full list of 22 rows, so no step counts the rows. The look is UNVERIFIED. A failure there is a bug in the plugin styles.
 
 Steps:
 
@@ -215,6 +215,8 @@ Steps:
     - Expected: the last row of the list is `8d8+16`.
 42. Type `d20` in the tray input.
     - Expected: the example list has 6 rows, in this order: `d20`, `1d20`, `1d20+5`, `1d20>=15`, `2d20kh`, `2d20kl`.
+43. Replace the text in the tray input with `advantage`.
+    - Expected: the example list has 2 rows, in this order: `2d20kh`, `2d20kl`. The hint of `2d20kl` is "Disadvantage: ...", so it also matches.
 
 Cleanup:
 
@@ -234,7 +236,7 @@ On failure:
 8. If the input scrolls out of view in step 29, write down the height of the window.
 9. If the entry text is fixed-width in step 37, or its size differs from the file names in step 38, write down what you see.
 10. Write down if the header of an entry looks bolder than the calculation lines. A plugin rule sets a bold header, and the user has not decided on it. This is a note, not a failure.
-11. If the last row in step 41 is not `8d8+16`, or the six rows in step 42 are in another order, write down the rows that you see in order.
+11. If the last row in step 41 is not `8d8+16`, if the six rows in step 42 are in another order, or if the list in step 43 is not `2d20kh` then `2d20kl`, write down the rows that you see in order.
 12. Write down the Obsidian version and the build ID.
 13. Write down what you did to recover.
 
