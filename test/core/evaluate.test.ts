@@ -65,7 +65,7 @@ describe("results for the decided formulas", () => {
 		const r = ok(evaluate("(1d6 + 1) \u00D7 10", { rng: faces(6, 3) }));
 		expect(r.normalised).toBe("(1d6 + 1) * 10");
 		expect(r.total).toBe(40);
-		expect(lines(r)).toEqual(["(1d6 + 1) \u00D7 10", "(3+1)*10", "40"]);
+		expect(lines(r)).toEqual(["(1d6 + 1) \u00D7 10", "(3+1)*10", "4*10", "40"]);
 	});
 
 	it("8d8 * 1,000", () => {
@@ -182,56 +182,129 @@ describe("decimals: the period is a decimal point only (REC-08, decision 2)", ()
 	});
 });
 
-describe("round half up (REC-08, RES-03, RES-04, Q40)", () => {
-	it("rounds the total: 3.5 gives 4", () => {
-		const r = ok(evaluate("(1d8+3)/2", { rng: faces(8, 4) }));
-		expect(r.total).toBe(4);
-		expect(lines(r)).toEqual(["(1d8+3)/2", "(4+3)/2", "4"]);
+describe("division rounds down (REC-08, RES-03, RES-04, decision of 2026-12-17)", () => {
+	it("(8d8 + 16) \u00F7 2 with dice summing to 41 gives 57/2 and 28", () => {
+		const r = ok(evaluate("(8d8 + 16) \u00F7 2", { rng: faces(8, 4, 1, 8, 3, 7, 5, 6, 7) }));
+		expect(r.total).toBe(28);
+		expect(lines(r)).toEqual([
+			"(8d8 + 16) \u00F7 2",
+			"([4,1,8,3,7,...]+16)/2",
+			"(41+16)/2",
+			"57/2",
+			"28",
+		]);
 	});
 
-	it("rounds the user's worked example: 49 / 2 = 24.5 shows 25", () => {
-		const r = ok(evaluate("(8d8 + 16) \u00F7 2", { rng: faces(8, 4, 4, 4, 4, 4, 4, 4, 5) }));
-		// The eight dice sum to 33, so (33 + 16) / 2 = 24.5.
-		expect(r.total).toBe(25);
-		expect(lines(r)[lines(r).length - 1]).toBe("25");
+	it("(1d8+3)/2 rolled 4 gives 7/2 and 3", () => {
+		const r = ok(evaluate("(1d8+3)/2", { rng: faces(8, 4) }));
+		expect(r.total).toBe(3);
+		expect(lines(r)).toEqual(["(1d8+3)/2", "(4+3)/2", "7/2", "3"]);
 	});
 
 	it.each([
-		["7/2", 4],
-		["5/2", 3],
-		["-7/2", -3],
-		["0-5/2", -2],
-		["0-7/2", -3],
+		["7/2", 3],
+		["5/2", 2],
 		["1/4", 0],
-		["3/4", 1],
+		["3/4", 0],
 		["10/2", 5],
+		["6/3", 2],
+		["0.3/0.1", 3],
 	])("%s gives %d", (formula, expected) => {
 		expect(ok(evaluate(formula)).total).toBe(expected);
 	});
 
-	it("rounds both sides of a comparison before comparing", () => {
+	it("rounds down toward minus infinity for a negative quotient: -7/2 gives -4", () => {
+		expect(ok(evaluate("(1d1-8)/2", { rng: faces(1, 1) })).total).toBe(-4);
+		expect(ok(evaluate("(0-1)/2")).total).toBe(-1);
+		expect(ok(evaluate("0-7/2")).total).toBe(-3);
+	});
+
+	it("rounds a quotient inside a larger formula where it is divided", () => {
+		expect(ok(evaluate("7/2*2")).total).toBe(6);
+		expect(ok(evaluate("(7/2)+1")).total).toBe(4);
+	});
+
+	it("still rounds a fractional total that is not a division half up (Q40)", () => {
+		expect(ok(evaluate("5*0.5")).total).toBe(3);
+		expect(ok(evaluate("0.5+0.5+0.5")).total).toBe(2);
+	});
+
+	it("rounds a division on the left of a comparison down", () => {
 		const r = ok(evaluate("(1d8+3)/2>=4", { rng: faces(8, 4) }));
-		expect(r.outcome).toEqual({ op: ">=", rolled: 4, target: 4, succeeded: true, word: "succeeded" });
-		expect(r.total).toBe(4);
-		expect(lines(r)).toEqual(["(1d8+3)/2>=4", "(4+3)/2>=4", "4>=4"]);
+		expect(r.outcome).toEqual({ op: ">=", rolled: 3, target: 4, succeeded: false, word: "failed" });
+		expect(r.total).toBe(3);
+		expect(lines(r)).toEqual(["(1d8+3)/2>=4", "(4+3)/2>=4", "7/2>=4", "3>=4"]);
 	});
 
-	it("rounds the target side too", () => {
-		const r = ok(evaluate("1d6>=7/2", { rng: faces(6, 4) }));
-		expect(r.outcome).toEqual({ op: ">=", rolled: 4, target: 4, succeeded: true, word: "succeeded" });
-		expect(lines(r)).toEqual(["1d6>=7/2", "4>=7/2", "4>=4"]);
+	it("rounds a division on the target side down", () => {
+		const r = ok(evaluate("1d6>=7/2", { rng: faces(6, 3) }));
+		expect(r.outcome).toEqual({ op: ">=", rolled: 3, target: 3, succeeded: true, word: "succeeded" });
+		expect(lines(r)).toEqual(["1d6>=7/2", "3>=7/2", "3>=3"]);
 	});
 
-	it("a left side of 0.5 rounds to 1 before comparing", () => {
-		const r = ok(evaluate("1d1/2>=1", { rng: faces(1, 1) }));
-		expect(r.outcome?.rolled).toBe(1);
+	it("a left side of 1/2 rounds down to 0 before comparing", () => {
+		const r = ok(evaluate("1d1/2<=0", { rng: faces(1, 1) }));
+		expect(r.outcome?.rolled).toBe(0);
 		expect(r.outcome?.succeeded).toBe(true);
 	});
 
-	it("keeps the intermediate lines unrounded", () => {
+	it("shows the operands in the line and the rounded-down value in the result", () => {
 		const r = ok(evaluate("1d1/2", { rng: faces(1, 1) }));
-		expect(lines(r)).toEqual(["1d1/2", "1/2", "1"]);
-		expect(r.total).toBe(1);
+		expect(lines(r)).toEqual(["1d1/2", "1/2", "0"]);
+		expect(r.total).toBe(0);
+	});
+});
+
+describe("reduction lines in the trace (RES-04)", () => {
+	it("shows each reduced group until one operation remains: (1d6 + 1) * 10", () => {
+		const r = ok(evaluate("(1d6 + 1) * 10", { rng: faces(6, 3) }));
+		expect(lines(r)).toEqual(["(1d6 + 1) * 10", "(3+1)*10", "4*10", "40"]);
+	});
+
+	it("reduces one nesting level per line: ((1d6+1)*2)+3", () => {
+		const r = ok(evaluate("((1d6+1)*2)+3", { rng: faces(6, 3) }));
+		expect(lines(r)).toEqual(["((1d6+1)*2)+3", "((3+1)*2)+3", "(4*2)+3", "8+3", "11"]);
+	});
+
+	it("reduces sibling groups in the same line: (1d4+1)*(1d4+2)", () => {
+		const r = ok(evaluate("(1d4+1)*(1d4+2)", { rng: faces(4, 2, 3) }));
+		expect(lines(r)).toEqual(["(1d4+1)*(1d4+2)", "(2+1)*(3+2)", "3*5", "15"]);
+	});
+
+	it("adds no reduction line without a group", () => {
+		const r = ok(evaluate("1d20+5", { rng: faces(20, 14) }));
+		expect(lines(r)).toEqual(["1d20+5", "14+5", "19"]);
+	});
+
+	it("keeps a negative reduced value readable", () => {
+		const r = ok(evaluate("5-(1d1-8)", { rng: faces(1, 1) }));
+		expect(lines(r)).toEqual(["5-(1d1-8)", "5-(1-8)", "5-(-7)", "12"]);
+	});
+
+	it("ends with the result and keeps its kind when the last reduction equals it", () => {
+		const r = ok(evaluate("(1d6+1)", { rng: faces(6, 3) }));
+		expect(lines(r)).toEqual(["(1d6+1)", "(3+1)", "4"]);
+		expect(r.lines[r.lines.length - 1]?.kind).toBe("result");
+	});
+
+	it("caps a deeply nested formula at 4 reduction lines and still ends with the result", () => {
+		const r = ok(evaluate("((((((1d1+1)+1)+1)+1)+1)+1)", { rng: faces(1, 1) }));
+		expect(lines(r)).toEqual([
+			"((((((1d1+1)+1)+1)+1)+1)+1)",
+			"((((((1+1)+1)+1)+1)+1)+1)",
+			"(((((2+1)+1)+1)+1)+1)",
+			"((((3+1)+1)+1)+1)",
+			"(((4+1)+1)+1)",
+			"7",
+		]);
+		expect(r.total).toBe(7);
+	});
+
+	it("keeps the line count small for a long formula", () => {
+		const long = Array.from({ length: 30 }, () => "(1d1+1)").join("+");
+		const r = ok(evaluate(long, { rng: faces(1, ...Array<number>(30).fill(1)) }));
+		expect(r.lines.length).toBeLessThanOrEqual(7);
+		expect(r.total).toBe(60);
 	});
 });
 

@@ -47,7 +47,8 @@ function diceParts(dice: DieView[], maxShown: number): TracePart {
 function build(node: Rolled, mode: Mode, maxShown: number): TracePart[] {
 	switch (node.type) {
 		case "num":
-			return [{ type: "text", text: String(node.value) }];
+			// Only a folded group can be negative; its sign stays readable: `5-(-7)`.
+			return [{ type: "text", text: node.value < 0 ? `(${node.value})` : String(node.value) }];
 		case "dice":
 			return mode === "dice"
 				? [diceParts(node.group.dice, maxShown)]
@@ -67,6 +68,67 @@ function build(node: Rolled, mode: Mode, maxShown: number): TracePart[] {
 				{ type: "text", text: ")" },
 			];
 	}
+}
+
+/** The most reduction lines a trace shows (RES-04). The last one folds every group left. */
+const MAX_REDUCTIONS = 4;
+
+function hasGroup(node: Rolled): boolean {
+	switch (node.type) {
+		case "paren":
+			return true;
+		case "unary":
+			return hasGroup(node.operand);
+		case "bin":
+			return hasGroup(node.left) || hasGroup(node.right);
+		default:
+			return false;
+	}
+}
+
+/** Fold each innermost group (one with no group inside it) into its value. */
+function foldInnermost(node: Rolled): Rolled {
+	switch (node.type) {
+		case "paren":
+			return hasGroup(node.inner)
+				? { ...node, inner: foldInnermost(node.inner) }
+				: { type: "num", value: node.value };
+		case "unary":
+			return { ...node, operand: foldInnermost(node.operand) };
+		case "bin":
+			return { ...node, left: foldInnermost(node.left), right: foldInnermost(node.right) };
+		default:
+			return node;
+	}
+}
+
+function foldAll(node: Rolled): Rolled {
+	let current = node;
+	while (hasGroup(current)) current = foldInnermost(current);
+	return current;
+}
+
+function mapRoot(root: Rolled | RolledCompare, fold: (node: Rolled) => Rolled): Rolled | RolledCompare {
+	return isCompare(root) ? { op: root.op, left: fold(root.left), right: fold(root.right) } : fold(root);
+}
+
+function rootHasGroup(root: Rolled | RolledCompare): boolean {
+	return isCompare(root) ? hasGroup(root.left) || hasGroup(root.right) : hasGroup(root);
+}
+
+/**
+ * The roots after each reduction: every step folds the innermost groups into
+ * their values, until no group is left, so one operation remains. At most
+ * `MAX_REDUCTIONS` steps; the last one folds all groups that are left.
+ */
+function reductions(root: Rolled | RolledCompare): Array<Rolled | RolledCompare> {
+	const steps: Array<Rolled | RolledCompare> = [];
+	let current = root;
+	while (rootHasGroup(current)) {
+		current = mapRoot(current, steps.length === MAX_REDUCTIONS - 1 ? foldAll : foldInnermost);
+		steps.push(current);
+	}
+	return steps;
 }
 
 function merge(parts: TracePart[]): TracePart[] {
@@ -124,14 +186,15 @@ function isCompare(root: Rolled | RolledCompare): root is RolledCompare {
  */
 export function buildTrace(input: TraceInput): TraceLine[] {
 	const { root, maxShown } = input;
-	const withMode = (mode: Mode): TracePart[] =>
-		isCompare(root)
+	const render = (node: Rolled | RolledCompare, mode: Mode): TracePart[] =>
+		isCompare(node)
 			? merge([
-					...build(root.left, mode, maxShown),
-					{ type: "text", text: root.op },
-					...build(root.right, mode, maxShown),
+					...build(node.left, mode, maxShown),
+					{ type: "text", text: node.op },
+					...build(node.right, mode, maxShown),
 				])
-			: merge(build(root, mode, maxShown));
+			: merge(build(node, mode, maxShown));
+	const withMode = (mode: Mode): TracePart[] => render(root, mode);
 	const result: TracePart[] = isCompare(root)
 		? [{ type: "text", text: `${roundHalfUp(root.left.value)}${root.op}${roundHalfUp(root.right.value)}` }]
 		: [{ type: "text", text: String(input.total) }];
@@ -139,13 +202,19 @@ export function buildTrace(input: TraceInput): TraceLine[] {
 		{ kind: "formula", parts: [{ type: "text", text: input.formula }] },
 		{ kind: "dice", parts: withMode("dice") },
 		{ kind: "sum", parts: withMode("sum") },
+		// A reduction line has the kind `sum`, so a saved history needs no new kind.
+		...reductions(root).map((step) => ({ kind: "sum" as const, parts: render(step, "sum") })),
 		{ kind: "result", parts: result },
 	];
 	const lines: TraceLine[] = [];
 	let previous = "";
 	for (const line of candidates) {
 		const text = renderParts(line.parts);
-		if (text === previous) continue;
+		if (text === previous) {
+			// The result closes the list: if the last reduction already shows it, keep the result kind.
+			if (line.kind === "result" && lines[lines.length - 1]?.kind === "sum") lines[lines.length - 1] = line;
+			continue;
+		}
 		lines.push(line);
 		previous = text;
 	}
