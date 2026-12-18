@@ -12,7 +12,7 @@ import { FormulaError } from "./errors";
 import { normaliseFormula } from "./normalise";
 import { parseFormula } from "./parser";
 import { defaultRng } from "./rng";
-import { divideRoundDown, roundHalfUp } from "./round";
+import { roundHalfUp } from "./round";
 import { buildTrace, type Rolled, type RolledCompare } from "./trace";
 import type {
 	DiceGroupView,
@@ -91,7 +91,7 @@ function apply(op: "+" | "-" | "*" | "/", a: number, b: number): number {
 		case "*":
 			return a * b;
 		case "/":
-			return divideRoundDown(a, b);
+			return a / b;
 	}
 }
 
