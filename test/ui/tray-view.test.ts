@@ -289,7 +289,8 @@ describe("TrayView layout: the input row stays fixed, the log scrolls (TRY-01)",
 		expect(content.querySelector(".ttrpg-tray-top")).toBeNull();
 		const box = row!.firstElementChild as HTMLElement;
 		expect(row!.children).toHaveLength(1);
-		expect(box.className).toBe("search-input-container ttrpg-tray-input-container");
+		// `global-search-input-container` is Obsidian's class for room under Roll (TRY-01, style 1).
+		expect(box.className).toBe("search-input-container global-search-input-container ttrpg-tray-input-container");
 		expect(box.contains(input(view))).toBe(true);
 		const entriesEl = history!.firstElementChild as HTMLElement;
 		expect(history!.children).toHaveLength(1);

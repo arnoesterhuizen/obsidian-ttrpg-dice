@@ -69,7 +69,9 @@ export class TrayView extends ItemView {
 		const search = new SearchComponent(row).setPlaceholder("Formula, for example 2d20kh+5");
 		const input = search.inputEl;
 		const box = input.parentElement as HTMLElement;
-		box.classList.add("ttrpg-tray-input-container");
+		// `global-search-input-container` is Obsidian's own class: it grows the box and
+		// keeps the text out from under Roll (TRY-01, style 1).
+		box.classList.add("global-search-input-container", "ttrpg-tray-input-container");
 		input.classList.add("ttrpg-tray-input");
 		input.spellcheck = false;
 		input.autocapitalize = "off";

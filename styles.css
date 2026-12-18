@@ -48,10 +48,15 @@
 	overflow: hidden;
 }
 
+/* The view has no padding of its own: `search-row` and `search-result-container` give the indent (TRY-01, style 3). */
+.workspace-leaf-content[data-type="ttrpg-dice-tray"] .view-content {
+	padding: 0;
+}
+
 /* The search row (`search-row`) and the search box (`search-input-container`) come from Obsidian. */
-/* Only the grow is the plugin's: Obsidian grows the box with `global-search-input-container`, which the tray does not use. */
+/* The grow and the room under Roll come from Obsidian's `global-search-input-container` on the box. */
+/* Only `min-width: 0` is the plugin's: the class does not set it, and the box must shrink in a narrow sidebar. */
 .ttrpg-tray-input-container {
-	flex: 1 1 auto;
 	min-width: 0;
 }
 
@@ -102,8 +107,11 @@
 .ttrpg-tray-entry {
 	padding-bottom: var(--size-4-2);
 	border-bottom: 1px solid var(--background-modifier-border);
-	font-family: var(--font-monospace);
-	font-size: var(--font-ui-small);
+	/* The user's rule for the whole entry, in place of the monospace font (TRY-01, style 5). */
+	font-size: var(--nav-item-size);
+	line-height: var(--line-height-tight);
+	font-weight: var(--nav-item-weight);
+	font-family: var(--font-interface);
 }
 
 .ttrpg-tray-entry-head {
