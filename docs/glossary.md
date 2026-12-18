@@ -41,7 +41,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Drawer**: on a tablet, the right sidebar that slides in over the note. It holds the tray.
 - **ENV-nn, INT-nn, PE-nn, REC-nn, RES-nn, TBL-nn, TRY-nn**: requirement IDs of `docs/dice-roller-requirements.md`, for example INT-03, PE-01 and PE-07. The prefix names the topic (environment, interaction, progressive enhancement, recognition, result, table, tray).
 - **Entry header**: the first line of a tray entry. It shows the formula and the result.
-- **Example list**: the list of syntax examples that the tray shows while the tray input has focus (B3). It has 21 rows, ordered by die size and count, and starts with `d20`.
+- **Example list**: the list of syntax examples that the tray shows while the tray input has focus (B3). It has 22 rows, ordered by die size and count, and starts with `d20`.
 - **Input suggest**: the Obsidian popover (`AbstractInputSuggest`) that shows a list under a text input. The example list uses it.
 - **Fenced block**: a block of text between two lines of three backticks. The plugin does not roll formulas in it.
 - **Fill**: a click on a partial formula such as `DC 8`. A fill rolls nothing and shows the notice `Formula waiting in the tray`.

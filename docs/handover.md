@@ -7,7 +7,7 @@ This note is for the next agent or person who picks up the work. It records the 
 - Repository: `obsidian-ttrpg-dice`, plugin id `ttrpg-dice`, name "TTRPG Dice", licence AGPL-3.0. It replaces the frozen plugin `dice-roller-lite` (folder `c:\Users\arnoe\GitHub\dice-roller`). Do not copy code from `dice-roller-lite`.
 - Branch `spike/prototype` holds four commits on top of the scaffold on `main` (`306face`): `db3db6f` prototype code and tests, `624a32b` corpus and build script, `65cf672` test protocol, test note and glossary, `1b845e8` requirements, backlog and agent rules. Nothing is pushed. `main` was fast-forwarded to `spike/prototype` and the tag `spike-final` marks the last spike commit.
 - Untracked on purpose: `.agents/` (spike and review reports) and the throwaway parts of `spikes/` (spike evaluator, prefilter script and results, configs).
-- `npm test` (515 tests on branch `feat-tray-examples-by-size`, 2026-12-17), `npm run lint` and `npm run build` pass. The spike branch history before the cleanup is tagged `spike-final`.
+- `npm test` (519 tests on branch `feat/tray-example-2d6-asterisk`, 2026-12-17), `npm run lint` and `npm run build` pass. The spike branch history before the cleanup is tagged `spike-final`.
 
 ## What the spike proved
 
@@ -38,7 +38,7 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
 - O4: the user has a phone but rarely uses it for this, because the screen is small. Do not limit the plugin to a screen size. Keep phone testing small.
 - O7: GitHub account `arnoesterhuizen`, repository `obsidian-ttrpg-dice`, public. The `gh` command line tool is installed and signed in. Creating and pushing the repository is a step of the release milestone. Confirm with the user before the first push.
 - O2: accepted. Clear the input only after a successful typed roll. On an error or an unfinished formula, leave the input alone.
-- O3 (superseded 2026-12-17): the B3 example list was progressive, from simple to complex. The user replaced this with an order by die size and count, because the native filter makes a sorted list easy to scan. The list has 21 examples, from `d20` to `8d8+16` (TRY-01, B3). A unit test checks the order and the hints and evaluates each example.
+- O3 (superseded 2026-12-17): the B3 example list was progressive, from simple to complex. The user replaced this with an order by die size and count, because the native filter makes a sorted list easy to scan. The list has 22 examples, from `d20` to `8d8+16` (TRY-01, B3). A unit test checks the order and the hints and evaluates each example.
 - O5 (revised): remove the diagnostics modal and the event log. Keep no error record and do not log to the console. This follows the rule "No `console` in plugin code" in `AGENTS.md`. Isolate errors silently (REC-07). Add a record later only if a bug needs evidence.
 - O6 (changed 2026-12-17): first version `0.1.0`. `minAppVersion` is `1.16.0`. The user did not run the load test HT-33 and accepted `1.16.0` as the minimum. HT-33 is retired. `manifest.json` and `versions.json` hold `1.16.0`.
 - O10: release by hand first (`gh release create` or the web page). A workflow can follow later.
@@ -65,6 +65,8 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
     Next: merge the branch. Then run HT-34 (42 steps, 10 minutes) and HT-35 (22 steps, 7 minutes) on a build of commit `10fe72a` or later. Check the commit id in the manual test guide after the merge.
 
 11. Built on branch `feat-tray-examples-by-size` (2026-12-17), not merged, unit tests only. The user decided that the example list is ordered by die size and count, not from simple to complex (TRY-01, B3). This supersedes decision O3. The list has 21 examples, from `d20` to `8d8+16`, each with a hint. The filter is unchanged. It matches the formula text only, so typing `advantage` finds nothing, and typing `kh` finds `2d20kh` only. `npm run build`, `npm run lint` and `npm test` pass (515 tests). The user re-runs HT-34 for the list (steps 7, 41 and 42) and HT-35 (it taps the row `1d4+1` now, because `2d6+3` is no longer in the list). The look of the popover and its scroll are UNVERIFIED in the app.
+
+    Changed on branch `feat/tray-example-2d6-asterisk` (2026-12-17), not merged, unit tests only. The user added the example `2d6*10` directly below `2d6×10`, because `×` is hard to type on a keyboard. The hint is `Multiply with * (easier to type)`. The list has 22 examples. The order is otherwise unchanged. Both formulas give a multiple of ten from 20 to 120. `npm run build`, `npm run lint` and `npm test` pass (519 tests). No expected row list of HT-34 changes: steps 7, 41 and 42 do not show the new row. Next step: the user re-runs HT-34.
 
 ## Lessons for the next agent
 

@@ -16,7 +16,7 @@ The build under test of HT-34 and HT-35 has source equal to commit `10fe72a` or 
 - The division that rounds down (B19, Q44).
 - The Search pane DOM with **Roll** inside the box (B20).
 - The styling decisions of 2026-12-17 (B20): the class `global-search-input-container`, no view padding, and the interface font on the log entries.
-- The example list of 21 rows, ordered by die size and count (B3, user decision of 2026-12-17). It replaces the progressive list of 7 rows.
+- The example list of 22 rows, ordered by die size and count (B3, user decision of 2026-12-17). The row `2d6*10` follows `2d6×10`. It replaces the progressive list of 7 rows.
 
 Earlier commits `27e2904` and `3c855c7` held other rounding rules, `fd482f6` held no styling decisions, and `c95005a` held the old example list, so use `10fe72a` or later. The build under test of HT-30 and HT-31 had source equal to commit `e239cc6` or a later commit. It held the tray features B1 to B5. The build under test of HT-03 and HT-22 had source equal to commit `520824d` or a later commit. It held the saved tray log and the fix for a dead click after you turn the plugin on in **Settings** (backlog item B13).
 
@@ -160,7 +160,7 @@ The unit tests of the tray use a mock of Obsidian. The mock class `SearchCompone
 | Does Obsidian's style draw the clear button as a circle with an X inside the input box, like the Search pane? | The style needs a real browser engine and the real style sheet. The unit tests read the structure only. The style rules were read in a copy of `app.css`. Nobody has seen the result in the tray. | HT-34 steps 3 to 11 |
 | Does the circle with an X show and hide with the text, also when code sets the text (a click on a log entry, a roll)? | Obsidian's style hides the clear button while the placeholder shows (`:placeholder-shown`). happy-dom does not apply the style. This is INFERRED from the style rules. | HT-34 steps 20 and 24 |
 | Does the native example list still open on focus of a search input? | The mock opens nothing. HT-30 passed on a text input. The input element is another one now. | HT-34 steps 7, 8 and 40, HT-35 step 2 |
-| Does the example list show its first rows, its last row and its order in the real popover? | The unit tests check the list data and the filter. They do not show the popover or its scroll. The unit tests count the 21 rows, so no hand step counts them. | HT-34 steps 7, 41 and 42 |
+| Does the example list show its first rows, its last row and its order in the real popover? | The unit tests check the list data and the filter. They do not show the popover or its scroll. The unit tests count the 22 rows, so no hand step counts them. | HT-34 steps 7, 41 and 42 |
 | Does the input row stay in view while the log scrolls, in the real view? | The scroll needs layout and the real height of the view. The unit tests check only that the input row is outside the log element. | HT-34 steps 28 to 32, HT-35 steps 15 to 19 |
 | Does the tray have no double indent, and does no text run under **Roll**? | The class `global-search-input-container` and the rule that removes the view padding need layout. The rules were read in a copy of `app.css` of Obsidian 1.16.1, so the result is INFERRED. A unit test checks only the class. | HT-34 steps 34 and 36, HT-35 step 21 |
 | Is **Roll** left of the circle with an X while text is present, and at the right edge with an empty input? | The position comes from Obsidian's style and needs layout. The user decided to accept this order. | HT-34 steps 6, 11 and 15, HT-35 steps 6 and 8 |

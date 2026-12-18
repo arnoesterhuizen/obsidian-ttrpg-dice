@@ -123,7 +123,7 @@ The drawer is the panel that holds the tray on a tablet.
 
 ## HT-34 Check the tray input, the fixed input row and the calculation lines (desktop)
 
-- Goal: does the tray input look like the Search pane input with **Roll** inside the box, keep the example list (21 rows, ordered by die size and count) and the typed roll, stay in view while the log scrolls, show the new calculation line `N/2` and a result rounded down, and match the styling decisions of 2026-12-17 (no text under **Roll**, no double indent, entries in the interface font)?
+- Goal: does the tray input look like the Search pane input with **Roll** inside the box, keep the example list (22 rows, ordered by die size and count) and the typed roll, stay in view while the log scrolls, show the new calculation line `N/2` and a result rounded down, and match the styling decisions of 2026-12-17 (no text under **Roll**, no double indent, entries in the interface font)?
 - Environment: desktop with a mouse and a keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The tray input is empty. The tray log can hold older entries.
 - Precondition: the install or the skip steps are done on this desktop with a build from commit `10fe72a` or later.
@@ -135,7 +135,7 @@ The user decided the order of the buttons. While the input holds text, **Roll** 
 
 The user also decided the margins, the text space and the font of the entries. Steps 34, 36, 37 and 38 check them.
 
-The user decided the order of the example list (2026-12-17). Steps 7, 41 and 42 check the first rows, the last row and the order of a filtered list. The unit tests check the full list of 21 rows, so no step counts the rows. The look is UNVERIFIED. A failure there is a bug in the plugin styles.
+The user decided the order of the example list (2026-12-17). Steps 7, 41 and 42 check the first rows, the last row and the order of a filtered list. The unit tests check the full list of 22 rows, so no step counts the rows. The look is UNVERIFIED. A failure there is a bug in the plugin styles.
 
 Steps:
 
