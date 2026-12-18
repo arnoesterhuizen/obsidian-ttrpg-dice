@@ -134,8 +134,36 @@ describe("matchExamples", () => {
 		expect(matchExamples("kh").map((example) => example.formula)).toEqual(["2d20kh"]);
 	});
 
-	it("does not search the hint text", () => {
-		expect(matchExamples("advantage")).toEqual([]);
+	it("keeps the same rows for the formula queries kh, d20 and 2d6", () => {
+		// No hint contains these texts, so the hint search adds no row.
+		expect(matchExamples("kh").map((e) => e.formula)).toEqual(["2d20kh"]);
+		expect(matchExamples("d20").map((e) => e.formula)).toEqual([
+			"d20", "1d20", "1d20+5", "1d20>=15", "2d20kh", "2d20kl",
+		]);
+		expect(matchExamples("2d6").map((e) => e.formula)).toEqual(["2d6", "2d6\u00d710", "2d6*10"]);
+	});
+
+	it("searches the hint text: advantage gives 2d20kh then 2d20kl", () => {
+		// The hint of 2d20kl, "Disadvantage: ...", contains "advantage".
+		expect(matchExamples("advantage").map((e) => e.formula)).toEqual(["2d20kh", "2d20kl"]);
+	});
+
+	it("matches disadvantage to 2d20kl only", () => {
+		expect(matchExamples("disadvantage").map((e) => e.formula)).toEqual(["2d20kl"]);
+	});
+
+	it("matches coin to 1d2 and hit points to 8d8+16", () => {
+		expect(matchExamples("coin").map((e) => e.formula)).toEqual(["1d2"]);
+		expect(matchExamples("hit points").map((e) => e.formula)).toEqual(["8d8+16"]);
+	});
+
+	it("matches a hint ignoring case", () => {
+		expect(matchExamples("ADVANTAGE")).toEqual(matchExamples("advantage"));
+		expect(matchExamples("Hit Points").map((e) => e.formula)).toEqual(["8d8+16"]);
+	});
+
+	it("shows formula and hint matches together in list order, without ranking", () => {
+		expect(matchExamples("lowest").map((e) => e.formula)).toEqual(["2d20kl", "4d6dl"]);
 	});
 
 	it("returns nothing when no example fits", () => {
