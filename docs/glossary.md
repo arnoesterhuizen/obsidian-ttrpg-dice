@@ -37,6 +37,11 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **DC**: difficulty class. A `DC 13` in the note is a check. It rolls `1d20>=13`.
 - **DevTools**: Developer Tools of the app window. They open with Ctrl+Shift+I on desktop. A tablet has none.
 - **DOM**: document object model, the tree of elements that the app draws.
+- **Dry run**: a read-only run of the real recogniser over every note of a real vault. It counts spans, lists text that looks like a formula and has no span, and times each note. See [Run the vault dry run](how-to/run-vault-dry-run.md).
+- **False positive**: text that the recogniser marks as a formula and that is not one. PE-08 prefers a false positive to a missed formula.
+- **jq**: a command line tool that reads JSON (JavaScript Object Notation) data. The dry run writes `spans.jsonl` and `misses.jsonl`, which `jq` can filter.
+- **Miss**: text that looks like a formula and has no span. The dry run finds misses with its own patterns, independent of the recogniser. A miss in inline code, link text, a link target, a URL, a block ID or a comment is excluded on purpose.
+- **Scan output**: the folder `scan-output` in the repository root. The dry run writes its files there. Git ignores the folder.
 - **DR**: Dale Reckoning, a calendar. It appears in one no-roll fixture line.
 - **Drawer**: on a tablet, the right sidebar that slides in over the note. It holds the tray.
 - **ENV-nn, INT-nn, PE-nn, REC-nn, RES-nn, TBL-nn, TRY-nn**: requirement IDs of `docs/dice-roller-requirements.md`, for example INT-03, PE-01 and PE-07. The prefix names the topic (environment, interaction, progressive enhancement, recognition, result, table, tray).
