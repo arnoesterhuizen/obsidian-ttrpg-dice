@@ -3171,6 +3171,116 @@
 			"category": "word-operand-not-triggered",
 			"mustNotClick": [],
 			"note": "Decided 2026-12-18 (B25). The sign + is followed by a number, not a word, so the formula 1d4 + 1 rolls at once. The brackets after it are prose."
+		},
+		{
+			"id": "c129",
+			"source": "book/Dragon Delves/Dragon Delves Shivering Death/Chapter 8 - Shivering Death.md:532",
+			"scope": "line",
+			"text": "#### D13: Experimentation Room",
+			"expectedSpans": [],
+			"kind": "no-roll",
+			"spanKinds": [],
+			"expectedTray": null,
+			"expectedTrays": [],
+			"requirement": "REC-01",
+			"relatedRequirements": [
+				"REC-10"
+			],
+			"category": "no-roll-capital-d",
+			"mustNotClick": [
+				"D13"
+			],
+			"note": "Decided 2026-12-18 (B21, option ii). A dice term with no count needs a lowercase d. D13 is an adventure area key."
+		},
+		{
+			"id": "c130",
+			"source": "book/Ghosts of Saltmarsh/Chapter 8 - The Styes.md:567",
+			"scope": "excerpt",
+			"text": "The water in areas D7, D8, and D9 isn't boiling, but it is uncomfortably hot",
+			"expectedSpans": [],
+			"kind": "no-roll",
+			"spanKinds": [],
+			"expectedTray": null,
+			"expectedTrays": [],
+			"requirement": "REC-01",
+			"relatedRequirements": [
+				"REC-10"
+			],
+			"category": "no-roll-capital-d",
+			"mustNotClick": [
+				"D7",
+				"D8",
+				"D9"
+			],
+			"note": "Decided 2026-12-18 (B21, option ii). Area references with a capital D do not roll."
+		},
+		{
+			"id": "c131",
+			"source": "book/Borderlands Quest Dagger Danger/Kobold Lair Features.md:57",
+			"scope": "excerpt",
+			"text": "No D20 Test is needed to learn that this entrance has not been traveled much recently.",
+			"expectedSpans": [],
+			"kind": "no-roll",
+			"spanKinds": [],
+			"expectedTray": null,
+			"expectedTrays": [],
+			"requirement": "REC-01",
+			"relatedRequirements": [
+				"REC-10"
+			],
+			"category": "no-roll-capital-d",
+			"mustNotClick": [
+				"D20"
+			],
+			"note": "Decided 2026-12-18 (B21, option ii). The term D20 Test (16 uses in the vault) does not roll."
+		},
+		{
+			"id": "c132",
+			"source": "creature/Akroan Hoplite.md:77",
+			"scope": "line",
+			"text": "| D8 | Name |",
+			"expectedSpans": [],
+			"kind": "no-roll",
+			"spanKinds": [],
+			"expectedTray": null,
+			"expectedTrays": [],
+			"requirement": "REC-01",
+			"relatedRequirements": [
+				"TBL-01"
+			],
+			"category": "no-roll-capital-d",
+			"mustNotClick": [
+				"D8"
+			],
+			"note": "Decided 2026-12-18 (B21, option ii; the user did not choose the table cell exception, option iii). A header cell that holds only D8 no longer rolls."
+		},
+		{
+			"id": "c133",
+			"source": "constructed",
+			"scope": "line",
+			"text": "Roll 1D20, then a d20.",
+			"expectedSpans": [
+				"1D20",
+				"d20"
+			],
+			"kind": "roll",
+			"spanKinds": [
+				"roll",
+				"roll"
+			],
+			"expectedTray": "1D20",
+			"expectedTrays": [
+				"1D20",
+				"d20"
+			],
+			"requirement": "REC-01",
+			"relatedRequirements": [],
+			"category": "capital-d-with-count",
+			"mustNotClick": [],
+			"inferred": true,
+			"inferredWhy": "The case of NdN is a recorded choice, not a known need in the vault.",
+			"constructed": true,
+			"note": "Decided 2026-12-18 (B21, option ii). A dice term with a count is case-insensitive. The vault holds no capital NdN form, so this case is constructed."
 		}
 	]
 }

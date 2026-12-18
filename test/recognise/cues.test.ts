@@ -333,6 +333,26 @@ describe("REC-14 a formula followed by + or plus and a word fills the tray", () 
 	});
 });
 
+describe("REC-01 case of the d", () => {
+	it("a dice term with a count is case-insensitive", () => {
+		expect(read("roll 1D20 now")).toEqual([roll("1D20", "1D20")]);
+		expect(read("deals 2D6 damage")).toEqual([roll("2D6", "2D6")]);
+	});
+
+	it("a dice term with no count needs a lowercase d", () => {
+		expect(read("roll a d20")).toEqual([roll("d20", "d20")]);
+		expect(read("#### D13. Courtyard")).toEqual([]);
+		expect(read("areas D7, D8, and D9")).toEqual([]);
+		expect(read("No D20 Test is needed")).toEqual([]);
+		expect(read("| D8 | Name |")).toEqual([]);
+		expect(read("D4, D6, D8, D10")).toEqual([]);
+	});
+
+	it("a capital D term inside a formula chain is not an operand, so it reads as a word (REC-14)", () => {
+		expect(read("2d6 + D6")).toEqual([partial("2d6", "2d6+")]);
+	});
+});
+
 describe("overlap order and invariants", () => {
 	it("cue spans first, formula runs in the gaps", () => {
 		expect(read("there is 10 percent cumulative chance that you instead age by 1d6 + 6 years")).toEqual([

@@ -132,7 +132,8 @@ const CONTEXT_RADIUS = 50;
 
 /** The independent patterns used to find dice-like text, whatever the recogniser did. */
 const BROAD_PATTERNS: { name: string; re: RegExp }[] = [
-	{ name: "dice", re: /(?<![A-Za-z0-9_])\d*d\d+(?:(?:kh|kl|dh|dl)\d*)?(?![A-Za-z0-9_])/gi },
+	// REC-01: a count-less die needs a lowercase d, as in the recogniser (B21).
+	{ name: "dice", re: /(?<![A-Za-z0-9_])(?:\d+[dD]|d)\d+(?:[kdKD][hlHL]\d*)?(?![A-Za-z0-9_])/g },
 	{ name: "signed", re: /(?<![A-Za-z0-9_)\]])[+\-\u2212\u2013]\d+(?![A-Za-z0-9_])/g },
 	{ name: "dc", re: /\bDC\s*\d+/gi },
 	{ name: "percent", re: /\b\d+\s*(?:percent|%)\s+(?:\w+\s+)?(?:chance|likely)/gi },

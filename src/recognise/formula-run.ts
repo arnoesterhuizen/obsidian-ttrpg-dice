@@ -1,6 +1,6 @@
 // Formula run scanner: finds the clickable dice formulas in a text.
 //
-// Requirement IDs: REC-01 (dice expressions), REC-03 (`135 (15d12 + 75)`,
+// Requirement IDs: REC-01 (dice expressions, the case of `d`), REC-03 (`135 (15d12 + 75)`,
 // only the formula is clickable), REC-08 (thousands separators, decimals,
 // sign look-alikes as operators), REC-10 (formula boundaries, cases a to l),
 // TBL-01 (header and body cells, several formulas per cell), PE-08 (where the
@@ -53,7 +53,10 @@ const GROUPED_RE = new RegExp(`\\d{1,3}(?:[${SEPARATORS}]\\d{3})+(?!\\d)`, "y");
 const GROUPED_PLAIN_SPACE_RE = new RegExp(`\\d{1,3}(?:[${SEPARATORS} ]\\d{3})+(?!\\d)`, "y");
 const INT_RE = /\d+/y;
 const DECIMAL_TAIL_RE = /\.\d+/y;
-const DICE_RE = /\d*d\d+/iy;
+// REC-01 (B21, option ii): a dice term with a count (`2d6`, `2D6`) is read with
+// `d` or `D`. A dice term with no count (`d20`) needs a lowercase `d`, so an
+// adventure area key such as `D13` or the term `D20 Test` is not a die.
+const DICE_RE = /(?:\d+[dD]|d)\d+/y;
 const WORD_CHAR_RE = /[\p{L}\p{N}_]/u;
 const HORIZONTAL_SPACE_RE = /[^\S\r\n]/;
 
