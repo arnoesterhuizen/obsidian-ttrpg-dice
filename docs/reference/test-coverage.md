@@ -8,15 +8,16 @@ The manual tests cover only what changed after the spike and what a hand test ca
 
 A hand test stays when two conditions hold. The code that it checks changed since the spike, and the unit tests cannot reach it in the real app. A hand test also stays when a failure loses data.
 
-The build under test of HT-34 and HT-35 has source equal to commit `fd482f6` or a later commit. It holds these changes:
+The build under test of HT-34 and HT-35 has source equal to commit `c95005a` or a later commit. It holds these changes:
 
 - The tray input as Obsidian's search box (backlog item B16).
 - The fixed input row (B17).
 - The calculation lines (B18).
 - The division that rounds down (B19, Q44).
 - The Search pane DOM with **Roll** inside the box (B20).
+- The styling decisions of 2026-12-17 (B20): the class `global-search-input-container`, no view padding, and the interface font on the log entries.
 
-Earlier commits `27e2904` and `3c855c7` held other rounding rules, so use `fd482f6` or later. The build under test of HT-30 and HT-31 had source equal to commit `e239cc6` or a later commit. It held the tray features B1 to B5. The build under test of HT-03 and HT-22 had source equal to commit `520824d` or a later commit. It held the saved tray log and the fix for a dead click after you turn the plugin on in **Settings** (backlog item B13).
+Earlier commits `27e2904` and `3c855c7` held other rounding rules, and `fd482f6` held no styling decisions, so use `c95005a` or later. The build under test of HT-30 and HT-31 had source equal to commit `e239cc6` or a later commit. It held the tray features B1 to B5. The build under test of HT-03 and HT-22 had source equal to commit `520824d` or a later commit. It held the saved tray log and the fix for a dead click after you turn the plugin on in **Settings** (backlog item B13).
 
 ## Result on 2026-12-17
 
@@ -30,8 +31,8 @@ The change of 2026-12-17 (B16 to B18) does not alter the saved shape either. A r
 
 | Test | Rank | Priority | Minutes (estimate) | Gates | Blocks development | Blocks release |
 |---|---|---|---|---|---|---|
-| HT-34 | 1 | A | 8 | The look of the native search box in the tray (B16), the example list on the new input element (B3), the fixed input row (B17), the new calculation line and the rounded-down result (B18, B19), **Roll** inside the box and the inherited look of the log entries (B20) | No | Yes |
-| HT-35 | 2 | A | 6 | The tap on the circle with an X, the tap on **Roll** inside the box and the fixed input row by touch (B16, B17, B20) | No | Yes |
+| HT-34 | 1 | A | 9 | The look of the native search box in the tray (B16), the example list on the new input element (B3), the fixed input row (B17), the new calculation line and the rounded-down result (B18, B19), **Roll** inside the box, the order of **Roll** and the circle, no text under **Roll**, no double indent and the interface font of the log entries (B20) | No | Yes |
+| HT-35 | 2 | A | 7 | The tap on the circle with an X, the tap on **Roll** inside the box, the fixed input row by touch, the order of **Roll** and the circle, no double indent and the interface font (B16, B17, B20) | No | Yes |
 
 Carried tests, passed on 2026-12-17: HT-03 (priority A) gates TRY-02 on desktop. HT-22 (priority A) gates TRY-02 on the tablet. HT-30 and HT-31 (priority A) gated the tray features B1 to B5. The steps of HT-30 and HT-31 are replaced by HT-34 and HT-35, because the tray input is a different element now.
 
@@ -81,8 +82,8 @@ Do not report this as a failure: the tray has no control that clears the tray lo
 | HT-22 | The new build loads on the tablet. A tap rolls. The tray log with its calculation lines and the setting survive a tablet restart. TRY-02 is accepted on the tablet. | A bug report. TRY-02 is not accepted on the tablet. If Obsidian Sync overwrote `data.json`, tell the maintainer before the tray work starts. |
 | HT-30 (passed) | The native example list opens on focus and starts with the row `d20`. A mouse click chooses a row. A typed roll works with the list open. A note click leaves the list closed. B2 and B3 are accepted on desktop. | Not applicable. The test passed. |
 | HT-31 (passed) | The list shows and a tap chooses a row on the tablet. **Roll** rolls and empties the input. A tap on a log entry puts its formula in the input and rolls nothing. B2, B3 and B4 are accepted on the tablet. | Not applicable. The test passed. |
-| HT-34 | The tray input looks like the Search pane input. The circle with an X sits inside the box and shows only while the input holds text, also after a click on a log entry. **Roll** sits inside the box, next to the circle. The log entries do not touch the edge of the tray, and a long formula does not run under **Roll**. UNVERIFIED: the inherited look of the entries is partial (see the question for the user below). The example list still opens on the new input element. The input row stays in view while the log scrolls. The new calculation line `N/2` shows and the result is N divided by 2, rounded down. B16 to B19 are accepted on desktop. | A bug report with the step. A circle outside the box or of another look gives a style question. A failure at step 34 or 36 gives a styling question for the user. A list that does not open gives a design question for the user. |
-| HT-35 | One tap on the circle with an X clears the input on the tablet. The input row stays in view while the log scrolls by touch. A tap on **Roll** inside the box rolls once. A tap on a log entry shows its formula in the input. B16, B17 and B20 are accepted on the tablet. | A bug report with the step and the number of taps. A circle that needs many taps gives a design question for the user. |
+| HT-34 | The tray input looks like the Search pane input. The circle with an X sits inside the box and shows only while the input holds text, also after a click on a log entry. **Roll** sits inside the box, left of the circle while text is present and at the right edge with an empty input. The log entries have no double indent, and a long formula does not run under **Roll**. The entries use the interface font at the nav item size. The example list still opens on the new input element. The input row stays in view while the log scrolls. The new calculation line `N/2` shows and the result is N divided by 2, rounded down. B16 to B19 are accepted on desktop. | A bug report with the step. A circle outside the box or of another look gives a style question. A failure at step 34, 36, 37 or 38 gives a bug in the plugin styles. A list that does not open gives a design question for the user. |
+| HT-35 | One tap on the circle with an X clears the input on the tablet. The input row stays in view while the log scrolls by touch. A tap on **Roll** inside the box rolls once. A tap on a log entry shows its formula in the input. The entries have no double indent and use the interface font. B16, B17 and B20 are accepted on the tablet. | A bug report with the step and the number of taps. A circle that needs many taps gives a design question for the user. |
 
 ## Trace table
 
@@ -159,7 +160,9 @@ The unit tests of the tray use a mock of Obsidian. The mock class `SearchCompone
 | Does the circle with an X show and hide with the text, also when code sets the text (a click on a log entry, a roll)? | Obsidian's style hides the clear button while the placeholder shows (`:placeholder-shown`). happy-dom does not apply the style. This is INFERRED from the style rules. | HT-34 steps 20 and 24 |
 | Does the native example list still open on focus of a search input? | The mock opens nothing. HT-30 passed on a text input. The input element is another one now. | HT-34 steps 7 and 8, HT-35 step 2 |
 | Does the input row stay in view while the log scrolls, in the real view? | The scroll needs layout and the real height of the view. The unit tests check only that the input row is outside the log element. | HT-34 steps 28 to 32, HT-35 steps 15 to 19 |
-| Do the inherited margins and the text space of the input box work in the tray? | The tray adds no style for them. The style needs layout. The rules were read in a copy of `app.css`, so the result is INFERRED. | HT-34 steps 34 and 36 |
+| Does the tray have no double indent, and does no text run under **Roll**? | The class `global-search-input-container` and the rule that removes the view padding need layout. The rules were read in a copy of `app.css` of Obsidian 1.16.1, so the result is INFERRED. A unit test checks only the class. | HT-34 steps 34 and 36, HT-35 step 21 |
+| Is **Roll** left of the circle with an X while text is present, and at the right edge with an empty input? | The position comes from Obsidian's style and needs layout. The user decided to accept this order. | HT-34 steps 6, 11 and 15, HT-35 steps 6 and 8 |
+| Do the log entries use the interface font at the nav item size? | The font rule needs a real style engine. The variables exist in `app.css` of Obsidian 1.16.1. One variable, `--nav-item-weight`, is `inherit` there, so the weight is the inherited one. | HT-34 steps 37 and 38, HT-35 step 22 |
 | Can you hit the circle with an X by touch? | The native width is 28 pixels. The size on a tablet is UNVERIFIED. | HT-35 step 7 |
 | Does the tray draw the reduction line and the rounded-down result? | The unit tests in `test/core/evaluate.test.ts` cover the values. The tray draws the lines as it did before. Two steps show that the tray shows them. The risk is low. | HT-34 steps 21 and 22 |
 
@@ -169,8 +172,8 @@ The rank follows the method: the cost of a failure, times its likelihood, times 
 
 | Rank | Test | Cost if wrong | Likelihood | Questions | Minutes | Reason |
 |---|---|---|---|---|---|---|
-| 1 | HT-34 | Medium to high | Medium | 6 | 8 | The tray input is a different element, drawn by Obsidian's style, and nobody has seen it in the tray. Six questions in 8 minutes. The list and the typed roll passed on the old input, so the likelihood of a fault there is lower. |
-| 2 | HT-35 | Medium to high | Medium | 3 | 6 | The tablet is a first-class target (ENV-02). The native circle is 28 pixels wide. The scroll by touch next to the on-screen keyboard is not observed. |
+| 1 | HT-34 | Medium to high | Medium | 8 | 9 | The tray input is a different element, drawn by Obsidian's style, and nobody has seen it in the tray. Eight questions in 9 minutes. The list and the typed roll passed on the old input, so the likelihood of a fault there is lower. |
+| 2 | HT-35 | Medium to high | Medium | 5 | 7 | The tablet is a first-class target (ENV-02). The native circle is 28 pixels wide. The scroll by touch next to the on-screen keyboard is not observed. |
 
 Both tests run in a different sitting, so the rank sets only which fault you learn about first. Run HT-34 first. A fault there can change what HT-35 checks.
 
@@ -195,7 +198,9 @@ The author walked each new test against the ten items of the method (step G) on 
 
 Open items: the UNVERIFIED hotkey and ribbon of the Search pane in HT-34, the hide key in HT-35, and the judgement of the two circles. A fresh-eyes review and a first run close them.
 
-Question for the user: the log entries have almost no inherited Search pane style, because the entries lack the tree classes that the style needs. Do you want the plugin to add them, or do you give overrides? The report of the branch lists the options. HT-34 step 34 checks only that the entries do not touch the edge.
+Decided by the user on 2026-12-17: the log entries get the nav item font rule, not the tree classes. HT-34 steps 37 and 38 and HT-35 step 22 check the font. The steps added after the walk above (HT-34 steps 37 and 38, HT-35 steps 21 and 22) have had no walk and no run.
+
+Open point for the user: a plugin rule sets a semibold weight on the entry header. It overrides the weight of the entry rule for the header. HT-34 failure note 10 asks the tester to write down what the header looks like.
 
 ## Not tested by hand
 

@@ -92,7 +92,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Roll**: a click or tap on a formula. It shows a notice with the total.
 - **Revision**: a numbered version of `docs/dice-roller-requirements.md`. Revision 15 is the current baseline.
 - **Right decorator**: a control inside an Obsidian search box at the right edge, with the class `input-right-decorator`. **Match case** in the Search pane is one. **Roll** is one in the tray (B20).
-- **Roll button**: the dice control inside the tray input box, at the right edge. It rolls the typed formula (B2, B20).
+- **Roll button**: the dice control inside the tray input box. It sits at the right edge while the input is empty. While the input holds text, it sits left of the circle with an X. It rolls the typed formula (B2, B20).
 - **Scratch vault**: a vault that you create only for these tests. Never test in your real vault.
 - **Section**: a part of `spike-test-note.md` under a heading such as `Section 18`.
 - **Selection handle**: the drag marker at each end of selected text on a tablet.

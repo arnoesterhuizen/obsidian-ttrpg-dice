@@ -4,9 +4,9 @@ Use this guide to test the TTRPG Dice plugin by hand on a desktop and on a table
 
 The guide has 2 tests to run: HT-34 on desktop and HT-35 on tablet. HT means hand test. HT-03, HT-22, HT-30 and HT-31 passed on 2026-12-17. Do not run them again unless the code that they check changes. HT-33 and the other IDs from HT-01 to HT-25, and HT-32, are retired. An ID is never reused.
 
-The plan takes about 26 minutes in 2 sittings. It takes about 21 minutes if you skip the install on desktop. The minutes are estimates. Measure each test and write the minutes in the Note column of the results ledger.
+The plan takes about 28 minutes in 2 sittings. It takes about 23 minutes if you skip the install on desktop. The minutes are estimates. Measure each test and write the minutes in the Note column of the results ledger.
 
-The build under test has source equal to commit `fd482f6` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
+The build under test has source equal to commit `c95005a` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
 
 The tray has no control that clears the tray log. This is a known limit. Do not report it.
 
@@ -17,9 +17,9 @@ The rank, the priority and the blocking status of each test are in [Manual test 
 | Sitting | Order | Test | Minutes (estimate) |
 |---|---|---|---|
 | 1, desktop | 0 | Prepare the vault | 7, or 2 if you skip the install |
-| 1, desktop | 1 | HT-34 | 8 |
+| 1, desktop | 1 | HT-34 | 9 |
 | 2, tablet | 0 | Prepare the vault, tablet steps | 5 |
-| 2, tablet | 1 | HT-35 | 6 |
+| 2, tablet | 1 | HT-35 | 7 |
 
 ## Prepare the vault
 
@@ -47,7 +47,7 @@ Equal hashes show only that the installed file equals the file in the repository
 2. In the repository root, run `git rev-parse --short HEAD`.
 3. Write down the result. This is the build ID.
 4. Write the build ID in the Environment column of the results ledger.
-5. In the repository root, run `git branch --contains fd482f6`.
+5. In the repository root, run `git branch --contains c95005a`.
    - Expected: the list shows your current branch, marked with `*`.
 6. In the repository root, run `git status --short -- src styles.css manifest.json`.
    - Expected: the command prints nothing.
@@ -123,17 +123,17 @@ The drawer is the panel that holds the tray on a tablet.
 
 ## HT-34 Check the tray input, the fixed input row and the calculation lines (desktop)
 
-- Goal: does the tray input look like the Search pane input with **Roll** inside the box, keep the example list and the typed roll, stay in view while the log scrolls, and show the new calculation line `N/2` and a result rounded down?
+- Goal: does the tray input look like the Search pane input with **Roll** inside the box, keep the example list and the typed roll, stay in view while the log scrolls, show the new calculation line `N/2` and a result rounded down, and match the styling decisions of 2026-12-17 (no text under **Roll**, no double indent, entries in the interface font)?
 - Environment: desktop with a mouse and a keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The tray input is empty. The tray log can hold older entries.
-- Precondition: the install or the skip steps are done on this desktop with a build from commit `fd482f6` or later.
+- Precondition: the install or the skip steps are done on this desktop with a build from commit `c95005a` or later.
 - Traces to: TRY-01, TRY-03, RES-04, backlog items B16 to B20.
 
 The look of the input, the scroll of the log and the hotkey of the Search pane are UNVERIFIED. Write down what you see.
 
-The tray uses the DOM of the Search pane, so Obsidian's own style draws **Roll** inside the box. Obsidian's style is expected to move **Roll** to the left of the circle while the input holds text. This is UNVERIFIED. Step 11 asks for the order.
+The user decided the order of the buttons. While the input holds text, **Roll** is left of the circle with an X, as in the Search pane. With an empty input, **Roll** is at the right edge and the circle is hidden. Steps 6, 11 and 15 check this. Any other order is a failure.
 
-The tray adds no style of its own for the margins and the text space. Steps 34 and 36 can fail for this reason. A failure there is a question for the user about styling, not a bug. This is UNVERIFIED.
+The user also decided the margins, the text space and the font of the entries. Steps 34, 36, 37 and 38 check them. The look is UNVERIFIED. A failure there is a bug in the plugin styles.
 
 Steps:
 
@@ -145,7 +145,7 @@ Steps:
 5. Look at the left edge of the tray input.
    - Expected: a search icon shows inside the input box.
 6. Look at the right edge of the tray input.
-   - Expected: no circle with an X shows.
+   - Expected: the dice icon of **Roll** shows at the right edge. No circle with an X shows.
 7. Look under the tray input.
    - Expected: the first row of the example list is `d20`.
 8. Type `kh` in the tray input.
@@ -154,8 +154,8 @@ Steps:
    - Expected: a circle with an X shows inside the input box.
 10. Compare the circle of the tray with the circle of the Search pane.
     - Expected: the two circles look the same.
-11. Look at the **Roll** button (dice icon). Write down if it is left or right of the circle with an X.
-    - Expected: the button is inside the input box, at the right, next to the circle with an X.
+11. Look at the **Roll** button (dice icon).
+    - Expected: the button is inside the input box, to the left of the circle with an X.
 12. Click the row `2d20kh`.
     - Expected: the input shows `2d20kh`.
 13. Look under the tray input.
@@ -163,7 +163,7 @@ Steps:
 14. Click the circle with an X in the tray input.
     - Expected: the input is empty.
 15. Look at the right edge of the tray input.
-    - Expected: the circle with an X is gone.
+    - Expected: the circle with an X is gone and the dice icon of **Roll** is at the right edge.
 16. Make the Obsidian window about 400 pixels high.
 17. Type `(8d8 + 16) / 2` in the tray input.
 18. Press Enter.
@@ -197,10 +197,14 @@ Steps:
 33. Click the circle with an X.
     - Expected: the input is empty.
 34. Look at the left edge of the entries in the tray log.
-    - Expected: the entries do not touch the left edge of the tray.
+    - Expected: the entries start at the same distance from the left edge of the tray as the input box. The entries do not touch the edge. There is no double indent.
 35. Type `1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4` in the tray input. Do not press Enter.
 36. Look at the end of the text, near the **Roll** button.
-    - Expected: no text runs under the **Roll** button.
+    - Expected: no text runs under the **Roll** button or under the circle with an X.
+37. Look at the text of the top entry in the tray log (the header and the calculation lines).
+    - Expected: the text uses the interface font, the same typeface as the file names in the Search pane list of step 3. No fixed-width font shows.
+38. Compare the size of the entry text with the size of the file names in the Search pane list. If that list is empty, open the file explorer in the left sidebar and use its file names.
+    - Expected: the entry text and the file names have about the same size.
 
 Cleanup:
 
@@ -218,8 +222,10 @@ On failure:
 6. If the entries sit against the edge of the tray in step 34, or the margin at the left looks double the margin of the input row, write down what you see.
 7. If the example list does not show in step 7, tell the maintainer before more work on the tray input. Do not build a custom list.
 8. If the input scrolls out of view in step 29, write down the height of the window.
-9. Write down the Obsidian version and the build ID.
-10. Write down what you did to recover.
+9. If the entry text is fixed-width in step 37, or its size differs from the file names in step 38, write down what you see.
+10. Write down if the header of an entry looks bolder than the calculation lines. A plugin rule sets a bold header, and the user has not decided on it. This is a note, not a failure.
+11. Write down the Obsidian version and the build ID.
+12. Write down what you did to recover.
 
 Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
@@ -227,15 +233,17 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
 ## HT-35 Use the tray input box and the fixed input row by touch (tablet)
 
-- Goal: on a tablet, can you clear the input with one tap on the circle with an X, roll with one tap on **Roll** inside the box, and does the input stay in view while the log scrolls?
+- Goal: on a tablet, can you clear the input with one tap on the circle with an X, roll with one tap on **Roll** inside the box, does the input stay in view while the log scrolls, and do the indent and the font of the entries match the styling decisions of 2026-12-17?
 - Environment: tablet with no hardware keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The drawer is closed. The tray input is empty.
-- Precondition: the tablet steps of Prepare the vault are done with a build from commit `fd482f6` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
+- Precondition: the tablet steps of Prepare the vault are done with a build from commit `c95005a` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
 - Traces to: TRY-01, TRY-03, ENV-02, backlog items B16, B17 and B20.
 
 The native circle with an X is 28 pixels wide. Whether that is enough for a tap is UNVERIFIED. Write down how many taps you needed.
 
-The **Roll** button is a small control inside the input box now. Whether it is large enough for a tap is UNVERIFIED too. Write down how many taps step 11 needed.
+The user accepts the size of the **Roll** button as it is (decision of 2026-12-17). **Roll** is not the primary interface. Write down how many taps step 11 needed. More than one tap is a note, not a failure.
+
+The user decided the order of the buttons. While the input holds text, **Roll** is left of the circle with an X. With an empty input, **Roll** is at the right edge and the circle is hidden. Steps 6 and 8 check this.
 
 Steps:
 
@@ -249,11 +257,11 @@ Steps:
 5. Look at the right edge of the tray input.
    - Expected: a circle with an X shows inside the input box.
 6. Look at the **Roll** button (dice icon).
-   - Expected: the button is inside the input box, at the right, next to the circle with an X.
+   - Expected: the button is inside the input box, to the left of the circle with an X.
 7. Tap the circle with an X.
    - Expected: the input is empty after one tap.
 8. Look at the right edge of the tray input.
-   - Expected: the circle with an X is gone.
+   - Expected: the circle with an X is gone and the dice icon of **Roll** is at the right edge.
 9. Tap the tray input.
 10. Tap the row `2d6+3`.
 11. Tap the **Roll** button (dice icon).
@@ -273,6 +281,10 @@ Steps:
     - Expected: the input is in view and you did not scroll.
 20. Tap the circle with an X.
     - Expected: the input is empty.
+21. Look at the left edge of the entries in the tray log.
+    - Expected: the entries start at the same distance from the left edge of the tray as the input box. There is no double indent.
+22. Look at the text of a log entry.
+    - Expected: the text uses the interface font, the same typeface as the file names in the file explorer. No fixed-width font shows.
 
 Cleanup:
 
@@ -284,11 +296,12 @@ On failure:
 
 1. Take a screenshot.
 2. Write down the failed step.
-3. If a tap on the circle or on the **Roll** button needed more than one try, write down the step and the number of taps.
+3. If a tap on the circle needed more than one try, write down the step and the number of taps. If a tap on the **Roll** button needed more than one try, write the same. The second case is a note, not a failure.
 4. If the input scrolls out of view in step 16, write down what moved.
 5. If the on-screen keyboard hides the input row, write down what you see.
-6. Write down the Obsidian version and the build ID.
-7. Write down what you did to recover.
+6. If the entries show a double indent in step 21, or a fixed-width font in step 22, write down what you see.
+7. Write down the Obsidian version and the build ID.
+8. Write down what you did to recover.
 
 Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
@@ -497,7 +510,7 @@ Rules:
 | HT-31 | 2026-12-17 | Tablet, build from commit `e239cc6` or later. The build ID, the Obsidian version and the minutes were not recorded. | Pass | Reported by the user. The steps are not in this guide any more. HT-35 replaces them for the new tray input. | A tap chooses an example. **Roll**, **Clear** and a tap on a log entry work by touch (TRY-01, TRY-03, ENV-02). |
 | HT-32 | | | Not run | Retired 2026-12-17 before any run. The tap on a log entry is step 12 of HT-31. A swipe makes no click event, so a swipe test adds no information. | |
 | HT-33 | | | Not run | Retired 2026-12-17. The user will not run it and accepted `1.16.0` as `minAppVersion` (decision O6). | |
-| HT-34 | | | Not run | New 2026-12-17. | The tray input looks like the Search pane input. The example list and the typed roll still work. The input row stays in view while the log scrolls. The new calculation line `N/2` shows before the result, and the result is N divided by 2, rounded down (TRY-01, TRY-03, RES-04). |
-| HT-35 | | | Not run | New 2026-12-17. | One tap on the circle with an X clears the input on a tablet. The input row stays in view while the log scrolls by touch (TRY-01, TRY-03, ENV-02). |
+| HT-34 | | | Not run | New 2026-12-17. | The tray input looks like the Search pane input. The example list and the typed roll still work. The input row stays in view while the log scrolls. The new calculation line `N/2` shows before the result, and the result is N divided by 2, rounded down. No text runs under **Roll**, the tray has no double indent, and the entries use the interface font (TRY-01, TRY-03, RES-04). |
+| HT-35 | | | Not run | New 2026-12-17. | One tap on the circle with an X clears the input on a tablet. The input row stays in view while the log scrolls by touch. The entries have no double indent and use the interface font (TRY-01, TRY-03, ENV-02). |
 | HT-24 | | | Not run | Retired 2026-12-17. Priority C. Tab with properties stays a known limit. | |
 | HT-25 | | | Not run | Retired 2026-12-17. Priority C. | |
