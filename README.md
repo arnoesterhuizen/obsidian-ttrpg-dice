@@ -2,7 +2,7 @@
 
 Click dice formulas in tabletop RPG notes to roll them. Built for Obsidian on desktop, tablet and phone.
 
-Status: version 0.1.0, the first release. The plugin needs Obsidian 1.13.0 or later. It works on desktop and on mobile. The test of Obsidian 1.13.0 itself is a manual step that is not yet done (HT-33 in [Run the manual tests](docs/how-to/run-manual-tests.md)).
+Status: version 0.1.0, the first release. The plugin needs Obsidian 1.16.0 or later. It works on desktop and on mobile. No older Obsidian version was tested.
 
 It replaces the frozen `dice-roller-lite` plugin. Requirements are in [docs/dice-roller-requirements.md](docs/dice-roller-requirements.md) (revision 15).
 
@@ -11,7 +11,7 @@ It replaces the frozen `dice-roller-lite` plugin. Requirements are in [docs/dice
 - Click a dice formula in a note to roll it. This works in Reading view, in Live Preview and in table cells. The note text does not change and needs no markers.
 - A notice shows the result. The setting **Notification duration** sets how long it stays. A value of 0 keeps it until you click it.
 - A partial formula, such as `DC 8`, does not roll. A click puts it in the dice tray.
-- The dice tray is a tab in the right sidebar. It has a formula input, an example list, a **Roll** button, a **Clear** button and a log of past rolls. A click on a log entry puts its formula in the input.
+- The dice tray is a tab in the right sidebar. It has a formula input, an example list, a **Roll** button and a log of past rolls. The input looks like the Search pane input, and a circled X inside the box clears it. The input stays at the top while the log scrolls. A click on a log entry puts its formula in the input. The log shows each reduced group before the result. A division rounds down, as the D&D rules halve a value.
 - The tray log survives a restart. It keeps up to 200 entries.
 - The command **Open dice tray** opens the tray. The command **Roll formula at cursor** rolls the formula at the caret in Live Preview.
 - Keyboard: in Reading view, Tab moves to a formula, and Enter or Space rolls it. Screen readers get the result through a live region.

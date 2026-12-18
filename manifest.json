@@ -2,7 +2,7 @@
 	"id": "ttrpg-dice",
 	"name": "TTRPG Dice",
 	"version": "0.1.0",
-	"minAppVersion": "1.13.0",
+	"minAppVersion": "1.16.0",
 	"description": "Click dice formulas in tabletop RPG notes to roll them.",
 	"author": "Arno Esterhuizen",
 	"authorUrl": "https://github.com/arnoesterhuizen",

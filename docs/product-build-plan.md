@@ -93,7 +93,7 @@ Recommendation: Option C. The uncertainties that decide the first release are ta
 | Fact | Evidence |
 |---|---|
 | 396 tests in 21 files pass | `npm test` run during this investigation [VERIFIED] |
-| Plugin id `ttrpg-dice`, version `0.0.1`, `minAppVersion` 1.13.0, `isDesktopOnly` false | `manifest.json`, `versions.json` [VERIFIED] |
+| Plugin id `ttrpg-dice`, version `0.0.1`, `minAppVersion` 1.13.0 (changed to 1.16.0 on 2026-12-17, decision O6), `isDesktopOnly` false | `manifest.json`, `versions.json` [VERIFIED] |
 | `1.13.0` is the first version with the declarative settings API that `src/ui/settings-tab.ts` uses | `@since 1.13.0` on `getSettingDefinitions` in `node_modules/obsidian/obsidian.d.ts` [VERIFIED] |
 | The corpus has 118 cases, with 23 pinned deviations | `test/fixtures/corpus.json` and `known-deviations.json` [VERIFIED] |
 | The evaluator rounds half up and treats the period as a decimal point | `describe` blocks "decimals" and "round half up" in `test/core/evaluate.test.ts` [VERIFIED] |
@@ -435,7 +435,7 @@ Decisions the mechanics need:
 | Item | Proposal | Who |
 |---|---|---|
 | First version number | `1.0.0` (the example in the Obsidian docs) or `0.1.0` if the user wants a beta label. Open point O6. | User |
-| `minAppVersion` | Keep 1.13.0 if the declarative settings API is the floor. The lowest build tested is the insider 1.16.1. Raise to the lowest build you test, or test 1.13.0. Open point O6. | User decides, agent tests |
+| `minAppVersion` | Keep 1.13.0 if the declarative settings API is the floor. The lowest build tested is the insider 1.16.1. Raise to the lowest build you test, or test 1.13.0. Open point O6. **Decided 2026-12-17: `1.16.0`, no load test of 1.13.0 (HT-33 retired).** | User decides, agent tests |
 | GitHub repository | Create a public repository and add a remote. No remote exists today. | User |
 | Release upload | Manual upload with `gh release create` or the web page, for the first release. No CI exists. A workflow can follow later. | User pushes and creates. Agent may prepare the commands. |
 | Submission | Through community.obsidian.md. Fix review feedback with a new release. | User |

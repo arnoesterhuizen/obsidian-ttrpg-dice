@@ -8,9 +8,9 @@ You need these items:
 
 - The `gh` command line tool, signed in as `arnoesterhuizen`.
 - A clean working tree on the branch `main`, with the release preparation commit merged.
-- The result of HT-33 in [Run the manual tests](run-manual-tests.md).
+- The results of HT-34 and HT-35 in [Run the manual tests](run-manual-tests.md). Both block the release.
 
-Decision O6 says: keep `minAppVersion` at `1.13.0` and test it. HT-33 loads the plugin in Obsidian 1.13.0. It is a manual test. If HT-33 has not passed, do not publish. Raise `minAppVersion` to the lowest version that works, then start again.
+Decision O6 says: `minAppVersion` is `1.16.0`. The user chose this value on 2026-12-17 and did not run the load test HT-33. HT-33 is retired.
 
 The release tag is the version in `manifest.json`, with no leading `v`. The tag is `0.1.0`.
 
@@ -23,9 +23,9 @@ The release tag is the version in `manifest.json`, with no leading `v`. The tag 
 3. Run `jq -r .version manifest.json`.
    - Expected: `0.1.0`.
 4. Run `jq -r .minAppVersion manifest.json`.
-   - Expected: `1.13.0`.
+   - Expected: `1.16.0`.
 5. Run `jq -r '.["0.1.0"]' versions.json`.
-   - Expected: `1.13.0`.
+   - Expected: `1.16.0`.
 6. Run `npm test`.
    - Expected: all tests pass.
 7. Run `npm run lint`.
