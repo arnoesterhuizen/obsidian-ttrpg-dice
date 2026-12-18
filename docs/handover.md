@@ -123,3 +123,7 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
 ## Status on 2026-12-17, end of the tray work
 
 Items 9 to 12 above are merged into `main` (head `0097b42` or later). Their "not merged" notes are history. The user ran HT-34 (desktop, all 43 steps) and HT-35 (tablet). Both passed. The results ledger in `docs/how-to/run-manual-tests.md` has the rows. No hand test is open. The real-vault dry run of M4 is done (item 13). The user decided B21 to B25 on 2026-12-18. The recogniser changes are built on branch `recogniser-cues-b21-b24` and wait for the merge (item 14). Then comes the first release (`docs/how-to/publish-first-release.md`). Confirm with the user before the first push.
+
+## First release (2026-12-18)
+
+The user created the public repository `arnoesterhuizen/obsidian-ttrpg-dice`, pushed `main` and published release `0.1.0`. The release has the tag `0.1.0` and the files `main.js`, `manifest.json` and `styles.css`. Release URL: https://github.com/arnoesterhuizen/obsidian-ttrpg-dice/releases/tag/0.1.0. The vault dry run on the regenerated vault found nothing that blocks the release (`.agents/tasks/vault-dry-run-rerun/report.md`). Next: the vault cut-over (switch off the old plugin), and the community plugin submission if the user wants it.
