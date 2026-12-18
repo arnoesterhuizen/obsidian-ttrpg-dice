@@ -4,9 +4,9 @@ Use this guide to test the TTRPG Dice plugin by hand on a desktop and on a table
 
 The guide has 2 tests to run: HT-34 on desktop and HT-35 on tablet. HT means hand test. HT-03, HT-22, HT-30 and HT-31 passed on 2026-12-17. Do not run them again unless the code that they check changes. HT-33 and the other IDs from HT-01 to HT-25, and HT-32, are retired. An ID is never reused.
 
-The plan takes about 28 minutes in 2 sittings. It takes about 23 minutes if you skip the install on desktop. The minutes are estimates. Measure each test and write the minutes in the Note column of the results ledger.
+The plan takes about 29 minutes in 2 sittings. It takes about 24 minutes if you skip the install on desktop. The minutes are estimates. Measure each test and write the minutes in the Note column of the results ledger.
 
-The build under test has source equal to commit `c95005a` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
+The build under test has source equal to commit `10fe72a` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
 
 The tray has no control that clears the tray log. This is a known limit. Do not report it.
 
@@ -17,7 +17,7 @@ The rank, the priority and the blocking status of each test are in [Manual test 
 | Sitting | Order | Test | Minutes (estimate) |
 |---|---|---|---|
 | 1, desktop | 0 | Prepare the vault | 7, or 2 if you skip the install |
-| 1, desktop | 1 | HT-34 | 9 |
+| 1, desktop | 1 | HT-34 | 10 |
 | 2, tablet | 0 | Prepare the vault, tablet steps | 5 |
 | 2, tablet | 1 | HT-35 | 7 |
 
@@ -47,7 +47,7 @@ Equal hashes show only that the installed file equals the file in the repository
 2. In the repository root, run `git rev-parse --short HEAD`.
 3. Write down the result. This is the build ID.
 4. Write the build ID in the Environment column of the results ledger.
-5. In the repository root, run `git branch --contains c95005a`.
+5. In the repository root, run `git branch --contains 10fe72a`.
    - Expected: the list shows your current branch, marked with `*`.
 6. In the repository root, run `git status --short -- src styles.css manifest.json`.
    - Expected: the command prints nothing.
@@ -123,17 +123,19 @@ The drawer is the panel that holds the tray on a tablet.
 
 ## HT-34 Check the tray input, the fixed input row and the calculation lines (desktop)
 
-- Goal: does the tray input look like the Search pane input with **Roll** inside the box, keep the example list and the typed roll, stay in view while the log scrolls, show the new calculation line `N/2` and a result rounded down, and match the styling decisions of 2026-12-17 (no text under **Roll**, no double indent, entries in the interface font)?
+- Goal: does the tray input look like the Search pane input with **Roll** inside the box, keep the example list (21 rows, ordered by die size and count) and the typed roll, stay in view while the log scrolls, show the new calculation line `N/2` and a result rounded down, and match the styling decisions of 2026-12-17 (no text under **Roll**, no double indent, entries in the interface font)?
 - Environment: desktop with a mouse and a keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The tray input is empty. The tray log can hold older entries.
-- Precondition: the install or the skip steps are done on this desktop with a build from commit `c95005a` or later.
+- Precondition: the install or the skip steps are done on this desktop with a build from commit `10fe72a` or later.
 - Traces to: TRY-01, TRY-03, RES-04, backlog items B16 to B20.
 
 The look of the input, the scroll of the log and the hotkey of the Search pane are UNVERIFIED. Write down what you see.
 
 The user decided the order of the buttons. While the input holds text, **Roll** is left of the circle with an X, as in the Search pane. With an empty input, **Roll** is at the right edge and the circle is hidden. Steps 6, 11 and 15 check this. Any other order is a failure.
 
-The user also decided the margins, the text space and the font of the entries. Steps 34, 36, 37 and 38 check them. The look is UNVERIFIED. A failure there is a bug in the plugin styles.
+The user also decided the margins, the text space and the font of the entries. Steps 34, 36, 37 and 38 check them.
+
+The user decided the order of the example list (2026-12-17). Steps 7, 41 and 42 check the first rows, the last row and the order of a filtered list. The unit tests check the full list of 21 rows, so no step counts the rows. The look is UNVERIFIED. A failure there is a bug in the plugin styles.
 
 Steps:
 
@@ -147,7 +149,7 @@ Steps:
 6. Look at the right edge of the tray input.
    - Expected: the dice icon of **Roll** shows at the right edge. No circle with an X shows.
 7. Look under the tray input.
-   - Expected: the first row of the example list is `d20`.
+   - Expected: the first row of the example list is `d20`. The second row is `1d2`.
 8. Type `kh` in the tray input.
    - Expected: the example list has one row, `2d20kh`.
 9. Look at the right edge of the tray input.
@@ -205,6 +207,14 @@ Steps:
     - Expected: the text uses the interface font, the same typeface as the file names in the Search pane list of step 3. No fixed-width font shows.
 38. Compare the size of the entry text with the size of the file names in the Search pane list. If that list is empty, open the file explorer in the left sidebar and use its file names.
     - Expected: the entry text and the file names have about the same size.
+39. Click the circle with an X in the tray input.
+    - Expected: the input is empty.
+40. Click the tray input.
+    - Expected: the example list shows under the input.
+41. Scroll the example list to its end with the mouse wheel. If the whole list is in view, do not scroll.
+    - Expected: the last row of the list is `8d8+16`.
+42. Type `d20` in the tray input.
+    - Expected: the example list has 6 rows, in this order: `d20`, `1d20`, `1d20+5`, `1d20>=15`, `2d20kh`, `2d20kl`.
 
 Cleanup:
 
@@ -224,8 +234,9 @@ On failure:
 8. If the input scrolls out of view in step 29, write down the height of the window.
 9. If the entry text is fixed-width in step 37, or its size differs from the file names in step 38, write down what you see.
 10. Write down if the header of an entry looks bolder than the calculation lines. A plugin rule sets a bold header, and the user has not decided on it. This is a note, not a failure.
-11. Write down the Obsidian version and the build ID.
-12. Write down what you did to recover.
+11. If the last row in step 41 is not `8d8+16`, or the six rows in step 42 are in another order, write down the rows that you see in order.
+12. Write down the Obsidian version and the build ID.
+13. Write down what you did to recover.
 
 Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
@@ -236,7 +247,7 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 - Goal: on a tablet, can you clear the input with one tap on the circle with an X, roll with one tap on **Roll** inside the box, does the input stay in view while the log scrolls, and do the indent and the font of the entries match the styling decisions of 2026-12-17?
 - Environment: tablet with no hardware keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The drawer is closed. The tray input is empty.
-- Precondition: the tablet steps of Prepare the vault are done with a build from commit `c95005a` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
+- Precondition: the tablet steps of Prepare the vault are done with a build from commit `10fe72a` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
 - Traces to: TRY-01, TRY-03, ENV-02, backlog items B16, B17 and B20.
 
 The native circle with an X is 28 pixels wide. Whether that is enough for a tap is UNVERIFIED. Write down how many taps you needed.
@@ -252,8 +263,8 @@ Steps:
    - Expected: the first row of the example list is `d20`.
 3. Look at the left edge of the tray input.
    - Expected: a search icon shows inside the input box.
-4. Tap the row `2d6+3`.
-   - Expected: the input shows `2d6+3`.
+4. Tap the row `1d4+1`. If the row is not in view, swipe the list until it shows.
+   - Expected: the input shows `1d4+1`.
 5. Look at the right edge of the tray input.
    - Expected: a circle with an X shows inside the input box.
 6. Look at the **Roll** button (dice icon).
@@ -263,9 +274,9 @@ Steps:
 8. Look at the right edge of the tray input.
    - Expected: the circle with an X is gone and the dice icon of **Roll** is at the right edge.
 9. Tap the tray input.
-10. Tap the row `2d6+3`.
+10. Tap the row `1d4+1`.
 11. Tap the **Roll** button (dice icon).
-    - Expected: one notice shows a number from 5 to 15.
+    - Expected: one notice shows a number from 2 to 5.
 12. Look at the tray input.
     - Expected: the input is empty.
 13. Repeat steps 9 to 11 three times.
@@ -275,8 +286,8 @@ Steps:
 16. Look at the top of the drawer.
     - Expected: the input row is in view.
 17. If the entries did not move, repeat steps 9 to 11 two times and swipe up again.
-18. Tap the formula of the lowest `2d6+3` entry in the tray log.
-    - Expected: the input shows `2d6+3`.
+18. Tap the formula of the lowest `1d4+1` entry in the tray log.
+    - Expected: the input shows `1d4+1`.
 19. Look at the top of the drawer.
     - Expected: the input is in view and you did not scroll.
 20. Tap the circle with an X.
