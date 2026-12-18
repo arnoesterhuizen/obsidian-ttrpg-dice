@@ -126,6 +126,7 @@ Release values: first release, later, out of scope. The user's verdicts decide w
 |---|---|---|
 | PE-01 to PE-08 | First release | Binding constraints. The prototype meets them. T49, T26 to T29 passed. |
 | REC-01 to REC-05, REC-07 to REC-12 | First release | Implemented. Pinned by the 118-case corpus and the recogniser unit tests. REC-06 stays retired. |
+| REC-13, REC-14 | After the first release | Built on branch `recogniser-cues-b21-b24`, not merged. Pinned by the 133-case corpus and the recogniser unit tests. |
 | TBL-01 | First release | Implemented through the post-processor path. T30, T31, T32, T36 to T38 passed. |
 | RES-01 | First release | B12 is withdrawn. Obsidian's own notice is used on every platform, and the mobile pile is accepted. |
 | RES-02 to RES-04 | First release | Implemented. B1 changes the tray line display only. |
@@ -272,7 +273,7 @@ Done check:
 
 ### M4. Corpus, recogniser and real-vault dry run
 
-Covers: REC-01 to REC-05, REC-08 to REC-12, PE-03, PE-05, PE-07, PE-08, TBL-01.
+Covers: REC-01 to REC-05, REC-08 to REC-14, PE-03, PE-05, PE-07, PE-08, TBL-01.
 
 Reuses: `test/recognise/*`, `test/fixtures/corpus.json`, `known-deviations.json`, `src/recognise/*`.
 

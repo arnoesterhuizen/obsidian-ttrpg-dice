@@ -8,7 +8,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **App switcher**: the screen of a tablet or a phone that lists the open apps. You close an app there.
 - **ASCII**: the basic character set. The notice dash is the ASCII hyphen U+002D, not an en dash.
 - **ASI**: ability score improvement. It appears in one fixture line of the note.
-- **B1 to B15**: backlog item numbers in `docs/backlog.md`, for example B3 and B14. Revision 15 of the requirements accepts B1 to B5 and B12. The user withdrew B12 later.
+- **B1 to B25**: backlog item numbers in `docs/backlog.md`, for example B3 and B14. Revision 15 of the requirements accepts B1 to B5 and B12. The user withdrew B12 later.
 - **Block ID**: a marker such as `^6d7` at the end of a paragraph. Live Preview shows it. Reading view does not draw it.
 - **Build ID**: the short git commit hash that the build came from. The tester writes it in the Environment column of the results ledger.
 - **Blocking**: a test blocks development when a failure would change the design or the data model of the next development step. No hand test blocks development. [Manual test coverage](reference/test-coverage.md) names what each test gates and which tests block the release.
@@ -75,7 +75,6 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **NVDA**: NonVisual Desktop Access, a screen reader for Windows.
 - **On-screen keyboard**: the keyboard that the touch screen draws when a text field has focus.
 - **Partial fill**: a formula that lacks a value, such as `DC 8`. A click puts it in the tray and rolls nothing.
-- **Word operand**: a word after `+` or `plus` that follows a formula, such as `the spell's level` in `1d8 + 3 + the spell's level`, or `PB` in `1d6 + PB`. A click on the formula is a partial fill that ends in `+` (REC-14, B25).
 - **Path**: the way the plugin found a formula. The values are `reading`, `live-preview` and `post-processor-cell`.
 - **PDF**: portable document format.
 - **Pile**: the stack of notices that Obsidian shows on a tablet or a phone when several notices are open at the same time. The user accepts the pile (B12 withdrawn).
@@ -120,3 +119,4 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **UNVERIFIED**: a label for an expected result that depends on how Obsidian behaves. Only a run in Obsidian can confirm it.
 - **URL**: uniform resource locator, a web address.
 - **Widget**: a rendered block that Live Preview draws in place of the source text, for example a table.
+- **Word operand**: a word after `+` or `plus` that follows a formula, such as `the spell's level` in `1d8 + 3 + the spell's level`, or `PB` in `1d6 + PB`. A click on the formula is a partial fill that ends in `+` (REC-14, B25).
