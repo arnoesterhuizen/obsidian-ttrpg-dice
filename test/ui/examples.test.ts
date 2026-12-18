@@ -1,15 +1,81 @@
-// The progressive example list (TRY-01, backlog B3, decision O3).
+// The example list, ordered by die size and count (TRY-01, backlog B3; the
+// user decision of 2026-12-17 supersedes the progressive order of O3).
 import { describe, expect, it } from "vitest";
 import { evaluate } from "../../src/core/evaluate";
 import { EXAMPLES, matchExamples } from "../../src/ui/examples";
 import { ExampleSuggest } from "../../src/ui/example-suggest";
 
+// The approved list: formula, hint and the range of the total (inclusive).
+const EXPECTED: ReadonlyArray<readonly [string, string, number, number]> = [
+	["d20", "Roll one twenty-sided die (the 1 is optional)", 1, 20],
+	["1d2", "Flip a coin", 1, 2],
+	["1d3", "Roll a three-sided die", 1, 3],
+	["1d4", "Roll a four-sided die", 1, 4],
+	["1d4+1", "Add a bonus to the roll", 2, 5],
+	["1d6", "Roll a six-sided die", 1, 6],
+	["1d8", "Roll an eight-sided die", 1, 8],
+	["1d10", "Roll a ten-sided die", 1, 10],
+	["1d12", "Roll a twelve-sided die", 1, 12],
+	["1d20", "Roll a twenty-sided die", 1, 20],
+	["1d20+5", "Attack roll or ability check with a bonus", 6, 25],
+	["1d20>=15", "Check the roll against a target", 1, 20],
+	["1d100", "Roll percentile dice", 1, 100],
+	["2d6", "Roll two dice and add them", 2, 12],
+	["2d6\u00d710", "Multiply the total (treasure)", 20, 120],
+	["2d20kh", "Advantage: keep the highest die", 1, 20],
+	["2d20kl", "Disadvantage: keep the lowest die", 1, 20],
+	["3d6", "Roll three dice and add them", 3, 18],
+	["4d6dh", "Drop the highest die", 3, 18],
+	["4d6dl", "Ability score: drop the lowest die", 3, 18],
+	["8d8+16", "Creature hit points", 24, 80],
+];
+
 describe("EXAMPLES", () => {
-	it("starts with d20 then 2d20 and ends with the comparison", () => {
-		const formulas = EXAMPLES.map((example) => example.formula);
-		expect(formulas.slice(0, 2)).toEqual(["d20", "2d20"]);
-		expect(formulas.at(-1)).toBe("1d20>=15");
-		for (const named of ["2d6+3", "4d6dl", "2d20kh"]) expect(formulas).toContain(named);
+	it("holds the 21 approved examples, in order, each with its hint", () => {
+		expect(EXAMPLES).toHaveLength(21);
+		expect(EXAMPLES.map((example) => [example.formula, example.hint])).toEqual(
+			EXPECTED.map(([formula, hint]) => [formula, hint]),
+		);
+	});
+
+	it("starts with d20 and ends with 8d8+16", () => {
+		expect(EXAMPLES[0]!.formula).toBe("d20");
+		expect(EXAMPLES.at(-1)!.formula).toBe("8d8+16");
+	});
+
+	it("writes every hint in sentence case with no trailing full stop", () => {
+		for (const { hint } of EXAMPLES) {
+			expect(hint).toMatch(/^[A-Z]/);
+			expect(hint.endsWith(".")).toBe(false);
+		}
+	});
+
+	it.each(EXPECTED)("%s evaluates to a total in range (%s)", (formula, _hint, min, max) => {
+		for (let roll = 0; roll < 200; roll += 1) {
+			const result = evaluate(formula);
+			if (result.status !== "ok") throw new Error(`${formula} gave ${result.status}`);
+			expect(result.total).toBeGreaterThanOrEqual(min);
+			expect(result.total).toBeLessThanOrEqual(max);
+		}
+	});
+
+	it("gives 2d6\u00d710 as a multiple of ten", () => {
+		for (let roll = 0; roll < 50; roll += 1) {
+			const result = evaluate("2d6\u00d710");
+			if (result.status !== "ok") throw new Error("2d6\u00d710 did not evaluate");
+			expect(result.total % 10).toBe(0);
+		}
+	});
+
+	it("gives 1d20>=15 a succeeded or failed outcome against 15", () => {
+		for (let roll = 0; roll < 50; roll += 1) {
+			const result = evaluate("1d20>=15");
+			if (result.status !== "ok") throw new Error("1d20>=15 did not evaluate");
+			expect(result.outcome).not.toBeNull();
+			expect(result.outcome!.target).toBe(15);
+			expect(["succeeded", "failed"]).toContain(result.outcome!.word);
+			expect(result.outcome!.succeeded).toBe(result.outcome!.rolled >= 15);
+		}
 	});
 
 	it("has no duplicate formula and a hint for each", () => {
@@ -40,9 +106,20 @@ describe("matchExamples", () => {
 
 	it("keeps the examples that contain the typed text, ignoring case", () => {
 		const found = matchExamples("2D20").map((example) => example.formula);
-		expect(found).toContain("2d20");
-		expect(found).toContain("2d20kh");
-		expect(found).not.toContain("d20");
+		expect(found).toEqual(["2d20kh", "2d20kl"]);
+	});
+
+	it("keeps the list order when it filters", () => {
+		const found = matchExamples("d20").map((example) => example.formula);
+		expect(found).toEqual(["d20", "1d20", "1d20+5", "1d20>=15", "2d20kh", "2d20kl"]);
+	});
+
+	it("matches kh to 2d20kh only", () => {
+		expect(matchExamples("kh").map((example) => example.formula)).toEqual(["2d20kh"]);
+	});
+
+	it("does not search the hint text", () => {
+		expect(matchExamples("advantage")).toEqual([]);
 	});
 
 	it("returns nothing when no example fits", () => {

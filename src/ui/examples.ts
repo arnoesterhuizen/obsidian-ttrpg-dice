@@ -1,10 +1,11 @@
-// The progressive example list for the tray input (TRY-01, backlog B3,
-// decision O3).
+// The example list for the tray input (TRY-01, backlog B3).
 //
-// The list starts with the simplest formula and adds one idea at a time, so a
-// new user who does not know dice syntax can learn it in order. Every formula
-// must be accepted by the evaluator: a unit test checks each one. The only
-// comparisons are `>=` and `<=` (the TRY-01 limitation).
+// The list is ordered by die size and count, not from simple to complex (user
+// decision of 2026-12-17, which supersedes the progressive order of decision
+// O3). The native filter makes a sorted list easy to scan. Every formula must
+// be accepted by the evaluator: a unit test checks each one. The only
+// comparisons are `>=` and `<=` (the TRY-01 limitation). The `×` of `2d6×10`
+// is U+00D7. The evaluator reads it as `*` (REC-08).
 //
 // Pure module: no Obsidian or DOM imports.
 
@@ -15,19 +16,33 @@ export interface Example {
 }
 
 export const EXAMPLES: readonly Example[] = [
-	{ formula: "d20", hint: "Roll one twenty-sided die" },
-	{ formula: "2d20", hint: "Roll two dice and add them" },
-	{ formula: "d20+5", hint: "Add a bonus" },
-	{ formula: "2d6+3", hint: "Roll several dice and add a bonus" },
-	{ formula: "4d6dl", hint: "Drop the lowest die" },
-	{ formula: "2d20kh", hint: "Keep the highest die (advantage)" },
+	{ formula: "d20", hint: "Roll one twenty-sided die (the 1 is optional)" },
+	{ formula: "1d2", hint: "Flip a coin" },
+	{ formula: "1d3", hint: "Roll a three-sided die" },
+	{ formula: "1d4", hint: "Roll a four-sided die" },
+	{ formula: "1d4+1", hint: "Add a bonus to the roll" },
+	{ formula: "1d6", hint: "Roll a six-sided die" },
+	{ formula: "1d8", hint: "Roll an eight-sided die" },
+	{ formula: "1d10", hint: "Roll a ten-sided die" },
+	{ formula: "1d12", hint: "Roll a twelve-sided die" },
+	{ formula: "1d20", hint: "Roll a twenty-sided die" },
+	{ formula: "1d20+5", hint: "Attack roll or ability check with a bonus" },
 	{ formula: "1d20>=15", hint: "Check the roll against a target" },
+	{ formula: "1d100", hint: "Roll percentile dice" },
+	{ formula: "2d6", hint: "Roll two dice and add them" },
+	{ formula: "2d6\u00d710", hint: "Multiply the total (treasure)" },
+	{ formula: "2d20kh", hint: "Advantage: keep the highest die" },
+	{ formula: "2d20kl", hint: "Disadvantage: keep the lowest die" },
+	{ formula: "3d6", hint: "Roll three dice and add them" },
+	{ formula: "4d6dh", hint: "Drop the highest die" },
+	{ formula: "4d6dl", hint: "Ability score: drop the lowest die" },
+	{ formula: "8d8+16", hint: "Creature hit points" },
 ];
 
 /**
  * The examples to offer for the text in the input. Blank text gives every
- * example in order. Other text keeps the examples that contain it, ignoring
- * case.
+ * example in order. Other text keeps the examples whose formula contains it,
+ * ignoring case. The hint text is not searched.
  */
 export function matchExamples(query: string): Example[] {
 	const needle = query.trim().toLowerCase();
