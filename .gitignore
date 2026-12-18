@@ -10,6 +10,8 @@ main.js
 # Obsidian per-vault settings
 data.json
 
+# Output of the vault dry run (scripts/vault-dry-run.mjs)
+scan-output
 # Test coverage
 coverage
 
