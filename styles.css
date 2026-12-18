@@ -45,6 +45,16 @@
 	display: flex;
 	flex-direction: column;
 	gap: var(--size-4-2);
+	/* The view body does not scroll; the history does. */
+	overflow: hidden;
+}
+
+/* The input row and the error stay at the top; only the history scrolls (TRY-01). */
+.ttrpg-tray-top {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-2);
 }
 
 .ttrpg-tray-input-row {
@@ -53,12 +63,13 @@
 	gap: var(--size-4-1);
 }
 
-.ttrpg-tray-input {
+/* Obsidian's own search box: icon at the left, circled-X clear button inside at the right. */
+.ttrpg-tray-input-row .search-input-container {
 	flex: 1 1 auto;
 	min-width: 0;
 }
 
-/* Icon buttons keep the height of the input, so they are easy to hit by touch. */
+/* The roll button keeps the height of the input, so it is easy to hit by touch. */
 .ttrpg-tray-input-row .clickable-icon {
 	flex: 0 0 auto;
 	min-height: var(--input-height);
@@ -66,9 +77,8 @@
 	justify-content: center;
 }
 
-/* `.clickable-icon` sets `display`, which would beat the `hidden` attribute. */
-.ttrpg-tray-input-row .clickable-icon[hidden] {
-	display: none;
+.ttrpg-tray-clear:focus-visible {
+	outline: 2px solid var(--background-modifier-border-focus);
 }
 
 .ttrpg-example-formula {
@@ -99,6 +109,9 @@
 }
 
 .ttrpg-tray-history {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
 	display: flex;
 	flex-direction: column;
 	gap: var(--size-4-3);

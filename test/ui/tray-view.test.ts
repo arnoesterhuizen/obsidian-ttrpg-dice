@@ -3,7 +3,7 @@
 // sidebar or that a hidden leaf stays hidden: that needs the app.
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import type { WorkspaceLeaf } from "obsidian";
-import { AbstractInputSuggest } from "../mocks/obsidian";
+import { AbstractInputSuggest, SearchComponent } from "../mocks/obsidian";
 import { ExampleSuggest } from "../../src/ui/example-suggest";
 import type { ActivateDeps } from "../../src/interaction/activate";
 import { RollEvents } from "../../src/roll/events";
@@ -128,8 +128,8 @@ function rollButton(view: TrayView): HTMLButtonElement {
 	return view.contentEl.querySelector<HTMLButtonElement>(".ttrpg-tray-roll")!;
 }
 
-function clearButton(view: TrayView): HTMLButtonElement {
-	return view.contentEl.querySelector<HTMLButtonElement>(".ttrpg-tray-clear")!;
+function clearButton(view: TrayView): HTMLElement {
+	return view.contentEl.querySelector<HTMLElement>(".ttrpg-tray-clear")!;
 }
 
 function type(view: TrayView, text: string): void {
@@ -179,32 +179,45 @@ describe("TrayView Roll and Clear buttons (TRY-01, B2)", () => {
 		expect(deps.history.list()).toHaveLength(0);
 	});
 
-	it("shows no Clear button for an empty input and shows it once text is typed", async () => {
+	it("uses Obsidian's own search box, with its clear button inside the input container", async () => {
+		const { deps } = make();
+		SearchComponent.instances.length = 0;
+		const view = await openView(deps);
+		expect(SearchComponent.instances).toHaveLength(1);
+		const search = SearchComponent.instances[0]!;
+		expect(search.inputEl).toBe(input(view));
+		expect(clearButton(view)).toBe(search.clearButtonEl);
+		const box = input(view).closest(".search-input-container")!;
+		expect(box).not.toBeNull();
+		expect(box.contains(clearButton(view))).toBe(true);
+		expect(clearButton(view).classList.contains("search-input-clear-button")).toBe(true);
+	});
+
+	it("keeps the Roll button outside the input container, to its right", async () => {
 		const { deps } = make();
 		const view = await openView(deps);
-		expect(clearButton(view).hidden).toBe(true);
-		type(view, "2");
-		expect(clearButton(view).hidden).toBe(false);
+		const box = input(view).closest(".search-input-container")!;
+		const roll = rollButton(view);
+		expect(box.contains(roll)).toBe(false);
+		expect(roll.parentElement).toBe(box.parentElement);
+		expect(box.compareDocumentPosition(roll) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+	});
+
+	it("gives the Clear button a name, a tab stop and the button role", async () => {
+		const { deps } = make();
+		const view = await openView(deps);
 		expect(clearButton(view).getAttribute("aria-label")).toBe("Clear");
-		type(view, "");
-		expect(clearButton(view).hidden).toBe(true);
+		expect(clearButton(view).getAttribute("role")).toBe("button");
+		expect(clearButton(view).getAttribute("tabindex")).toBe("0");
 	});
 
-	it("shows the Clear button for a formula put in by a note click", async () => {
+	it("keeps a placeholder, because Obsidian's CSS hides the clear button for an empty input by it", async () => {
 		const { deps } = make();
 		const view = await openView(deps);
-		deps.pending.set("1d20+8+");
-		expect(clearButton(view).hidden).toBe(false);
+		expect(input(view).placeholder).not.toBe("");
 	});
 
-	it("shows the Clear button for a formula waiting when the view opens", async () => {
-		const { deps } = make();
-		deps.pending.set("2d6+");
-		const view = await openView(deps);
-		expect(clearButton(view).hidden).toBe(false);
-	});
-
-	it("Clear empties the input, hides itself, clears the error and rolls nothing", async () => {
+	it("Clear empties the input, clears the error, takes focus and rolls nothing", async () => {
 		const { deps } = make();
 		const view = await openView(deps);
 		type(view, "1d20 banana");
@@ -212,9 +225,49 @@ describe("TrayView Roll and Clear buttons (TRY-01, B2)", () => {
 		expect(error(view)).not.toBe("");
 		clearButton(view).click();
 		expect(input(view).value).toBe("");
-		expect(clearButton(view).hidden).toBe(true);
 		expect(error(view)).toBe("");
+		expect(document.activeElement).toBe(input(view));
 		expect(deps.history.list()).toHaveLength(0);
+	});
+
+	it("Enter or Space on Clear does the same as a click", async () => {
+		const { deps } = make();
+		const view = await openView(deps);
+		for (const key of ["Enter", " "]) {
+			type(view, "2d6+");
+			press(clearButton(view), key);
+			expect(input(view).value).toBe("");
+		}
+		type(view, "2d6+");
+		press(clearButton(view), "a");
+		expect(input(view).value).toBe("2d6+");
+	});
+});
+
+describe("TrayView layout: the input row stays fixed, the log scrolls (TRY-01)", () => {
+	it("puts the input row and the error before the history, outside the history element", async () => {
+		const { deps } = make();
+		const view = await openView(deps);
+		const history = view.contentEl.querySelector(".ttrpg-tray-history")!;
+		const top = view.contentEl.querySelector(".ttrpg-tray-top")!;
+		expect(top.contains(input(view))).toBe(true);
+		expect(top.contains(rollButton(view))).toBe(true);
+		expect(top.contains(view.contentEl.querySelector(".ttrpg-tray-error"))).toBe(true);
+		expect(history.contains(input(view))).toBe(false);
+		expect(top.contains(history)).toBe(false);
+		expect(top.parentElement).toBe(view.contentEl);
+		expect(history.parentElement).toBe(view.contentEl);
+		expect(top.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+	});
+
+	it("keeps entries inside the history element after a roll", async () => {
+		const { deps } = make();
+		const view = await openView(deps);
+		type(view, "1d1+5");
+		press(input(view), "Enter");
+		const history = view.contentEl.querySelector(".ttrpg-tray-history")!;
+		expect(history.querySelectorAll(".ttrpg-tray-entry")).toHaveLength(1);
+		expect(view.contentEl.querySelector(".ttrpg-tray-top")!.querySelector(".ttrpg-tray-entry")).toBeNull();
 	});
 });
 
@@ -226,7 +279,6 @@ describe("TrayView clears the input only after a successful typed roll (B5, O2)"
 		press(input(view), "Enter");
 		expect(deps.history.list()).toHaveLength(1);
 		expect(input(view).value).toBe("");
-		expect(clearButton(view).hidden).toBe(true);
 	});
 
 	it("empties the input after a successful roll with the Roll button", async () => {
@@ -243,7 +295,6 @@ describe("TrayView clears the input only after a successful typed roll (B5, O2)"
 		type(view, "2d6+");
 		press(input(view), "Enter");
 		expect(input(view).value).toBe("2d6+");
-		expect(clearButton(view).hidden).toBe(false);
 		expect(deps.history.list()).toHaveLength(0);
 	});
 
@@ -277,7 +328,6 @@ describe("TrayView log entry click (TRY-03, B4)", () => {
 		entry(view).click();
 		expect(input(view).value).toBe("1d1+5");
 		expect(deps.history.list()).toHaveLength(1);
-		expect(clearButton(view).hidden).toBe(false);
 		expect(error(view)).toBe("");
 	});
 

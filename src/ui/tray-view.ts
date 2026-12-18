@@ -21,7 +21,7 @@
 // UNVERIFIED on a device: that a hidden leaf stays unrevealed and unfocused
 // (S47-4 to S47-6, S47-15).
 
-import { ButtonComponent, ItemView, type WorkspaceLeaf } from "obsidian";
+import { ButtonComponent, ItemView, SearchComponent, type WorkspaceLeaf } from "obsidian";
 import { rollTyped, type ActivateDeps } from "../interaction/activate";
 import { ExampleSuggest } from "./example-suggest";
 import { renderHistory } from "./tray-render";
@@ -30,7 +30,6 @@ export const TRAY_VIEW_TYPE = "ttrpg-dice-tray";
 
 export class TrayView extends ItemView {
 	private inputEl: HTMLInputElement | null = null;
-	private clearEl: HTMLButtonElement | null = null;
 	private errorEl: HTMLElement | null = null;
 	private historyEl: HTMLElement | null = null;
 
@@ -58,27 +57,25 @@ export class TrayView extends ItemView {
 		this.contentEl.empty();
 		this.contentEl.addClass("ttrpg-tray");
 
-		const input = doc.createElement("input");
-		input.type = "text";
-		input.className = "ttrpg-tray-input";
-		input.placeholder = "Formula, for example 2d20kh+5";
+		const row = doc.createElement("div");
+		row.className = "ttrpg-tray-input-row";
+		// Obsidian's own search box, as in the Search pane (TRY-01, B2): the
+		// input, a search icon at the left and a circled-X clear button inside
+		// the box at the right. Obsidian's CSS shows the clear button only while
+		// the input holds text (`:placeholder-shown`), so the plugin does not.
+		const search = new SearchComponent(row).setPlaceholder("Formula, for example 2d20kh+5");
+		const input = search.inputEl;
+		input.classList.add("ttrpg-tray-input");
 		input.spellcheck = false;
 		input.autocapitalize = "off";
 		input.setAttribute("enterkeyhint", "go");
 		input.setAttribute("aria-label", "Dice formula");
-		const row = doc.createElement("div");
-		row.className = "ttrpg-tray-input-row";
-		row.appendChild(input);
-		// Obsidian's own button component, as in its search box (B2). The Clear
-		// button comes first in the DOM so that Tab reaches it before Roll.
-		const clear = new ButtonComponent(row)
-			.setIcon("x")
-			.setTooltip("Clear")
-			.setClass("clickable-icon")
-			.setClass("ttrpg-tray-clear")
-			.onClick(() => this.clearInput());
-		clear.buttonEl.setAttribute("aria-label", "Clear");
-		clear.buttonEl.hidden = true;
+		// The native clear button is a div. Give it a name, a tab stop and keys (INT-03).
+		const clearEl = search.clearButtonEl;
+		clearEl.classList.add("ttrpg-tray-clear");
+		clearEl.setAttribute("role", "button");
+		clearEl.setAttribute("tabindex", "0");
+		clearEl.setAttribute("aria-label", "Clear");
 		const roll = new ButtonComponent(row)
 			.setIcon("dices")
 			.setTooltip("Roll")
@@ -91,9 +88,13 @@ export class TrayView extends ItemView {
 		error.setAttribute("role", "alert");
 		const history = doc.createElement("div");
 		history.className = "ttrpg-tray-history";
-		this.contentEl.append(row, error, history);
+		// The input row and the error stay fixed at the top; only the history
+		// scrolls (TRY-01, as in the Search pane).
+		const top = doc.createElement("div");
+		top.className = "ttrpg-tray-top";
+		top.append(row, error);
+		this.contentEl.append(top, history);
 		this.inputEl = input;
-		this.clearEl = clear.buttonEl;
 		this.errorEl = error;
 		this.historyEl = history;
 
@@ -101,7 +102,15 @@ export class TrayView extends ItemView {
 			// Do not roll while an input method is composing text.
 			if (evt.key === "Enter" && !evt.isComposing) this.rollInput();
 		});
-		this.registerDomEvent(input, "input", () => this.updateClear());
+		// The native button empties the input and takes focus. The plugin clears the error.
+		this.registerDomEvent(clearEl, "click", () => this.showError(""));
+		this.registerDomEvent(clearEl, "keydown", (evt) => {
+			if (evt.isComposing) return;
+			if (evt.key === "Enter" || evt.key === " ") {
+				evt.preventDefault();
+				clearEl.click();
+			}
+		});
 
 		// The native example list (B3). It opens on focus of this input only.
 		const suggest = new ExampleSuggest(this.app, input);
@@ -110,7 +119,6 @@ export class TrayView extends ItemView {
 		// Pull: a formula left while this view was closed or deferred (no focus).
 		const waiting = this.deps.pending.take();
 		if (waiting !== null) input.value = waiting;
-		this.updateClear();
 
 		// Push: a formula left while this view is loaded (no reveal, no focus).
 		this.register(
@@ -126,7 +134,6 @@ export class TrayView extends ItemView {
 
 	override async onClose(): Promise<void> {
 		this.inputEl = null;
-		this.clearEl = null;
 		this.errorEl = null;
 		this.historyEl = null;
 		return Promise.resolve();
@@ -135,19 +142,7 @@ export class TrayView extends ItemView {
 	/** Set the input text. Never focuses it. */
 	setInputValue(formula: string): void {
 		if (this.inputEl) this.inputEl.value = formula;
-		this.updateClear();
 		this.showError("");
-	}
-
-	/** Show the Clear button only while the input holds text (B2). */
-	private updateClear(): void {
-		if (this.clearEl) this.clearEl.hidden = (this.inputEl?.value ?? "") === "";
-	}
-
-	/** Empty the input and roll nothing (B2). An explicit action, so it takes focus. */
-	private clearInput(): void {
-		this.setInputValue("");
-		this.inputEl?.focus();
 	}
 
 	/** Move focus to the input. Only the open command calls this. */

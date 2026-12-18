@@ -120,6 +120,64 @@ export class ItemView {
 }
 export class Modal {}
 
+/**
+ * Search box stand-in, as Obsidian builds it: a `search-input-container` div
+ * holding the input and a `search-input-clear-button` div. A click on the
+ * clear button empties the input, calls the change callback and focuses the
+ * input. Whether the button is drawn inside the box, and hidden for an empty
+ * input, is Obsidian's CSS (`:placeholder-shown`): happy-dom cannot show that.
+ */
+export class SearchComponent {
+	static instances: SearchComponent[] = [];
+	containerEl: HTMLDivElement;
+	inputEl: HTMLInputElement;
+	clearButtonEl: HTMLDivElement;
+	private changeCallback: ((value: string) => unknown) | null = null;
+
+	constructor(parent: HTMLElement) {
+		const doc = parent.ownerDocument;
+		this.containerEl = doc.createElement("div");
+		this.containerEl.className = "search-input-container";
+		this.inputEl = doc.createElement("input");
+		this.inputEl.type = "search";
+		this.clearButtonEl = doc.createElement("div");
+		this.clearButtonEl.className = "search-input-clear-button";
+		this.clearButtonEl.setAttribute("aria-label", "Clear search");
+		this.containerEl.append(this.inputEl, this.clearButtonEl);
+		parent.appendChild(this.containerEl);
+		this.inputEl.addEventListener("input", () => this.onChanged());
+		this.clearButtonEl.addEventListener("click", () => {
+			this.setValue("");
+			this.inputEl.focus();
+		});
+		SearchComponent.instances.push(this);
+	}
+
+	setPlaceholder(placeholder: string): this {
+		this.inputEl.placeholder = placeholder;
+		return this;
+	}
+
+	setValue(value: string): this {
+		this.inputEl.value = value;
+		this.onChanged();
+		return this;
+	}
+
+	getValue(): string {
+		return this.inputEl.value;
+	}
+
+	onChange(callback: (value: string) => unknown): this {
+		this.changeCallback = callback;
+		return this;
+	}
+
+	onChanged(): void {
+		this.changeCallback?.(this.inputEl.value);
+	}
+}
+
 /** Icon stand-in: records the icon id on the element, draws nothing. */
 export function setIcon(parent: HTMLElement, iconId: string): void {
 	parent.setAttribute("data-icon", iconId);
