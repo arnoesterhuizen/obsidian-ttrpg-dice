@@ -8,23 +8,24 @@ The manual tests cover only what changed after the spike and what a hand test ca
 
 A hand test stays when two conditions hold. The code that it checks changed since the spike, and the unit tests cannot reach it in the real app. A hand test also stays when a failure loses data.
 
-The build under test of HT-30, HT-31 and HT-33 has source equal to commit `e239cc6` or a later commit. It holds the tray features B1 to B5: the example list, the **Roll** and **Clear** buttons, the clear after a typed roll, the click on a log entry and no repeated formula line. The build under test of HT-03 and HT-22 had source equal to commit `520824d` or a later commit. It held the saved tray log and the fix for a dead click after you turn the plugin on in **Settings** (backlog item B13).
+The build under test of HT-34 and HT-35 has source equal to commit `acc0e9d` or a later commit. It holds the tray input as Obsidian's search box (backlog item B16) and the fixed input row (B17). The calculation lines and the rounding of a division (B18, B19) are in commit `27e2904`, which comes before it. The build under test of HT-30 and HT-31 had source equal to commit `e239cc6` or a later commit. It held the tray features B1 to B5. The build under test of HT-03 and HT-22 had source equal to commit `520824d` or a later commit. It held the saved tray log and the fix for a dead click after you turn the plugin on in **Settings** (backlog item B13).
 
 ## Result on 2026-12-17
 
-HT-03 (desktop) and HT-22 (tablet) passed on 2026-12-17, on the build from current `main`. The user accepted TRY-02 (the saved tray log). HT-30, HT-31 and HT-33 are new and not run. They are the open hand tests. HT-32 was planned and retired before any run (see Retired tests).
+HT-03 (desktop) and HT-22 (tablet) passed on 2026-12-17, on the build from current `main`. The user accepted TRY-02 (the saved tray log). HT-30 (desktop) and HT-31 (tablet) passed on the same day. The user accepted the example list as built. HT-33 will not run. The user chose `1.16.0` as `minAppVersion` (decision O6). HT-34 and HT-35 are new and not run. They are the open hand tests. HT-32 was planned and retired before any run (see Retired tests).
 
 HT-03 and HT-22 are not run again for the tray features. The diff `git diff 909cfd8..HEAD -- src` lists four files: `src/ui/example-suggest.ts`, `src/ui/examples.ts`, `src/ui/tray-render.ts` and `src/ui/tray-view.ts`. It lists no file that saves or loads the tray log (`data-store.ts`, `history-codec.ts`, `history.ts`, `main.ts`). The saved lines are unchanged (backlog item B15). The one change in drawing a restored entry is that the formula line does not show. A unit test in `test/roll/history-codec.test.ts` loads an entry that was saved with the formula line and checks that the formula shows once.
+
+The change of 2026-12-17 (B16 to B19) does not alter the saved shape either. A reduction line has the saved kind `sum`. The unit tests in `test/roll/history-codec.test.ts` still pass. So HT-03 and HT-22 are not run again.
 
 ## Active tests
 
 | Test | Rank | Priority | Minutes (estimate) | Gates | Blocks development | Blocks release |
 |---|---|---|---|---|---|---|
-| HT-30 | 1 | A | 5 | Acceptance of the example list (B3) and of the typed roll with the list open (TRY-01) | No | Yes |
-| HT-31 | 2 | A | 6 | Acceptance of the **Roll** and **Clear** buttons (B2) and of the click on a log entry (B4, TRY-03) by touch | No | Yes |
-| HT-33 | 3 | B | 17 | The value `1.13.0` of `minAppVersion` (decision O6) | No | Yes |
+| HT-34 | 1 | A | 7 | The look of the native search box in the tray (B16), the example list on the new input element (B3), the fixed input row (B17) and the new calculation line (B18, B19) | No | Yes |
+| HT-35 | 2 | A | 6 | The tap on the circle with an X and the fixed input row by touch (B16, B17) | No | Yes |
 
-Carried tests, passed on 2026-12-17: HT-03 (priority A) gates TRY-02 on desktop. HT-22 (priority A) gates TRY-02 on the tablet.
+Carried tests, passed on 2026-12-17: HT-03 (priority A) gates TRY-02 on desktop. HT-22 (priority A) gates TRY-02 on the tablet. HT-30 and HT-31 (priority A) gated the tray features B1 to B5. The steps of HT-30 and HT-31 are replaced by HT-34 and HT-35, because the tray input is a different element now.
 
 A test gates a requirement when the maintainer does not accept the requirement until the test passes. A gate does not stop other work.
 
@@ -32,19 +33,17 @@ A test gates a requirement when the maintainer does not accept the requirement u
 
 No hand test blocks development. A test would block when a failure changes the design or the data model of the next development step. The next development step is M4 (the corpus, the recogniser and the real-vault dry run). M4 works on the recogniser and a script, not on the tray code. The build plan says that M4 follows M3 for the unit work. An open hand test does not stop it. This is INFERRED from the headings and the dependency line of `docs/product-build-plan.md`.
 
-Three tests block the release (M5). HT-30 and HT-31 cover the two features that a user meets first in the tray. A release with an example list that does not open, or with a **Roll** button that does nothing on the tablet, is not ready. HT-33 decides if the plugin loads in the lowest Obsidian version that the manifest allows. A failure there changes `manifest.json`, which the catalog reads.
+Two tests block the release (M5). The tray input is the control that a user meets first in the tray. A release in which the input has no usable clear button on the tablet, or in which the example list no longer opens, is not ready. The first run of the tray input on the real app is HT-34. The first run by touch is HT-35.
 
-One failure of HT-30 can change the design of a feature. If the native list does not open on focus, the user decides what follows. The requirements say not to build a custom list without asking. This failure blocks the example list. It does not block other work.
+One failure of HT-34 can change the design. If the native example list does not open on the search input, the user decides what follows. The requirements say not to build a custom list without asking. This failure blocks the example list. It does not block other work.
 
-One case can change the data model. If Obsidian Sync overwrites `data.json` in HT-22, the plugin stores the tray log in a way that does not work. HT-22 has passed. Tell the maintainer if a Sync overwrite shows in a later run.
+If the native circle with an X is too small for a tap (HT-35), the user decides between the native size and a custom button. The user principle is to prefer native features, so a custom button needs the user's word.
 
 The saved tray log has no shape version. Backlog item B15 holds the decision: no version now, and add one in the change that first alters the saved shape.
 
 ## Features that are not built
 
 Do not report this as a failure: the tray has no control that clears the tray log.
-
-The tray features B1 to B5 are built. They had unit tests only until HT-30, HT-31 and HT-33.
 
 ## What changed since the spike
 
@@ -54,13 +53,15 @@ The tray features B1 to B5 are built. They had unit tests only until HT-30, HT-3
 | Live Preview marks, clicks and command | No. Telemetry only was removed. | None |
 | Tables and stat blocks | No. | None |
 | Keyboard | The key logic did not change. The keydown listener uses the same code as the click listener. | None |
-| Tray fill and focus | The fill and focus code did not change. The input now sits in a row with two buttons and opens a native list on focus. | HT-30 step 11 and 12 (a note click fills the input and opens no list) |
-| Tray input | New. The **Roll** and **Clear** buttons, the example list and the clear after a typed roll. | HT-30, HT-31 |
-| Tray log entry | New. A click on an entry refills the input. The formula shows once. | HT-31 step 12 |
-| Obsidian version | New. The manifest names `1.13.0`. No older build was run. | HT-33 |
+| Tray fill and focus | The fill and focus code did not change. | HT-34 step 15 (a click on a log entry fills the input) |
+| Tray input | New and changed. The input is Obsidian's search box (B16). The circle with an X is inside the box. The **Roll** button is outside. The example list and the clear after a typed roll are as before. | HT-34, HT-35. Earlier: HT-30, HT-31 (passed). |
+| Tray layout | New. The input row stays at the top. Only the log scrolls (B17). | HT-34 steps 18 to 20, HT-35 steps 10 to 12 |
+| Calculation lines and rounding | New. A reduction line shows each reduced group (B18). A division rounds down (B19). | HT-34 steps 13 and 14. The unit tests in `test/core/evaluate.test.ts` cover the values. |
+| Tray log entry | New. A click on an entry refills the input. The formula shows once. | HT-34 step 15, HT-35 step 12 |
+| Obsidian version | New. The manifest names `1.16.0`. No older build was run. | None. The user retired HT-33. |
 | Tray log | New. The log is saved in `data.json` and restored at start. | HT-03, HT-22 |
 | Notices | The tablet now shows Obsidian's own pile (spike test T70). Desktop did not change. | None |
-| Touch on a tablet | The tap logic on a note formula did not change. The tray input and the log entry are new touch targets. | One tap in HT-22. HT-31 for the new targets. |
+| Touch on a tablet | The tap logic on a note formula did not change. The tray input and the log entry are new touch targets. | One tap in HT-22. HT-35 for the new targets. |
 | Settings | Two settings were removed. The setting **Notification duration** now saves with the tray log. | HT-03, HT-22 |
 | Restart | New. `data.json` holds the tray log. | HT-03, HT-22 |
 
@@ -70,9 +71,10 @@ The tray features B1 to B5 are built. They had unit tests only until HT-30, HT-3
 |---|---|---|
 | HT-03 | The typed roll, the tray log with its calculation lines, and the setting survive a desktop restart. A click rolls after the restart. TRY-02 is accepted on desktop. | A bug report. TRY-02 is not accepted. The tray input work can continue. |
 | HT-22 | The new build loads on the tablet. A tap rolls. The tray log with its calculation lines and the setting survive a tablet restart. TRY-02 is accepted on the tablet. | A bug report. TRY-02 is not accepted on the tablet. If Obsidian Sync overwrote `data.json`, tell the maintainer before the tray work starts. |
-| HT-30 | The native example list opens on focus and starts with the row `d20`. A mouse click chooses a row. **Clear** and **Roll** show and **Clear** works. A typed roll works with the list open. A note click leaves the list closed. B2 and B3 are accepted on desktop. | A bug report. If the list does not open on focus, the user decides what follows. If Enter does not roll, the key handling of the input changes. |
-| HT-31 | The list shows and a tap chooses a row on the tablet. **Roll** rolls and empties the input. **Clear** empties it and rolls nothing. A tap on a log entry puts its formula in the input and rolls nothing. B2, B3 and B4 are accepted on the tablet. | A bug report with the step and the number of taps. A hidden list or a small button gives a design question for the user. |
-| HT-33 | The plugin loads in Obsidian 1.13.0 and the main paths work. `minAppVersion` stays `1.13.0`. | The maintainer raises `minAppVersion` to the lowest version that works (decision O6) and repeats the test. |
+| HT-30 (passed) | The native example list opens on focus and starts with the row `d20`. A mouse click chooses a row. A typed roll works with the list open. A note click leaves the list closed. B2 and B3 are accepted on desktop. | Not applicable. The test passed. |
+| HT-31 (passed) | The list shows and a tap chooses a row on the tablet. **Roll** rolls and empties the input. A tap on a log entry puts its formula in the input and rolls nothing. B2, B3 and B4 are accepted on the tablet. | Not applicable. The test passed. |
+| HT-34 | The tray input looks like the Search pane input. The circle with an X sits inside the box and shows only while the input holds text, also after a click on a log entry. **Roll** sits outside. The example list still opens on the new input element. The input row stays in view while the log scrolls. The new calculation line `N/2` shows and the result is N divided by 2, rounded down. B16 to B19 are accepted on desktop. | A bug report with the step. A circle outside the box or of another look gives a style question. A list that does not open gives a design question for the user. |
+| HT-35 | One tap on the circle with an X clears the input on the tablet. The input row stays in view while the log scrolls by touch. A tap on a log entry shows its formula in the input. B16 and B17 are accepted on the tablet. | A bug report with the step and the number of taps. A circle that needs many taps gives a design question for the user. |
 
 ## Trace table
 
@@ -81,21 +83,19 @@ The tray features B1 to B5 are built. They had unit tests only until HT-30, HT-3
 | PE-02 | HT-03 | Does a click roll after a restart? |
 | RES-01 | HT-22, HT-30 | Does one tap roll once and show a notice? Does a note click leave the example list closed? |
 | RES-03 | HT-03, HT-22 | Does the notice show the total? |
+| RES-04 | HT-34 | Does the log show the reduced group, then the result? |
+| REC-08 | HT-34 | Does a division round down in the real tray? |
 | RES-07 | HT-03, HT-22 | Does the setting **Notification duration** survive a restart? |
 | INT-01 | HT-22 | Does one tap roll once? |
-| TRY-01 | HT-03, HT-30, HT-31 | Does the tray roll a typed formula? Does the example list open on focus? Do an example, **Roll** and **Clear** work by touch? |
+| TRY-01 | HT-03, HT-30, HT-31, HT-34, HT-35 | Does the tray roll a typed formula? Does the example list open on focus? Does the circle with an X sit inside the box and clear it? Does the input row stay in view? |
 | TRY-02 | HT-03, HT-22 | Does the tray log, with its calculation lines, survive a restart? |
-| TRY-03 | HT-31 | Does a tap on a log entry put its formula in the input? |
+| TRY-03 | HT-31, HT-34, HT-35 | Does a click or tap on a log entry put its formula in the input, where you can see it? |
 | TRY-04 | HT-30 | Does a note click put a partial formula in the input without focus? |
-| ENV-02 | HT-22, HT-31, HT-33 | Does the build load and work by touch on a tablet? Does it load in the lowest Obsidian version? |
-
-## Why HT-33 moves app files
-
-This is INFERRED and not observed. A newer file `obsidian-*.asar` in the folder `%APPDATA%\obsidian` can stay after an installer of an older version, and Obsidian can load that file. Then the version in step 26 of HT-33 does not show `1.13.0`. Steps 18 to 21 of HT-33 move such files to a scratch folder, so that nothing is deleted.
+| ENV-02 | HT-22, HT-31, HT-35 | Does the build work by touch on a tablet? |
 
 ## Retired tests
 
-A retired test keeps its ID. An ID is never reused. The steps of a retired test are not in the how-to guide. To bring a test back, read its steps with `git show 6239936:docs/spike-testing.md`. That commit holds the steps of HT-02 to HT-04, HT-06 to HT-09, HT-11 to HT-16, HT-19 to HT-25 and the older form of HT-22. HT-01, HT-05, HT-10, HT-17 and HT-18 have no steps in that commit, because they were folded or retired before it.
+A retired test keeps its ID. An ID is never reused. The steps of a retired test are not in the how-to guide. To bring a test back, read its steps with `git show 6239936:docs/spike-testing.md`. That commit holds the steps of HT-02 to HT-04, HT-06 to HT-09, HT-11 to HT-16, HT-19 to HT-25 and the older form of HT-22. HT-01, HT-05, HT-10, HT-17 and HT-18 have no steps in that commit, because they were folded or retired before it. The steps of HT-30, HT-31 and HT-33 are in `git show 988f75e:docs/how-to/run-manual-tests.md`.
 
 The cut of 2026-12-17 keeps only the tests that check changed code or a risk of data loss. The evidence is the diff `git diff spike-final..HEAD` of `src/`, `styles.css` and `manifest.json`.
 
@@ -124,7 +124,15 @@ The cut of 2026-12-17 keeps only the tests that check changed code or a risk of 
 | HT-23 | Tap a formula on a phone. Priority C. The user rarely uses a phone. The code is the same as on the tablet. | None |
 | HT-24 | Roll with the keyboard in a note with no properties. Priority C. The key logic did not change. | None |
 | HT-25 | Open and scroll the largest note of your vault. Priority C. It had no pass or fail. | None |
-| HT-32 | Tap a tray log entry and swipe on the log, on the tablet. Retired 2026-12-17 before any run, on review. The tap repeats the unit test of the click. A swipe makes no click event in a browser, so the swipe step could not differ from the unit test. | HT-31 step 12 |
+| HT-32 | Tap a tray log entry and swipe on the log, on the tablet. Retired 2026-12-17 before any run, on review. The tap repeats the unit test of the click. A swipe makes no click event in a browser, so the swipe step could not differ from the unit test. | HT-35 step 12 |
+| HT-33 | Load the plugin in Obsidian 1.13.0. Retired 2026-12-17 before any run. The user will not run it and chose `1.16.0` as `minAppVersion` (decision O6). The risk stays: no build older than 1.16.0 was tested, and the manifest forbids it. | None |
+
+Passed tests whose steps were replaced:
+
+| Test | Reason |
+|---|---|
+| HT-30 | Passed 2026-12-17. The tray input is a different element now (B16), so HT-34 repeats its checks that the new element can break: the example list, the typed roll and the clear. |
+| HT-31 | Passed 2026-12-17. HT-35 repeats the touch checks that the new element can break. |
 
 Steps that were cut inside HT-22:
 
@@ -134,22 +142,18 @@ Steps that were cut inside HT-22:
 | Type `2d20kh1`, look at the struck die | Same reason. |
 | Type `1d1+3` and compare the entries before and after the restart | The tapped `1d20+9` entry is the restart marker. HT-03 keeps the typed roll on desktop. |
 
-The tray work (backlog items B1 to B5) changed `src/ui/tray-view.ts` and `src/ui/tray-render.ts`. HT-30 and HT-31 cover those changes. HT-09 stays retired. Steps 11 and 12 of HT-30 check the one part of it that the new tray code can break: a note click fills the input and does not focus it. The cut steps of HT-22 that draw a dice line stay out. `renderTraceLine` changed only in its click handler, and the unit tests in `test/ui/tray-render.test.ts` cover the handler.
+## Why HT-34 and HT-35 exist
 
-## Why HT-30, HT-31 and HT-33 exist
-
-The unit tests of the tray features use a mock of Obsidian. The mock class `AbstractInputSuggest` in `test/mocks/obsidian.ts` records that an instance is attached to the input. It does not open a list, handle Enter or react to a touch. The unit tests in `test/ui/tray-view.test.ts` and `test/ui/examples.test.ts` cover the logic: the examples, the filter, the buttons, the clear after a roll and the log click. They cannot show how the real app behaves. A hand test stays only for a question that the mock cannot answer.
+The unit tests of the tray use a mock of Obsidian. The mock class `SearchComponent` in `test/mocks/obsidian.ts` builds the same elements that Obsidian builds: a container, an input and a clear button. It draws nothing and it has no layout. The mock class `AbstractInputSuggest` records that an instance is attached to the input and opens no list. The unit tests in `test/ui/tray-view.test.ts` cover the structure: the clear button is inside the input container, **Roll** is outside it, and the input row is outside the element that holds the log. They cannot show how the real app draws it. A hand test stays only for a question that the mock cannot answer.
 
 | Question | Why a unit test cannot answer it | Test |
 |---|---|---|
-| Does the native list open on focus of an empty input? | The mock opens nothing. The code comment and the requirements label this UNVERIFIED. | HT-30 step 3 |
-| Does the list stay closed on a note click? | Only a real focus event opens the native list. The unit test checks that the input has no focus. | HT-30 steps 11 and 12 |
-| Does Enter roll the typed formula while the native list is open? | The real list can take the Enter key for the selected row. The mock has no key handling. This is INFERRED from how a native suggest list behaves and is not observed. | HT-30 step 9 |
-| Do **Clear** and **Roll** show and hide with the real style? | The style `.clickable-icon[hidden]` needs a real browser engine. The unit tests read the `hidden` attribute only. | HT-30 steps 6 and 7 |
-| Does a tap choose a row of the native list on a tablet? | A touch can end the focus of the input before the tap reaches the row. This is INFERRED and not observed. | HT-31 steps 4 and 9 |
-| Can you hit each button by touch? | The size depends on the real style and screen. The requirements label it UNVERIFIED. | HT-31 steps 5 and 13 |
-| Does a tap on a log entry refill the input on a tablet? | The unit test sends one click. The tap is the same event, so the risk is low. The tablet is already set up for the other steps, so the check costs one step in HT-31. | HT-31 step 12 |
-| Does the plugin load in Obsidian 1.13.0? | The type definitions are 1.16.0. No test runs an older Obsidian. | HT-33 |
+| Does Obsidian's style draw the clear button as a circle with an X inside the input box, like the Search pane? | The style needs a real browser engine and the real style sheet. The unit tests read the structure only. The style rules were read in a copy of `app.css`. Nobody has seen the result in the tray. | HT-34 steps 3 to 7 |
+| Does the circle with an X show and hide with the text, also when code sets the text (a click on a log entry, a roll)? | Obsidian's style hides the clear button while the placeholder shows (`:placeholder-shown`). happy-dom does not apply the style. This is INFERRED from the style rules. | HT-34 steps 12, 15 and 16 |
+| Does the native example list still open on focus of a search input? | The mock opens nothing. HT-30 passed on a text input. The input element is another one now. | HT-34 step 4, HT-35 step 2 |
+| Does the input row stay in view while the log scrolls, in the real view? | The scroll needs layout and the real height of the view. The unit tests check only that the input row is outside the log element. | HT-34 steps 18 to 20, HT-35 steps 10 to 12 |
+| Can you hit the circle with an X by touch? | The native width is 28 pixels. The size on a tablet is UNVERIFIED. | HT-35 step 4 |
+| Does the tray draw the reduction line and the rounded-down result? | The unit tests in `test/core/evaluate.test.ts` cover the values. The tray draws the lines as it did before. Two steps show that the tray shows them. The risk is low. | HT-34 steps 13 and 14 |
 
 ## Rank of the new tests
 
@@ -157,32 +161,31 @@ The rank follows the method: the cost of a failure, times its likelihood, times 
 
 | Rank | Test | Cost if wrong | Likelihood | Questions | Minutes | Reason |
 |---|---|---|---|---|---|---|
-| 1 | HT-30 | High | Medium | 4 | 5 | The example list is the visible new feature, and its core behaviour is UNVERIFIED in the code comments. Four questions in 5 minutes. |
-| 2 | HT-31 | Medium to high | Medium | 4 | 6 | The tablet is a first-class target (ENV-02). Touch on a native list is not observed. The tap on a log entry is one added step. |
-| 3 | HT-33 | High | Low | 1 | 17 | A failure changes the manifest. The 17 minutes include the download, the install of an older Obsidian and the move of newer app files. |
+| 1 | HT-34 | Medium to high | Medium | 5 | 7 | The tray input is a different element, drawn by Obsidian's style, and nobody has seen it in the tray. Five questions in 7 minutes. The list and the typed roll passed on the old input, so the likelihood of a fault there is lower. |
+| 2 | HT-35 | Medium to high | Medium | 3 | 6 | The tablet is a first-class target (ENV-02). The native circle is 28 pixels wide. The scroll by touch next to the on-screen keyboard is not observed. |
 
-HT-33 has the lowest rank for each minute. It stays because the user asked for it and decision O6 requires it. Do it last, because it replaces your installed Obsidian.
+Both tests run in a different sitting, so the rank sets only which fault you learn about first. Run HT-34 first. A fault there can change what HT-35 checks.
 
 Why no test blocks development: see Blocking above.
 
 ## Checklist walk of the new tests
 
-The author walked each new test against the ten items of the method (step G) on 2026-12-17. A walk by the author is not a fresh-eyes review. Nobody ran the tests in Obsidian, so the dry run is not done. The result of the walk is below. A cell with "Pass" means that the author found no fault. A cell with a fault names it and the fix.
+The author walked each new test against the ten items of the method (step G) on 2026-12-17. A walk by the author is not a fresh-eyes review. Nobody ran the tests in Obsidian, so the dry run is not done. A cell with "Pass" means that the author found no fault. A cell with a fault names it and the fix.
 
-| Item | HT-30 | HT-31 | HT-33 |
-|---|---|---|---|
-| Ambiguous step | Pass. Step 11 names the sentence that holds `DC 8`, because Section 6 has three of them. | Fault, fixed in text (fresh-eyes review): the wait for the notice came after a step that expects no notice, and **Clear** puts the focus in the input, so the list or the keyboard can cover the log. Step 6 now waits for the notice of step 5. Steps 10 and 11 close the list and the keyboard. **Clear** is now step 13, after the log tap in step 12. Step 10 held two instructions and is now two steps (second review). The buttons have icons only, so the steps name the icon. | Pass. Steps 11 to 14 name the page and the release. Each step holds one instruction. |
-| Refers to something that does not exist | Fault, fixed in text: the names **Roll** and **Clear** show only as a tooltip. The test says so and marks it UNVERIFIED. | Fault, fixed in text: the test names the icons. | Open: the release page, the release `v1.13.0`, **Automatic updates**, the line of the version and the folder `%APPDATA%\obsidian` are UNVERIFIED. The test says so and tells the tester to write down the names. |
-| Out of order | Pass. The order follows the path: open, type, choose, look, clear, roll, click a note. | Pass. The log entry exists after the roll in step 5. | Pass. The vault is made before the install. The files move after the installer and before the first start. |
-| Duplicate of another test or of a unit test | Pass. Steps 4, 6, 7 and 9 repeat no unit test, because the mock has no list and no style. | Partial. Step 11 repeats the unit test of the click. It costs one step, because the tablet is set up. The standalone test HT-32 was retired for this reason. | Pass. |
-| Leaves state behind | Pass. Cleanup clears the input. | Pass. Cleanup clears the input and closes the drawer. One more log entry stays. HT-03 and HT-22 use a sentinel entry, so it does no harm. | Open. The Obsidian version and the folder `%APPDATA%\obsidian` change. Cleanup moves the files back and installs the usual version again. |
-| Unobservable expected result | Pass. Every result is on the screen. Step 12 reads the caret. | Pass. | Pass. |
-| Missing precondition | Pass. | Fault, fixed: no hardware keyboard. | Fault, fixed: a vault with no Sync, so that the old Obsidian does not touch the Sync vault. Fault, fixed in text: a newer app file can stay in `%APPDATA%\obsidian`. Steps 18 to 21 move it. This is UNVERIFIED. |
-| Adds no information | Pass. Steps 3, 9 and 11 can each fail. | Pass. A tap is not a click on a mouse, so steps 4, 5, 12 and 13 can fail. | Pass. |
-| Expected result cannot occur | Fault, fixed in text (second review): the steps counted 7 rows, and a count depends on the window size and the on-screen keyboard. Step 3 now expects the first row `d20` and, after a scroll, the last row `1d20>=15` (`src/ui/examples.ts`). A change to the list breaks this. | Same as HT-30. Pass for step 12: the top entry has the formula `2d6+3` after step 5. | Open. Step 26 expects `1.13.0`. Steps 18 to 21 remove the main cause, an app file of a newer version. The cause is INFERRED. If the step still fails, the result is blocked and the tester writes down the version. |
-| Console command or snippet not verified | Pass. No command. | Pass. | Pass. The `git` and `Get-FileHash` commands are in the install and skip steps, which the earlier runs used. The file names in `%APPDATA%\obsidian` are not verified on a clean machine. The tester writes them down in step 21. |
+| Item | HT-34 | HT-35 |
+|---|---|---|
+| Ambiguous step | Pass. Step 13 names the third line under the header and gives its shape. Steps 1 to 3 give a fallback for the Search pane. | Pass. Step 12 names an entry far down the log, and the expected result is the formula `2d6+3`. The input was empty before, so the result can differ. |
+| Refers to something that does not exist | Open: the hotkey Ctrl+Shift+F and the left ribbon of the Search pane are UNVERIFIED. The test says so and gives a fallback. | Open: the hide key of the on-screen keyboard is UNVERIFIED. The test says so. |
+| Out of order | Pass. The look checks come first, then the window gets smaller, then the roll and the scroll. | Pass. The log has entries after step 8. |
+| Duplicate of another test or of a unit test | Pass. The unit tests check the structure. The test checks the look and the scroll. Steps 13 and 14 repeat the values of the unit tests on purpose: they show that the tray draws the lines. | Pass. |
+| Leaves state behind | Pass. Cleanup restores the window and closes the Search pane. The log keeps new entries, as in any run. | Pass. Cleanup clears the input and closes the drawer. The log keeps new entries. |
+| Unobservable expected result | Open: "the two circles look the same" is a judgement by eye. The test puts the two circles in view in turn, and the tester records what differs. | Pass. |
+| Missing precondition | Pass. The log can hold older entries. The steps work with any log. | Pass. Same. No hardware keyboard. |
+| Adds no information | Pass. Each of steps 3 to 7, 12, 15 and 18 to 20 can fail. | Pass. Steps 4 and 10 to 12 can fail. |
+| Expected result cannot occur | Pass. The formula `(8d8 + 16) / 2` always has 8 dice, so the first line lists dice and the third line has the shape `N/2` with N from 24 to 80. The result is N divided by 2, rounded down, so 12 to 40. | Pass. `2d6+3` gives 5 to 15. |
+| Console command or snippet not verified | Pass. No command. | Pass. |
 
-Open items: the UNVERIFIED names in HT-30 and HT-33, the first and last rows in HT-30 and HT-31, and the app file move in HT-33. A fresh-eyes review and a first run close them.
+Open items: the UNVERIFIED hotkey and ribbon of the Search pane in HT-34, the hide key in HT-35, and the judgement of the two circles. A fresh-eyes review and a first run close them.
 
 ## Not tested by hand
 
@@ -197,12 +200,13 @@ Open items: the UNVERIFIED names in HT-30 and HT-33, the first and last rows in 
 | Obsidian Sync copies `data.json` between devices | UNVERIFIED and out of scope. After a sync the desktop entries showed on the tablet (user report). Two-way edits are not tested. |
 | A screen reader says the notice text | No screen reader is available. This stays open. |
 | Two builds with the same version number look the same | Residual risk. The install step that deletes the old folder lowers it. The hash check shows only that two files are equal. |
-| The minimum Obsidian version on the tablet | HT-33 runs on desktop only. No older build of the tablet app is available. The mobile app version that matches 1.13.0 is UNVERIFIED. Residual risk. |
-| The **Roll** and **Clear** buttons and the click on a log entry with a mouse on desktop | The code and the style are the same as on the tablet. HT-30 clicks **Clear** and the example list. HT-31 runs the **Roll** button and the log click. The mouse path is the lowest risk. This is INFERRED. |
-| The look of the example list on a narrow desktop sidebar | A judgement by eye with no pass or fail. HT-30 step 3 checks only the rows. |
-| The tap on a calculation line that expands, inside a log entry | The unit test `a click on the expandable dice line expands it and does not refill` covers it in `test/ui/tray-view.test.ts`. A touch makes the same click event. This is INFERRED. |
+| The plugin in an Obsidian version older than 1.16.0 | The user retired HT-33 and set `minAppVersion` to `1.16.0`. No older build was run, on desktop or on the tablet. Residual risk that the user accepted. |
+| The keyboard path of the circle with an X (Tab, then Enter or Space) | The unit test `Enter or Space on Clear does the same as a click` covers the key logic. Whether Tab reaches the native `div` in the real app is INFERRED from `tabindex="0"`. No hand test. |
 | The keyboard path on a log entry (Tab, then Enter on the entry header) | The unit test `Enter on the entry head fills the input` covers the key logic. The Tab limit of backlog item B14 concerns formulas in a note with properties. Whether it reaches the tray is INFERRED to be no. No hand test. |
-| The text that **Roll** and **Clear** show as a tooltip on desktop | UNVERIFIED. HT-30 notes it. A wrong name changes no behaviour. |
+| The look of the example list on a narrow desktop sidebar | A judgement by eye with no pass or fail. |
+| The tap on a calculation line that expands, inside a log entry | The unit test `a click on the expandable dice line expands it and does not refill` covers it in `test/ui/tray-view.test.ts`. A touch makes the same click event. This is INFERRED. |
+| The values of a division in the tray, other than the one case in HT-34 | The unit tests in `test/core/evaluate.test.ts` cover 7/2, 5/2, -7/2, 0.3/0.1 and a comparison. A hand test adds no information. |
+| The text that **Roll** shows as a tooltip on desktop | UNVERIFIED. A wrong name changes no behaviour. |
 
 ## Evidence of earlier runs
 
@@ -210,10 +214,11 @@ Open items: the UNVERIFIED names in HT-30 and HT-33, the first and last rows in 
 |---|---|---|---|
 | Pilot HT-01 to HT-05 | Not recorded | `0.1.0`, HEAD `03d127e` plus uncommitted changes. What the user installed is not confirmed. | HT-01, HT-03, HT-04 passed. HT-02 failed, then passed after a reload (cause: B13). |
 | Click guide | 2026-12-17 | Desktop, source equal to commit `520824d` or later. The Obsidian version was not recorded. | All steps passed except step 12 (Tab, backlog item B14). The guide has no per-step ledger. |
+| HT-30, HT-31 | 2026-12-17 | Desktop and tablet, source equal to commit `e239cc6` or later. The Obsidian version was not recorded. | Passed (reported by the user). |
 
 ## How the protocol was cut
 
-The protocol had 20 active tests and 81 minutes before the cut. The cut left 2 active tests and about 20 to 25 minutes. The tray feature tests of 2026-12-17 added 3 tests and about 28 minutes, and HT-03 and HT-22 stay passed. These rules shaped the result.
+The protocol had 20 active tests and 81 minutes before the cut. The cut left 2 active tests and about 20 to 25 minutes. The tray feature tests of 2026-12-17 added 3 tests, and then the tray follow-ups of the same day replaced them with 2 tests and about 13 minutes. HT-03, HT-22, HT-30 and HT-31 stay passed. These rules shaped the result.
 
 1. A sentinel entry marks the top of the tray log before the first roll. The tray log persists, so its length never says how many rolls you made.
 2. A failure of one test does not stop the other tests. A dead click cannot corrupt the data-loss checks.

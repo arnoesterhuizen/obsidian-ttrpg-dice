@@ -4,6 +4,13 @@ This record is history for the person who maintains [Run the manual tests](../ho
 
 The file was `docs/spike-testing-revisions.md` before 2026-12-17. The entries below name steps and tests as they were when each change was made.
 
+## Tray follow-up tests (2026-12-17, later)
+
+1. HT-30 and HT-31 passed. HT-33 was retired before any run, because the user chose `1.16.0` as `minAppVersion`. The steps of the three tests are in `git show 988f75e:docs/how-to/run-manual-tests.md`.
+2. The tray input became Obsidian's search box, and the input row became fixed (backlog items B16 and B17). The log shows reduction lines and a division rounds down (B18, B19). The new input element makes the steps of HT-30 and HT-31 stale: they name an x icon outside the box.
+3. Two new tests replace them: HT-34 (desktop, 7 minutes) and HT-35 (tablet, 6 minutes). Each answers a question that the unit tests and the mock cannot answer: the look of the native circle with an X, the scroll of the log, and the tap on a 28 pixel target. Both block the release. Neither blocks development.
+4. The guide has 2 sittings and about 25 minutes. The author walked the new tests against the checklist. A fresh-eyes review and a first run are still to do.
+
 ## Tray feature tests (2026-12-17)
 
 1. The tray features B1 to B5 are built (commits `aa4a0ef` and `e239cc6`). Three hand tests are new: HT-30 (example list, desktop), HT-31 (tray input by touch, tablet) and HT-33 (Obsidian 1.13.0, desktop). Each answers a question that the mock of Obsidian cannot answer. HT-32 (tap on a log entry, tablet) was planned and retired on review before any run. Its tap is step 11 of HT-31.
