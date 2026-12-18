@@ -22,6 +22,7 @@ Obsidian community plugin (id `ttrpg-dice`, name "TTRPG Dice"). TypeScript, npm,
 
 ## Plugin conventions
 
+- Native first: use Obsidian's native features first. The user's own requirements apply only where no native feature exists. Before you build custom UI, check the Obsidian API. If a requirement needs a native feature replaced, stop and ask. Read the full rule in `C:\Users\arnoe\.kiro\skills\obsidian-plugin.md` (section "Native-first principle") before any UI or behaviour change.
 - Keep `src/main.ts` minimal: lifecycle only. Put logic in modules under `src/`.
 - Register listeners and intervals with `this.register*` helpers so unload is clean.
 - Mobile compatible: no Node or Electron APIs, `isDesktopOnly` is `false`.
