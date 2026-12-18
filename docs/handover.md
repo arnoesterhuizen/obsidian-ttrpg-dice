@@ -78,3 +78,7 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
 - Do not edit `docs/how-to/run-manual-tests.md` while the user tests from it. Its reasons and the retired tests are in `docs/reference/test-coverage.md`.
 - Do not register a listener or put an element on `activeDocument` in `onload`. The user may turn the plugin on from **Settings**, which is a separate window (B13).
 - A guard test that models Obsidian can pass while the real app fails (the tally did). Check a test aid on the device before you depend on it.
+
+## Status on 2026-12-17, end of the tray work
+
+Items 9 to 12 above are merged into `main` (head `0097b42` or later). Their "not merged" notes are history. The user ran HT-34 (desktop, all 43 steps) and HT-35 (tablet). Both passed. The results ledger in `docs/how-to/run-manual-tests.md` has the rows. No hand test is open. The next work is M4 (the corpus, the recogniser and the real-vault dry run), then the first release (`docs/how-to/publish-first-release.md`). Confirm with the user before the first push.
