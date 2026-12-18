@@ -2926,6 +2926,178 @@
 				"5d1"
 			],
 			"note": "A ^NdN block reference inside a wikilink target looks like a die."
+		},
+		{
+			"id": "c119",
+			"source": "item/Spell Scroll - Level 3.md:32",
+			"scope": "line",
+			"text": "If the spell requires a saving throw or an attack roll, the spell save DC is 15, and the attack bonus is +7.",
+			"expectedSpans": [
+				"+7"
+			],
+			"kind": "roll",
+			"spanKinds": [
+				"roll"
+			],
+			"expectedTray": "1d20+7",
+			"expectedTrays": [
+				"1d20+7"
+			],
+			"requirement": "REC-13",
+			"relatedRequirements": [
+				"REC-02"
+			],
+			"category": "attack-bonus-phrase",
+			"mustNotClick": [],
+			"note": "Decided 2026-12-18 (B23). The phrase attack bonus is plus a signed number rolls 1d20+N. The words stay outside the clickable text. The same line holds 'the spell save DC is 15', which is not the shape DC N and stays plain."
+		},
+		{
+			"id": "c120",
+			"source": "item/Enspelled Staff - Cantrip.md:43",
+			"scope": "line",
+			"text": "The spell's saving throw DC is 13, and its attack bonus is +5.",
+			"expectedSpans": [
+				"+5"
+			],
+			"kind": "roll",
+			"spanKinds": [
+				"roll"
+			],
+			"expectedTray": "1d20+5",
+			"expectedTrays": [
+				"1d20+5"
+			],
+			"requirement": "REC-13",
+			"relatedRequirements": [
+				"REC-02"
+			],
+			"category": "attack-bonus-phrase",
+			"mustNotClick": [],
+			"note": "Decided 2026-12-18 (B23). The line also holds 'saving throw DC is 13', which is not the shape DC N."
+		},
+		{
+			"id": "c121",
+			"source": "item/Quaals Feather Token Whip.md:30",
+			"scope": "excerpt",
+			"text": "with an attack bonus of +9. On a hit, the target takes 1d6 + 5 Force damage.",
+			"expectedSpans": [
+				"+9",
+				"1d6 + 5"
+			],
+			"kind": "roll",
+			"spanKinds": [
+				"roll",
+				"roll"
+			],
+			"expectedTray": "1d20+9",
+			"expectedTrays": [
+				"1d20+9",
+				"1d6 + 5"
+			],
+			"requirement": "REC-13",
+			"relatedRequirements": [
+				"REC-02",
+				"REC-10"
+			],
+			"category": "attack-bonus-phrase",
+			"mustNotClick": [],
+			"note": "Decided 2026-12-18 (B23). The phrase attack bonus of plus a signed number rolls 1d20+N. The damage formula in the next sentence is a plain formula (no word operand, so it rolls at once)."
+		},
+		{
+			"id": "c122",
+			"source": "book/Out of the Abyss/Chapter 15 - The City of Spiders.md:320",
+			"scope": "line",
+			"text": "This homeless [[creature/Drow Commoner|drow commoner]] tries to pick the pockets of a random party member. The drow has a [[skill/Sleight of Hand|Sleight of Hand]] skill modifier of +2.",
+			"expectedSpans": [
+				"+2"
+			],
+			"kind": "roll",
+			"spanKinds": [
+				"roll"
+			],
+			"expectedTray": "1d20+2",
+			"expectedTrays": [
+				"1d20+2"
+			],
+			"requirement": "REC-13",
+			"relatedRequirements": [
+				"REC-02"
+			],
+			"category": "attack-bonus-phrase",
+			"mustNotClick": [],
+			"note": "Decided 2026-12-18 (B23). The phrase modifier of plus a signed number rolls 1d20+N. Any word may sit before the phrase."
+		},
+		{
+			"id": "c123",
+			"source": "book/Dungeon Masters Guide - 2024/Chapter 3 - DMs Toolbox.md:1188",
+			"scope": "excerpt",
+			"text": "The zombies' Dexterity saving throw modifier is −2, and the Wizard's spell save DC is 16, so the roll",
+			"expectedSpans": [
+				"−2"
+			],
+			"kind": "roll",
+			"spanKinds": [
+				"roll"
+			],
+			"expectedTray": "1d20-2",
+			"expectedTrays": [
+				"1d20-2"
+			],
+			"requirement": "REC-13",
+			"relatedRequirements": [
+				"REC-02",
+				"REC-08"
+			],
+			"category": "attack-bonus-phrase",
+			"mustNotClick": [],
+			"note": "Decided 2026-12-18 (B23). The phrase modifier is plus a signed number with a look-alike minus (U+2212) rolls 1d20-2. The tray holds an ASCII sign (REC-08)."
+		},
+		{
+			"id": "c124",
+			"source": "item/Gem Card.md:17",
+			"scope": "excerpt",
+			"text": "(spell attack bonus +9, save DC 17)",
+			"expectedSpans": [
+				"DC 17"
+			],
+			"kind": "roll",
+			"spanKinds": [
+				"roll"
+			],
+			"expectedTray": "1d20>=17",
+			"expectedTrays": [
+				"1d20>=17"
+			],
+			"requirement": "REC-13",
+			"relatedRequirements": [
+				"REC-02",
+				"REC-09"
+			],
+			"category": "attack-bonus-phrase-left-out",
+			"mustNotClick": [
+				"+9"
+			],
+			"note": "Left out on purpose (2026-12-18, B23): attack bonus +9 with no is or of is not one of the four phrases. The user named only the is and of phrases (5 uses in the vault)."
+		},
+		{
+			"id": "c125",
+			"source": "book/Rise of Tiamat/Chapter 10 - The Sea of Moving Ice.md:282",
+			"scope": "excerpt",
+			"text": "The kobolds' Wisdom modifier is–2, but they have advantage on this check",
+			"expectedSpans": [],
+			"kind": "no-roll",
+			"spanKinds": [],
+			"expectedTray": null,
+			"expectedTrays": [],
+			"requirement": "REC-13",
+			"relatedRequirements": [
+				"REC-08"
+			],
+			"category": "attack-bonus-phrase-left-out",
+			"mustNotClick": [
+				"–2"
+			],
+			"note": "Left out on purpose (2026-12-18, B23): the en dash sits directly after the word is, with no space. A sign directly after a letter is not read as a sign (REC-08). 1 use in the vault."
 		}
 	]
 }

@@ -1,7 +1,7 @@
 // Cue rules: spans whose meaning comes from the printed words around a number.
 //
 // Requirement IDs: REC-02 (attack, ability, skill, initiative and Save/Mod
-// bonuses), REC-04 (recharge), REC-05 (percent chance, cumulative partial
+// bonuses), REC-13 (`attack bonus is +N`, `modifier of +N`), REC-04 (recharge), REC-05 (percent chance, cumulative partial
 // fill), REC-09 (DC check, `DC N plus` partial fill), REC-12 (`+N bonus` and
 // `-N penalty` partial fill), REC-08 (sign look-alikes), PE-07 (words and number shapes
 // only, emphasis characters `*` and `_` ignored between a cue and its number),
@@ -19,7 +19,8 @@
 //   3. DC and DC plus                               (REC-09)
 //   4. `+N bonus`, `-N penalty` partial fill and
 //      `+N to hit`                                  (REC-12, REC-02)
-//   5. Attack:, ability or skill name, `N (+N)`,
+//   5. Attack:, `attack bonus is +N` and `modifier of +N`
+//      (REC-13), ability or skill name, `N (+N)`,
 //      Save and Mod rows                            (REC-02)
 //   6. formula runs                                 (REC-01, REC-03, REC-10)
 //
@@ -235,6 +236,24 @@ function attackRule(text: string): Candidate[] {
 	return out;
 }
 
+/**
+ * REC-13: `attack bonus is +N`, `attack bonus of +N`, `modifier is +N` and
+ * `modifier of +N`. Only the signed number is clickable. Emphasis characters
+ * between the words and the number are ignored (PE-07).
+ */
+function bonusPhraseRule(text: string): Candidate[] {
+	const out: Candidate[] = [];
+	const re = new RegExp(`\\b(?:attack[*_]*\\s+bonus|modifier)[*_]*\\s+(?:is|of)[*_]*\\s+[*_]*(${SIGN})(\\d+)`, "gi");
+	for (const m of matches(re, text)) {
+		const length = (m[1]?.length ?? 0) + (m[2]?.length ?? 0);
+		const end = m.index + m[0].length;
+		const start = end - length;
+		if (!isSignedNumber(text, start, end)) continue;
+		out.push(make("bonus-phrase", 5, "roll", { start, end }, { start: m.index, end }, bonusTray(m[1] ?? "+", m[2] ?? "")));
+	}
+	return out;
+}
+
 function abilitySkillRule(text: string): Candidate[] {
 	const out: Candidate[] = [];
 	const names = [...ABILITIES, ...SKILLS].join("|");
@@ -290,6 +309,7 @@ const RULES: Rule[] = [
 	dcRule,
 	bonusRules,
 	attackRule,
+	bonusPhraseRule,
 	abilitySkillRule,
 	initiativeShapeRule,
 	saveModRowRule,

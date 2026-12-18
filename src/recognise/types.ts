@@ -31,7 +31,8 @@ export type RuleId =
 	| "dc"
 	| "dc-plus"
 	| "bonus"
-	| "penalty";
+	| "penalty"
+	| "bonus-phrase";
 
 export interface Span {
 	/** The clickable range, offsets into the text given to `recognise`. */

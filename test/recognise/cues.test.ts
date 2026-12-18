@@ -242,6 +242,35 @@ describe("REC-12 +N bonus", () => {
 	});
 });
 
+describe("REC-13 attack bonus is +N and modifier of +N", () => {
+	it("the signed number after the four phrases rolls 1d20+N (real vault lines)", () => {
+		expect(read("the spell save DC is 15, and the attack bonus is +7.")).toEqual([roll("+7", "1d20+7")]);
+		expect(read("The spell's saving throw DC is 13, and its attack bonus is +5.")).toEqual([roll("+5", "1d20+5")]);
+		expect(read("with an attack bonus of +9. On a hit")).toEqual([roll("+9", "1d20+9")]);
+		expect(read("a [[skill/Sleight of Hand|Sleight of Hand]] skill modifier of +2.")).toEqual([roll("+2", "1d20+2")]);
+		expect(read("saving throw modifier is \u22122, and the Wizard's")).toEqual([roll("\u22122", "1d20-2")]);
+	});
+
+	it("matches case-insensitively, with emphasis between the words and the number (PE-07)", () => {
+		expect(read("Attack Bonus Is +4")).toEqual([roll("+4", "1d20+4")]);
+		expect(read("its **attack bonus is** +4")).toEqual([roll("+4", "1d20+4")]);
+		expect(read("a modifier of **+3**")).toEqual([roll("+3", "1d20+3")]);
+	});
+
+	it("stays plain when the exact phrase is missing", () => {
+		expect(read("spell attack bonus +9")).toEqual([]);
+		expect(read("The kobolds' Wisdom modifier is\u20132, but")).toEqual([]);
+		expect(read("add your Wisdom modifier + 2 for proficiency")).toEqual([]);
+		expect(read("a maximum bonus of +10")).toEqual([]);
+		expect(read("a saving throw bonus is +3")).toEqual([]);
+		expect(read("the attack bonuses of +3")).toEqual([]);
+	});
+
+	it("the phrase never rolls a number that is part of a larger shape", () => {
+		expect(read("the attack bonus is +2d6")).toEqual([roll("2d6", "2d6")]);
+	});
+});
+
 describe("overlap order and invariants", () => {
 	it("cue spans first, formula runs in the gaps", () => {
 		expect(read("there is 10 percent cumulative chance that you instead age by 1d6 + 6 years")).toEqual([

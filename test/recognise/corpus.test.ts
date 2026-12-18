@@ -1,4 +1,4 @@
-// Corpus acceptance suite (spike S8 corpus, 118 cases) against the shared
+// Corpus acceptance suite (spike S8 corpus, 125 cases) against the shared
 // recogniser. Requirement IDs: PE-05, PE-07, REC-01 to REC-05, REC-08 to
 // REC-12, TBL-01.
 //
@@ -67,9 +67,9 @@ function split(c: CorpusCase, hits: Hit[]): { matched: boolean; extras: Hit[] } 
 }
 
 describe("corpus fixture", () => {
-	it("holds the 118 cases of the spike corpus", () => {
-		expect(cases).toHaveLength(118);
-		expect(new Set(cases.map((c) => c.id)).size).toBe(118);
+	it("holds the 125 cases of the corpus (118 of the spike plus 7 added on 2026-12-18)", () => {
+		expect(cases).toHaveLength(125);
+		expect(new Set(cases.map((c) => c.id)).size).toBe(125);
 	});
 
 	it("is byte-identical to spikes/corpus.json while the spike folder exists", () => {
@@ -123,13 +123,13 @@ describe("recogniser against the corpus", () => {
 	});
 
 	it("records the deviation counts", () => {
-		expect(cases.length - deviations.length).toBe(95);
+		expect(cases.length - deviations.length).toBe(102);
 		expect(deviations).toHaveLength(23);
 		// c029, c085 and c093 were contradictions; resolved in revision 14 (corpus spec corrected).
 		expect(deviations.filter((d) => d.contradiction).map((d) => d.id)).toEqual([]);
 	});
 
-	it("never clicks a mustNotClick string (all 118 cases, deviations included)", () => {
+	it("never clicks a mustNotClick string (all 125 cases, deviations included)", () => {
 		for (const c of cases) {
 			const hits = analyse(c.text);
 			for (const bad of c.mustNotClick) {
