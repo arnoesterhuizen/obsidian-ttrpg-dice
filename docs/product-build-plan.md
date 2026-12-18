@@ -54,7 +54,7 @@ Source for the module list: `rg` for `isEnabled` and `enableRecognition` across 
 Test impact of full removal: `test/diagnostics/seen.test.ts` (26 tests), `snapshot.test.ts` (24) and `event-log.test.ts` (7) leave. That is 57 of 396 tests. [VERIFIED]
 
 Two hidden dependencies must survive the removal:
-- `test/diagnostics/snapshot.test.ts` holds the test "the test note and the per-section counts the protocol quotes". It proves that the recogniser finds 192 spans and 20 fills in `docs/spike-test-note.md`. It is the automated twin of every Reading click walk. Move it to `test/recognise/` before you delete the diagnostics module. [VERIFIED by `protocol-redundancy-risk.md`, section 2.2]
+- `test/diagnostics/snapshot.test.ts` holds the test "the test note and the per-section counts the protocol quotes". It proves that the recogniser finds 192 spans and 22 fills in `docs/spike-test-note.md` (20 fills before the word operand rule REC-14 added two). It is the automated twin of every Reading click walk. Move it to `test/recognise/` before you delete the diagnostics module. [VERIFIED by `protocol-redundancy-risk.md`, section 2.2]
 - `EventLog` is also the place where failures are recorded (`pushError` in `src/notify/notices.ts`). Whether a product keeps any error record is open point O5.
 
 Option A: remove all four items from the product.
@@ -95,7 +95,7 @@ Recommendation: Option C. The uncertainties that decide the first release are ta
 | 396 tests in 21 files pass | `npm test` run during this investigation [VERIFIED] |
 | Plugin id `ttrpg-dice`, version `0.0.1`, `minAppVersion` 1.13.0 (changed to 1.16.0 on 2026-12-17, decision O6), `isDesktopOnly` false | `manifest.json`, `versions.json` [VERIFIED] |
 | `1.13.0` is the first version with the declarative settings API that `src/ui/settings-tab.ts` uses | `@since 1.13.0` on `getSettingDefinitions` in `node_modules/obsidian/obsidian.d.ts` [VERIFIED] |
-| The corpus has 118 cases, with 23 pinned deviations | `test/fixtures/corpus.json` and `known-deviations.json` [VERIFIED] |
+| The corpus had 118 cases when this plan was written (133 after REC-13 and REC-14), with 23 pinned deviations | `test/fixtures/corpus.json` and `known-deviations.json` [VERIFIED] |
 | The evaluator rounds half up and treats the period as a decimal point | `describe` blocks "decimals" and "round half up" in `test/core/evaluate.test.ts` [VERIFIED] |
 | The roll history lives in memory (limit 200) and nothing persists it | `src/roll/history.ts` header comment [VERIFIED] |
 | The tray shows step lines and expands the dice-listed line on tap or Enter | `src/ui/tray-render.ts` [VERIFIED] |
@@ -125,8 +125,8 @@ Release values: first release, later, out of scope. The user's verdicts decide w
 | ID | Release | Reason |
 |---|---|---|
 | PE-01 to PE-08 | First release | Binding constraints. The prototype meets them. T49, T26 to T29 passed. |
-| REC-01 to REC-05, REC-07 to REC-12 | First release | Implemented. Pinned by the 118-case corpus and the recogniser unit tests. REC-06 stays retired. |
-| REC-13, REC-14 | After the first release | Built on branch `recogniser-cues-b21-b24`, not merged. Pinned by the 133-case corpus and the recogniser unit tests. |
+| REC-01 to REC-05, REC-07 to REC-12 | First release | Implemented. Pinned by the 133-case corpus and the recogniser unit tests. REC-06 stays retired. |
+| REC-13, REC-14 | First release [INFERRED from the merge order] | The user decided them on 2026-12-18 and did not name a release. The branch `recogniser-cues-b21-b24` merges into `main` before the first release. The handover next step is the merge and then the release. Pinned by the 133-case corpus and the recogniser unit tests. |
 | TBL-01 | First release | Implemented through the post-processor path. T30, T31, T32, T36 to T38 passed. |
 | RES-01 | First release | B12 is withdrawn. Obsidian's own notice is used on every platform, and the mobile pile is accepted. |
 | RES-02 to RES-04 | First release | Implemented. B1 changes the tray line display only. |
@@ -341,7 +341,7 @@ Settled by the spike, no new test: Reading and Live Preview recognition, the tab
 |---|---|---|---|
 | 1. Static | Types, lint | `npm run build` (`tsc`), `npm run lint` (ESLint with `eslint-plugin-obsidianmd`) | None |
 | 2. Unit | Logic | `test/core/evaluate.test.ts` (104), `normalise` (12), `cues` (38), `formula-run` (32), `source-line` (16), `mask` (11), `settings` (9), `roll/*` (28), `notify/messages` (16) | Tray history merge (M3). B3 examples. |
-| 3. Corpus | Which spans the recogniser finds | `test/recognise/corpus.test.ts` (9 tests, 118 cases, 23 pinned deviations) | Real-vault dry run (M4), a script, not a suite |
+| 3. Corpus | Which spans the recogniser finds | `test/recognise/corpus.test.ts` (9 tests, 133 cases, 23 pinned deviations) | Real-vault dry run (M4), a script, not a suite |
 | 4. DOM (happy-dom) | Wrapping and rendering logic | `test/reading/*` (40), `test/live-preview/*` (24), `test/ui/tray-render.test.ts` (6) | Tray controls (M3). Per-section count test (moved in M1). |
 | 5. Harness | Real Obsidian behaviour with trusted input | None | None by default (D3, recommendation C) |
 | 6. Manual | Device, feel, theme, install | Spike protocol, 63 active tests | Regression set (section 6.4), new tests for M3 |
