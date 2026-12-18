@@ -13,9 +13,13 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Build ID**: the short git commit hash that the build came from. The tester writes it in the Environment column of the results ledger.
 - **Blocking**: a test blocks development when a failure would change the design or the data model of the next development step. No hand test blocks development. [Manual test coverage](reference/test-coverage.md) names what each test gates and which tests block the release.
 - **Blocks release**: a test blocks the release when it must pass before the release candidate (milestone M5). A failure of such a test is a defect in a feature that a user meets first, or in the manifest.
-- **minAppVersion**: the field of `manifest.json` that names the lowest Obsidian version that can load the plugin. It is `1.13.0` (decision O6). HT-33 tests it.
+- **minAppVersion**: the field of `manifest.json` that names the lowest Obsidian version that can load the plugin. It is `1.16.0` (decision O6). The user retired the load test HT-33.
 - **Popover**: a small window that Obsidian shows next to a control, for example the example list under the tray input.
 - **Rank**: the order of the hand tests by information for each minute of your time. Rank 1 gives the most. [Manual test coverage](reference/test-coverage.md) gives the reason for each rank.
+- **Reduction line**: a calculation line that folds each innermost group of parentheses into its value. `57/2` is a reduction line of `(8d8 + 16) ÷ 2`. A formula shows at most 4 of them (RES-04, B18).
+- **Round down**: for a division, go to the next lower whole number, toward minus infinity. `7/2` gives 3 and `-7/2` gives -4 (REC-08, B19). A fractional total that is not a division rounds half up.
+- **Search pane**: the Obsidian pane for search in the left sidebar. The tray input copies its input box (B16). Open it with Ctrl+Shift+F on desktop.
+- **Search box**: Obsidian's `SearchComponent`. It draws an input with a search icon at the left and a circled X clear button inside at the right. The tray input is a search box.
 - **Row**: one line of the example list. It shows a formula and a short hint.
 - **Tooltip**: the small text that shows when you point at a control with a mouse. A tablet shows none.
 - **Calculation line**: a line of a tray entry under the entry header. It shows one step of the roll.
@@ -24,10 +28,10 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Shape version**: a version number inside the saved tray log. It tells the code which shape the saved entries have. The saved tray log has none. The decision (backlog item B15): add one in the same change that first alters the saved shape.
 - **Callout**: an Obsidian block that starts with `> [!type]` and shows a title and a body. It has a box style.
 - **Caret**: the text cursor in an editor.
-- **Clear button**: the button in the tray input that empties the input. It shows only while the input holds text (B2).
+- **Clear button**: the circle with an X inside the tray input box, at the right edge. It empties the input. It shows only while the input holds text (B2, B16).
 - **Command palette**: the Obsidian list of commands. It opens with Ctrl+P on desktop and with the mobile Quick Action on a tablet or a phone.
 - **D**: desktop.
-- **D-nn and O-nn (D1 to D3, O1 to O10)**: decision numbers (D-nn) and open-point numbers (O-nn) of `docs/product-build-plan.md`. For example, O6 is the decision to keep `minAppVersion` at `1.13.0` and to test it. The user's answers are in `docs/handover.md`, section "Decisions on the build plan".
+- **D-nn and O-nn (D1 to D3, O1 to O10)**: decision numbers (D-nn) and open-point numbers (O-nn) of `docs/product-build-plan.md`. For example, O6 is the decision on `minAppVersion`. It is `1.16.0`. The user's answers are in `docs/handover.md`, section "Decisions on the build plan".
 - **data.json**: the file where Obsidian stores the data of one plugin, in the folder `.obsidian/plugins/ttrpg-dice/` of the vault. It holds the settings and the roll history.
 - **DC**: difficulty class. A `DC 13` in the note is a check. It rolls `1d20>=13`.
 - **DevTools**: Developer Tools of the app window. They open with Ctrl+Shift+I on desktop. A tablet has none.
@@ -47,7 +51,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Gate**: a step where work stops until the user says yes. The release procedure has one gate, before the first push.
 - **gh**: the GitHub command line tool. The release procedure uses it to create the repository and the release.
 - **Release tag**: the git tag of a release. It equals the `version` in `manifest.json`, with no leading `v`. For the first release it is `0.1.0`.
-- **versions.json**: the file that maps each plugin version to the lowest Obsidian version that can load it. For `0.1.0` it holds `1.13.0`.
+- **versions.json**: the file that maps each plugin version to the lowest Obsidian version that can load it. For `0.1.0` it holds `1.16.0`.
 - **Hand test**: a test that a person runs by hand in the real app. Its ID has the form HT-nn.
 - **Hardware keyboard**: a physical keyboard that you connect to a tablet.
 - **HT-nn**: the ID of a hand test in [Run the manual tests](how-to/run-manual-tests.md), for example HT-03. An ID is stable and is never reused.
@@ -91,7 +95,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Section**: a part of `spike-test-note.md` under a heading such as `Section 18`.
 - **Selection handle**: the drag marker at each end of selected text on a tablet.
 - **Sentinel entry**: the top entry of the tray log that you write down before your first roll in a test. New entries show above it. You count new entries from it.
-- **Sitting**: a group of tests that one person finishes in one session. The manual tests have 3 sittings: a desktop sitting, a tablet sitting and a last desktop sitting for HT-33.
+- **Sitting**: a group of tests that one person finishes in one session. The manual tests have 2 sittings: a desktop sitting and a tablet sitting.
 - **spike-final**: the git tag of the last commit of the spike (`d22cf21`). Every test of the spike passed on that build. The manual tests cover only what changed after it.
 - **Snn**: a spike of `docs/dice-roller-requirements.md` (section 10), for example S8 (performance on large notes). A spike is a short investigation of one technical question.
 - **Span**: one recognised formula in the active note. In Reading view it is an element with the class `ttrpg-roll`.

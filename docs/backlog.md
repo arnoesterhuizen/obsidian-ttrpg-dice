@@ -4,7 +4,7 @@ Items captured during manual testing. Each item names the requirement it touches
 
 ## Status (revision 15)
 
-The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements revision 15 records them. The user then withdrew B12 on the same day (see the table). B1 to B5 are built on branch `tray-features-release-prep` (2026-12-17) and pass unit tests. No hand test has run on them.
+The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements revision 15 records them. The user then withdrew B12 on the same day (see the table). B1 to B5 are built and merged. HT-30 and HT-31 passed on 2026-12-17, so the example list (B3) is accepted as built. The user then asked for four follow-ups, B16 to B19, built on branch `ui-tweaks-trace-minver` and covered by unit tests. HT-34 and HT-35 check the look.
 
 | # | Status | Requirement text in revision 15 |
 |---|---|---|
@@ -35,6 +35,17 @@ Source of every item: the user, during manual testing of the spike prototype (20
 | B3 | When the formula input box has focus, show a list of formula syntax examples (for example `2d6+3`, `4d6dl`, `2d20kh`, `1d20>=15`) so the user can see which options exist. | TRY-01 | Pattern: the search box's "Search options" dropdown on focus (a list of `option: description` rows). The same screenshot also shows a "History" section under the options. The user decided on 2026-12-17 that the history shows only in the tray log and is not repeated under the example list, so the list has no history section. The example list must match what the evaluator accepts (`>=` and `<=` only, per the TRY-01 limitation). Decision O3 (user, 2026-12-17): the list is progressive, because new users may not know dice syntax. It starts with `d20`, then `2d20`, and adds complexity up to the examples above. The exact list and order are set in the M3 design step. |
 | B4 | Clicking any entry in the tray log re-populates the formula input with that entry's formula, so the user can edit it and roll again. | TRY-03 | TRY-03 ("reuse a past roll") was labelled "carried, not requested". It is user-requested: revision 15 changed its label to [USER]. The click works on the tray log, the only place where the history shows (user, 2026-12-17). |
 | B5 | Rolling a formula typed in the input box adds the roll to the tray log and then clears the input box. | TRY-01 | Check how this interacts with B4 (editing and re-rolling an entry) and with partial fills, which leave a partial formula in the input and do not roll. Decision O2 (user, 2026-12-17): clear the input only after a successful typed roll. Leave it alone on an error or an unfinished formula. |
+
+## Tray follow-ups (2026-12-17)
+
+Source of every item: the user, after HT-30 and HT-31 passed, with screenshots of the Search pane.
+
+| # | Status | Item | Touches | Notes |
+|---|---|---|---|---|
+| B16 | Built, unit tests only | The **Clear** button matches the Search pane: a circle with an X, inside the input box. **Roll** stays outside, to the right. | TRY-01 | Native route: Obsidian's `SearchComponent`. Its own style draws the search icon, the circled X inside the box, and hides the X while the input is empty. No custom button exists. The plugin adds a name, a tab stop and Enter or Space to the native `div`. UNVERIFIED in the app: the look and the touch size (the native width is 28 px). HT-34, HT-35. |
+| B17 | Built, unit tests only | The input row stays fixed at the top of the tray. Only the log scrolls. | TRY-01 | The reason: after a click on an earlier log entry, the input scrolled out of view. The tray has a top block (input row and error) and a log with its own scroll. UNVERIFIED in the app: the scroll. HT-34, HT-35. |
+| B18 | Built, unit tests only | The log shows each reduced group before the result, so `(8d8 + 16) ÷ 2` shows `57/2` before the result. | RES-04 | One line per nesting level, at most 4 lines, applied to every formula with parentheses. A reduction line has the saved kind `sum`, so the saved history keeps its shape. HT-34. |
+| B19 | Built, unit tests only. DECIDED 2026-12-17. | A division rounds down (toward minus infinity), not half up. `57/2` shows 28, not 29. | REC-08, RES-03, RES-04 | The D&D rules round a halved value down. A fractional total that is not a division still rounds half up (Q40). `-7/2` gives -4. The old source formula wrapped the division in `floor(...)`, which the converter dropped. |
 
 ## Saved history
 

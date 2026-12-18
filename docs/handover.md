@@ -7,7 +7,7 @@ This note is for the next agent or person who picks up the work. It records the 
 - Repository: `obsidian-ttrpg-dice`, plugin id `ttrpg-dice`, name "TTRPG Dice", licence AGPL-3.0. It replaces the frozen plugin `dice-roller-lite` (folder `c:\Users\arnoe\GitHub\dice-roller`). Do not copy code from `dice-roller-lite`.
 - Branch `spike/prototype` holds four commits on top of the scaffold on `main` (`306face`): `db3db6f` prototype code and tests, `624a32b` corpus and build script, `65cf672` test protocol, test note and glossary, `1b845e8` requirements, backlog and agent rules. Nothing is pushed. `main` was fast-forwarded to `spike/prototype` and the tag `spike-final` marks the last spike commit.
 - Untracked on purpose: `.agents/` (spike and review reports) and the throwaway parts of `spikes/` (spike evaluator, prefilter script and results, configs).
-- `npm test` (375 tests on branch `feat/persist-history`), `npm run lint` and `npm run build` pass. The spike branch history before the cleanup is tagged `spike-final`.
+- `npm test` (462 tests on branch `ui-tweaks-trace-minver`, 2026-12-17), `npm run lint` and `npm run build` pass. The spike branch history before the cleanup is tagged `spike-final`.
 
 ## What the spike proved
 
@@ -21,6 +21,8 @@ This note is for the next agent or person who picks up the work. It records the 
 
 - No user question is open in the requirements. Q41 (`1d20-N+` for a penalty) and Q43 (remove the setting **Mobile notification behaviour**) are closed. Q42 (the notice stack may cover the sidebar toggle button) is moot, because B12 is withdrawn.
 - Q36 (revised again, 2026-12-17): the plugin uses Obsidian's own notice on every platform. The user accepts the pile of Obsidian's notices on a tablet and a phone. Backlog B12 (a plugin-owned vertical stack) is withdrawn.
+- Division rounds down (the user, 2026-12-17): a quotient that is not a whole number goes to the next lower whole number, toward minus infinity, as the D&D rules halve a value. `(8d8 + 16) ÷ 2` with dice summing to 41 shows `57/2` and the result 28. A fractional total that is not a division still rounds half up (Q40), for example `5*0.5` gives 3. No requirement names another rounding for a division. Code: `divideRoundDown` in `src/core/round.ts`. Requirements: REC-08, RES-03, RES-04.
+- Tray look (the user, 2026-12-17): the tray input matches the Search pane. A circled X clear button sits inside the box and **Roll** sits outside, to the right. The input row stays fixed at the top while only the log scrolls (TRY-01). The log shows each reduced group before the result (RES-04).
 - Principle (the user, 2026-12-17): use Obsidian's native features. The user's own requirements apply only where no native feature exists. The reason is a smaller attack surface and a smaller maintenance surface.
 
 ## Product build plan
@@ -38,7 +40,7 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
 - O2: accepted. Clear the input only after a successful typed roll. On an error or an unfinished formula, leave the input alone.
 - O3: the B3 example list starts simple and adds complexity step by step, because new users may not know dice syntax. Start with `d20`, then `2d20`, and so on up to `2d6+3`, `4d6dl`, `2d20kh` and `1d20>=15`. The exact list and order are set in the M3 design step. A unit test evaluates each example.
 - O5 (revised): remove the diagnostics modal and the event log. Keep no error record and do not log to the console. This follows the rule "No `console` in plugin code" in `AGENTS.md`. Isolate errors silently (REC-07). Add a record later only if a bug needs evidence.
-- O6: first version `0.1.0`. Keep `minAppVersion` 1.13.0 and test it. If it fails, raise it to the lowest build that works.
+- O6 (changed 2026-12-17): first version `0.1.0`. `minAppVersion` is `1.16.0`. The user did not run the load test HT-33 and accepted `1.16.0` as the minimum. HT-33 is retired. `manifest.json` and `versions.json` hold `1.16.0`.
 - O10: release by hand first (`gh release create` or the web page). A workflow can follow later.
 - O8 (revised): table lookup is a separate plugin, to be built. This plugin (0.1.0) never had it, so nothing stops working. The README states that this plugin does not do table lookup and points to the separate plugin once it exists. It is a departure from the old plugin, not a loss. O9: resolved by U-05. No open decisions remain.
 
@@ -52,6 +54,8 @@ The plan is in [`docs/product-build-plan.md`](product-build-plan.md) (2026-12-17
 6. Done 2026-12-17: the three stale device tests S47-11, S47-17 and S47-18 are closed in the requirements.
 7. Fixed on branch `fix-first-run-click` (2026-12-17), now merged into `main`: backlog B13. After the user turned the plugin on in **Settings**, a click in Reading view did nothing. Cause: Obsidian 1.16.1 opens **Settings** in its own window, and `activeDocument` is that window's document while it is open. The plugin put its listeners and its live region there. The suspected cause, a missing `data.json`, was wrong. The fix in `src/features.ts` uses the main window document, and the document of every window that shows a note. `npm test` passes with 390 tests. The user confirmed the fix in the real app (commit `520824d`): every step of [Check a click after you turn the plugin on in Settings](how-to/verify-click-after-turning-plugin-on.md) passed except step 12.
 8. Found 2026-12-17: backlog B14. In Reading view of a note that has properties, Tab does not reach a formula after a click. The cause is most likely native Obsidian behaviour. It is not proven. The plugin code does not stop Tab (see B14). No probe result exists yet, so the check on a note with no properties is UNVERIFIED. No workaround is built. The user decides between: accept and document, switch to Live Preview and use the command **Roll formula at cursor** (it needs an editor, so it does not work in Reading view), or a narrow change. Step 12 of the guide uses the console to focus `+9`.
+
+9. Built on branch `ui-tweaks-trace-minver` (2026-12-17), not merged. HT-30 and HT-31 passed, so the example list is accepted as built. HT-33 is retired and `minAppVersion` is `1.16.0` (O6). Four changes follow the user's requests of 2026-12-17. (a) The tray input is Obsidian's `SearchComponent`. It gives the circled X inside the box. It meets the requirement, so no custom button exists. (b) The input row and the error line sit in a fixed top block. Only the log scrolls. (c) The trace shows each reduced group, at most 4 lines. (d) A division rounds down. Unit tests cover all four. The look and the scroll are UNVERIFIED in the app (happy-dom has no layout). Two new hand tests close this: HT-34 (desktop, 7 minutes) and HT-35 (tablet, 6 minutes). Both block the release. They also cover whether the example list still works on the new input element. Next: run HT-34 and HT-35, then merge the branch and continue with M4 (the corpus, the recogniser and the real-vault dry run).
 
 ## Lessons for the next agent
 
