@@ -154,25 +154,24 @@
 			"expectedSpans": [
 				"1d10 + 3"
 			],
-			"kind": "roll",
+			"kind": "partial-fill",
 			"spanKinds": [
-				"roll"
+				"partial-fill"
 			],
-			"expectedTray": "1d10 + 3",
+			"expectedTray": "1d10+3+",
 			"expectedTrays": [
-				"1d10 + 3"
+				"1d10+3+"
 			],
-			"requirement": "REC-02",
+			"requirement": "REC-14",
 			"relatedRequirements": [
+				"REC-02",
 				"REC-10"
 			],
 			"category": "attack-cue-without-number",
 			"mustNotClick": [
 				"Bonus equals your spell attack modifier"
 			],
-			"inferred": true,
-			"inferredWhy": "Where the run ends at the trailing + the spell's level is derived from the REC-10 run rule, not stated.",
-			"note": "Attack: with no signed number does not roll (48 uses in the vault). The damage formula on the same line still rolls."
+			"note": "Attack: with no signed number does not roll (48 uses in the vault). The damage formula 1d10 + 3 is followed by + and the word the, so since 2026-12-18 (REC-14) a click fills the tray with 1d10+3+ and does not roll."
 		},
 		{
 			"id": "c007",
@@ -2592,23 +2591,24 @@
 			"expectedSpans": [
 				"d100"
 			],
-			"kind": "roll",
+			"kind": "partial-fill",
 			"spanKinds": [
-				"roll"
+				"partial-fill"
 			],
-			"expectedTray": "d100",
+			"expectedTray": "d100+",
 			"expectedTrays": [
-				"d100"
+				"d100+"
 			],
-			"requirement": "TBL-01",
+			"requirement": "REC-14",
 			"relatedRequirements": [
+				"TBL-01",
 				"REC-10"
 			],
 			"category": "table-header",
 			"mustNotClick": [
 				"Days"
 			],
-			"note": "Days is not an operand, so the formula is d100 alone."
+			"note": "Days is not an operand, so the clickable text is d100 alone. Since 2026-12-18 (REC-14) the + and the word make the click fill the tray with d100+ and not roll."
 		},
 		{
 			"id": "c106",
@@ -3098,6 +3098,79 @@
 				"–2"
 			],
 			"note": "Left out on purpose (2026-12-18, B23): the en dash sits directly after the word is, with no space. A sign directly after a letter is not read as a sign (REC-08). 1 use in the vault."
+		},
+		{
+			"id": "c126",
+			"source": "spell/Cure Wounds.md:53",
+			"scope": "line",
+			"text": "A creature you touch regains a number of [[variant-rule/Hit Points|Hit Points]] equal to 2d8 plus your spellcasting ability modifier.",
+			"expectedSpans": [
+				"2d8"
+			],
+			"kind": "partial-fill",
+			"spanKinds": [
+				"partial-fill"
+			],
+			"expectedTray": "2d8+",
+			"expectedTrays": [
+				"2d8+"
+			],
+			"requirement": "REC-14",
+			"relatedRequirements": [
+				"REC-10"
+			],
+			"category": "word-operand",
+			"mustNotClick": [],
+			"note": "Decided 2026-12-18 (B25). The word plus and a word after a formula: a click fills the tray with 2d8+ and does not roll. 22 uses in the vault."
+		},
+		{
+			"id": "c127",
+			"source": "creature/Wildfire Spirit.md:60",
+			"scope": "line",
+			"text": "> ***Flame Seed*** Ranged Weapon Attack: your spell attack modifier to hit, range 60 ft., one target you can see. Hit: 1d6 + PB fire damage.",
+			"expectedSpans": [
+				"1d6"
+			],
+			"kind": "partial-fill",
+			"spanKinds": [
+				"partial-fill"
+			],
+			"expectedTray": "1d6+",
+			"expectedTrays": [
+				"1d6+"
+			],
+			"requirement": "REC-14",
+			"relatedRequirements": [
+				"REC-10",
+				"REC-02"
+			],
+			"category": "word-operand",
+			"mustNotClick": [],
+			"note": "Decided 2026-12-18 (B25). The sign + and the word PB: the clickable text is 1d6, and a click fills the tray with 1d6+. The same line holds 'your spell attack modifier to hit', which has no signed number and does not roll."
+		},
+		{
+			"id": "c128",
+			"source": "item/Deck of Many Things.md:116",
+			"scope": "line",
+			"text": "Permanently reduce your Intelligence or Wisdom by 1d4 + 1 (to a minimum score of 1). You can draw one additional card beyond your declared draws.",
+			"expectedSpans": [
+				"1d4 + 1"
+			],
+			"kind": "roll",
+			"spanKinds": [
+				"roll"
+			],
+			"expectedTray": "1d4 + 1",
+			"expectedTrays": [
+				"1d4 + 1"
+			],
+			"requirement": "REC-14",
+			"relatedRequirements": [
+				"REC-10"
+			],
+			"category": "word-operand-not-triggered",
+			"mustNotClick": [],
+			"note": "Decided 2026-12-18 (B25). The sign + is followed by a number, not a word, so the formula 1d4 + 1 rolls at once. The brackets after it are prose."
 		}
 	]
 }

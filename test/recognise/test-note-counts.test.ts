@@ -68,7 +68,7 @@ describe("the test note and the per-section counts the protocol quotes", () => {
 			.filter((line) => /^- Expect/.test(line))
 			.reduce((sum, line) => sum + (line.match(/`[^`]+` fills `/g)?.length ?? 0), 0);
 		const total = Object.values(expectedBySection(note)).reduce((sum, n) => sum + n, 0);
-		expect({ fills, total }).toEqual({ fills: 20, total: 192 });
+		expect({ fills, total }).toEqual({ fills: 22, total: 192 });
 	});
 
 	it("the per-section counts the protocol quotes (Part 4.6) are these", () => {

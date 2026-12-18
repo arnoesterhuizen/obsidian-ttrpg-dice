@@ -271,6 +271,68 @@ describe("REC-13 attack bonus is +N and modifier of +N", () => {
 	});
 });
 
+describe("REC-14 a formula followed by + or plus and a word fills the tray", () => {
+	it("+ and a word: the tray gets the formula without spaces and a final +", () => {
+		expect(read("Hit: 1d10 + 3 + the spell's level Slashing damage")).toEqual([partial("1d10 + 3", "1d10+3+")]);
+		expect(read("deals 1d6 + PB fire damage")).toEqual([partial("1d6", "1d6+")]);
+		expect(read("| d100 + Days | Result |")).toEqual([partial("d100", "d100+")]);
+	});
+
+	it("plus and a word fills the tray the same way, in any case", () => {
+		expect(read("heals 2d8 plus your spellcasting ability modifier")).toEqual([partial("2d8", "2d8+")]);
+		expect(read("2d6 + 2 plus your Strength modifier")).toEqual([partial("2d6 + 2", "2d6+2+")]);
+		expect(read("1d10 PLUS your Fighter level")).toEqual([partial("1d10", "1d10+")]);
+	});
+
+	it("markup between the sign and the word does not matter", () => {
+		expect(read("1d10 plus your [[class/Ranger|Ranger]] level")).toEqual([partial("1d10", "1d10+")]);
+		expect(read("1d6 + **PB** damage")).toEqual([partial("1d6", "1d6+")]);
+	});
+
+	it("keeps the printed signs of the formula and drops only the spaces around them", () => {
+		expect(read("(1d8 + 2) \u00D7 10 + half your level")).toEqual([partial("(1d8 + 2) \u00D7 10", "(1d8+2)\u00D710+")]);
+	});
+
+	it("the fill is incomplete and completes with a digit", () => {
+		expect(evaluate("1d8+3+").status).toBe("incomplete");
+		expect(evaluate("1d8+3+4").status).toBe("ok");
+		expect(evaluate("(1d8+2)\u00D710+").status).toBe("incomplete");
+	});
+
+	it("is not a word operand: a number, a unit or a parenthesis after the sign rolls at once", () => {
+		expect(read("1d4 + 1 (to a minimum score of 1)")).toEqual([roll("1d4 + 1", "1d4 + 1")]);
+		expect(read("1d6 + 5 ft.")).toEqual([roll("1d6 + 5", "1d6 + 5")]);
+		expect(read("2d6 plus 3 damage")).toEqual([roll("2d6", "2d6")]);
+	});
+
+	it("is not a word operand: a sentence that continues without + or plus", () => {
+		expect(read("1d6 fire damage")).toEqual([roll("1d6", "1d6")]);
+		expect(read("1d10 \u00D7 10 hours")).toEqual([roll("1d10 \u00D7 10", "1d10 \u00D7 10")]);
+		expect(read("1d8 times the level")).toEqual([roll("1d8", "1d8")]);
+		expect(read("1d6 or your level")).toEqual([roll("1d6", "1d6")]);
+	});
+
+	it("is not a word operand: a dangling + at the end of a cell or line, or other operators", () => {
+		expect(read("| d100 + | Result |")).toEqual([roll("d100", "d100")]);
+		expect(read("1d6 +")).toEqual([roll("1d6", "1d6")]);
+		expect(read("1d6 - the level")).toEqual([roll("1d6", "1d6")]);
+		expect(read("1d6 minus your level")).toEqual([roll("1d6", "1d6")]);
+		expect(read("1d6 \u00D7 your level")).toEqual([roll("1d6", "1d6")]);
+	});
+
+	it("is not a word operand: a sign glued to the word has no whitespace", () => {
+		expect(read("1d6+PB damage")).toEqual([roll("1d6", "1d6")]);
+	});
+
+	it("DC N plus stays the DC rule and the formula after it is its own span", () => {
+		expect(read("(DC 8 plus your Dexterity modifier)")).toEqual([partial("DC 8", "1d20>=8+")]);
+	});
+
+	it("a +N bonus after a word-operand formula fills independently (REC-12 and REC-14 meet)", () => {
+		expect(read("1d6 + 2 plus a +1 bonus")).toEqual([partial("1d6 + 2", "1d6+2+"), partial("+1 bonus", "1d20+1+")]);
+	});
+});
+
 describe("overlap order and invariants", () => {
 	it("cue spans first, formula runs in the gaps", () => {
 		expect(read("there is 10 percent cumulative chance that you instead age by 1d6 + 6 years")).toEqual([

@@ -42,7 +42,7 @@ How to read a section:
 
 > ***Claw (Slaad Only)*** Melee Attack: Bonus equals your spell attack modifier, reach 5 ft. Hit: 1d10 + 3 + the spell's level Slashing damage, and the target can't regain [[variant-rule/Hit Points|Hit Points]] until the start of the spirit's next turn.
 
-- Expect: `1d10 + 3` rolls `1d10 + 3` (4 to 13)
+- Expect: `1d10 + 3` fills `1d10+3+` (REC-14: the `+` and the word `the` follow; nothing rolls)
 
 Each ballista has a +6 bonus to hit and deals 16 (3d10) piercing damage on a hit.
 
@@ -474,7 +474,7 @@ Block id line ^6d7
 |---|---|
 | 1 | Rain |
 
-- Expect: `d100` rolls `d100` (1 to 100)
+- Expect: `d100` fills `d100+` (REC-14: the `+` and the word `Days` follow; nothing rolls)
 
 | d100 + | Result |
 |---|---|

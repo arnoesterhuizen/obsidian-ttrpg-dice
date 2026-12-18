@@ -13,7 +13,8 @@ export interface Interval {
 
 /**
  * `roll` rolls at once. `partial-fill` puts an unfinished formula in the tray
- * and does not roll (REC-05 cumulative, REC-09 `DC N plus`, REC-12 `+N bonus`).
+ * and does not roll (REC-05 cumulative, REC-09 `DC N plus`, REC-12 `+N bonus`,
+ * REC-14 a formula followed by `+` or `plus` and a word).
  */
 export type SpanKind = "roll" | "partial-fill";
 
@@ -32,7 +33,8 @@ export type RuleId =
 	| "dc-plus"
 	| "bonus"
 	| "penalty"
-	| "bonus-phrase";
+	| "bonus-phrase"
+	| "word-operand";
 
 export interface Span {
 	/** The clickable range, offsets into the text given to `recognise`. */

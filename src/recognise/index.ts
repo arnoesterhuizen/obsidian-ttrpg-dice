@@ -1,6 +1,6 @@
 // The shared recogniser: text in, spans with offsets out.
 //
-// Requirement IDs: REC-01 to REC-05, REC-08 to REC-12, TBL-01, PE-05, PE-07,
+// Requirement IDs: REC-01 to REC-05, REC-08 to REC-14, TBL-01, PE-05, PE-07,
 // PE-08, REC-07 (one failing rule never drops the others; `recognise` never
 // throws), ENV-01 (the same function serves Reading mode and Live Preview).
 //
@@ -27,17 +27,34 @@ export type { Interval, RecogniseOptions, RuleId, Span, SpanKind } from "./types
 
 const FORMULA_PRIORITY = 6;
 
+// REC-14: after a formula, optional spaces, then `+` or the whole word `plus`,
+// then at least one space, then a word (a token that starts with a letter).
+// Emphasis characters and `[[` before the letter are skipped (PE-07). The word
+// is not compared with a list. A number, a parenthesis or the end of the text
+// after the sign is not a word operand.
+const WORD_OPERAND_RE = /^[^\S\r\n]*(?:\+|plus\b)[^\S\r\n]+(?:[*_]|\[\[)*\p{L}/iu;
+const SPACE_AROUND_SIGN_RE = /[^\S\r\n]*([+\-*/()\u00D7\u00F7\u2212\u2013\u2012\u2010\u2011\uFE63\uFF0D\uFF0B\uFE62])[^\S\r\n]*/g;
+
+/** The tray text of a formula that a word operand follows: no spaces around signs, then `+`. */
+function wordOperandTray(text: string, run: Interval): string | null {
+	if (!WORD_OPERAND_RE.test(text.slice(run.end))) return null;
+	return `${text.slice(run.start, run.end).replace(SPACE_AROUND_SIGN_RE, "$1")}+`;
+}
+
 function formulaCandidates(text: string, blocked: Interval[]): Candidate[] {
-	return scanFormulaRuns(applyBlocked(text, blocked)).map((run) => ({
-		start: run.start,
-		end: run.end,
-		cueStart: run.start,
-		cueEnd: run.end,
-		kind: "roll" as const,
-		rule: "formula" as const,
-		tray: text.slice(run.start, run.end),
-		priority: FORMULA_PRIORITY,
-	}));
+	return scanFormulaRuns(applyBlocked(text, blocked)).map((run) => {
+		const fill = wordOperandTray(text, run);
+		return {
+			start: run.start,
+			end: run.end,
+			cueStart: run.start,
+			cueEnd: run.end,
+			kind: fill === null ? ("roll" as const) : ("partial-fill" as const),
+			rule: fill === null ? ("formula" as const) : ("word-operand" as const),
+			tray: fill ?? text.slice(run.start, run.end),
+			priority: FORMULA_PRIORITY,
+		};
+	});
 }
 
 function toSpan(c: Candidate): Span {
