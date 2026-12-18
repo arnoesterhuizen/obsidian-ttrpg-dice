@@ -16,7 +16,9 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **minAppVersion**: the field of `manifest.json` that names the lowest Obsidian version that can load the plugin. It is `1.16.0` (decision O6). The user retired the load test HT-33.
 - **Popover**: a small window that Obsidian shows next to a control, for example the example list under the tray input.
 - **Rank**: the order of the hand tests by information for each minute of your time. Rank 1 gives the most. [Manual test coverage](reference/test-coverage.md) gives the reason for each rank.
-- **Reduction line**: a calculation line that folds each innermost group of parentheses into its value. `57/2` is a reduction line of `(8d8 + 16) ÷ 2`. A formula shows at most 4 of them (RES-04, B18).
+- **Reduction line**: a calculation line that folds each innermost group of parentheses into its value. `57/2` is a reduction line of `(8d8 + 16) ÷ 2`. A formula shows at most 4 of them (RES-04, B18). A division in it shows its operands, not its rounded quotient.
+- **Round down**: the rule for a division. The result is the next lower whole number, as the floor function gives. 28.5 gives 28 and -3.5 gives -4 (REC-08, Q44, B19).
+- **Round half up**: the rule for every other fraction. Add one half and take the floor. 2.5 gives 3 and -2.5 gives -2 (REC-08, Q40).
 - **Search pane**: the Obsidian pane for search in the left sidebar. The tray input copies its input box (B16). Open it with Ctrl+Shift+F on desktop.
 - **Search box**: Obsidian's `SearchComponent`. It draws an input with a search icon at the left and a circled X clear button inside at the right. The tray input is a search box.
 - **Row**: one line of the example list. It shows a formula and a short hint.

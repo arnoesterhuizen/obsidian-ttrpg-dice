@@ -8,7 +8,7 @@ The manual tests cover only what changed after the spike and what a hand test ca
 
 A hand test stays when two conditions hold. The code that it checks changed since the spike, and the unit tests cannot reach it in the real app. A hand test also stays when a failure loses data.
 
-The build under test of HT-34 and HT-35 has source equal to commit `3c855c7` or a later commit. It holds the tray input as Obsidian's search box (backlog item B16), the fixed input row (B17) and the calculation lines (B18). Commit `27e2904` also rounded a division down. Commit `3c855c7` removed that rule, so use `3c855c7` or later. The build under test of HT-30 and HT-31 had source equal to commit `e239cc6` or a later commit. It held the tray features B1 to B5. The build under test of HT-03 and HT-22 had source equal to commit `520824d` or a later commit. It held the saved tray log and the fix for a dead click after you turn the plugin on in **Settings** (backlog item B13).
+The build under test of HT-34 and HT-35 has source equal to commit `b4a2d32` or a later commit. It holds the tray input as Obsidian's search box (backlog item B16), the fixed input row (B17), the calculation lines (B18) and the division that rounds down (B19, Q44). Earlier commits `27e2904` and `3c855c7` held other rounding rules, so use `b4a2d32` or later. The build under test of HT-30 and HT-31 had source equal to commit `e239cc6` or a later commit. It held the tray features B1 to B5. The build under test of HT-03 and HT-22 had source equal to commit `520824d` or a later commit. It held the saved tray log and the fix for a dead click after you turn the plugin on in **Settings** (backlog item B13).
 
 ## Result on 2026-12-17
 
@@ -22,7 +22,7 @@ The change of 2026-12-17 (B16 to B18) does not alter the saved shape either. A r
 
 | Test | Rank | Priority | Minutes (estimate) | Gates | Blocks development | Blocks release |
 |---|---|---|---|---|---|---|
-| HT-34 | 1 | A | 7 | The look of the native search box in the tray (B16), the example list on the new input element (B3), the fixed input row (B17) and the new calculation line (B18) | No | Yes |
+| HT-34 | 1 | A | 8 | The look of the native search box in the tray (B16), the example list on the new input element (B3), the fixed input row (B17), the new calculation line and the rounded-down result (B18, B19) | No | Yes |
 | HT-35 | 2 | A | 6 | The tap on the circle with an X and the fixed input row by touch (B16, B17) | No | Yes |
 
 Carried tests, passed on 2026-12-17: HT-03 (priority A) gates TRY-02 on desktop. HT-22 (priority A) gates TRY-02 on the tablet. HT-30 and HT-31 (priority A) gated the tray features B1 to B5. The steps of HT-30 and HT-31 are replaced by HT-34 and HT-35, because the tray input is a different element now.
@@ -53,11 +53,11 @@ Do not report this as a failure: the tray has no control that clears the tray lo
 | Live Preview marks, clicks and command | No. Telemetry only was removed. | None |
 | Tables and stat blocks | No. | None |
 | Keyboard | The key logic did not change. The keydown listener uses the same code as the click listener. | None |
-| Tray fill and focus | The fill and focus code did not change. | HT-34 step 15 (a click on a log entry fills the input) |
+| Tray fill and focus | The fill and focus code did not change. | HT-34 step 23 (a click on a log entry fills the input) |
 | Tray input | New and changed. The input is Obsidian's search box (B16). The circle with an X is inside the box. The **Roll** button is outside. The example list and the clear after a typed roll are as before. | HT-34, HT-35. Earlier: HT-30, HT-31 (passed). |
-| Tray layout | New. The input row stays at the top. Only the log scrolls (B17). | HT-34 steps 18 to 20, HT-35 steps 10 to 12 |
-| Calculation lines | New. A reduction line shows each reduced group (B18). The rounding stays half up. Whether a division rounds down is an open question (B19, Q44). | HT-34 steps 13 and 14. The unit tests in `test/core/evaluate.test.ts` cover the values. |
-| Tray log entry | New. A click on an entry refills the input. The formula shows once. | HT-34 step 15, HT-35 step 12 |
+| Tray layout | New. The input row stays at the top. Only the log scrolls (B17). | HT-34 steps 28 to 32, HT-35 steps 15 to 19 |
+| Calculation lines | New. A reduction line shows each reduced group (B18). A division rounds down at the division. Other fractions round half up (B19, Q44, Q40). | HT-34 steps 21 and 22. The unit tests in `test/core/evaluate.test.ts` cover the values. |
+| Tray log entry | New. A click on an entry refills the input. The formula shows once. | HT-34 step 23, HT-35 step 18 |
 | Obsidian version | New. The manifest names `1.16.0`. No older build was run. | None. The user retired HT-33. |
 | Tray log | New. The log is saved in `data.json` and restored at start. | HT-03, HT-22 |
 | Notices | The tablet now shows Obsidian's own pile (spike test T70). Desktop did not change. | None |
@@ -73,7 +73,7 @@ Do not report this as a failure: the tray has no control that clears the tray lo
 | HT-22 | The new build loads on the tablet. A tap rolls. The tray log with its calculation lines and the setting survive a tablet restart. TRY-02 is accepted on the tablet. | A bug report. TRY-02 is not accepted on the tablet. If Obsidian Sync overwrote `data.json`, tell the maintainer before the tray work starts. |
 | HT-30 (passed) | The native example list opens on focus and starts with the row `d20`. A mouse click chooses a row. A typed roll works with the list open. A note click leaves the list closed. B2 and B3 are accepted on desktop. | Not applicable. The test passed. |
 | HT-31 (passed) | The list shows and a tap chooses a row on the tablet. **Roll** rolls and empties the input. A tap on a log entry puts its formula in the input and rolls nothing. B2, B3 and B4 are accepted on the tablet. | Not applicable. The test passed. |
-| HT-34 | The tray input looks like the Search pane input. The circle with an X sits inside the box and shows only while the input holds text, also after a click on a log entry. **Roll** sits outside. The example list still opens on the new input element. The input row stays in view while the log scrolls. The new calculation line `N/2` shows and the result is N divided by 2, rounded half up. B16 to B18 are accepted on desktop. | A bug report with the step. A circle outside the box or of another look gives a style question. A list that does not open gives a design question for the user. |
+| HT-34 | The tray input looks like the Search pane input. The circle with an X sits inside the box and shows only while the input holds text, also after a click on a log entry. **Roll** sits outside. The example list still opens on the new input element. The input row stays in view while the log scrolls. The new calculation line `N/2` shows and the result is N divided by 2, rounded down. B16 to B19 are accepted on desktop. | A bug report with the step. A circle outside the box or of another look gives a style question. A list that does not open gives a design question for the user. |
 | HT-35 | One tap on the circle with an X clears the input on the tablet. The input row stays in view while the log scrolls by touch. A tap on a log entry shows its formula in the input. B16 and B17 are accepted on the tablet. | A bug report with the step and the number of taps. A circle that needs many taps gives a design question for the user. |
 
 ## Trace table
@@ -123,7 +123,7 @@ The cut of 2026-12-17 keeps only the tests that check changed code or a risk of 
 | HT-23 | Tap a formula on a phone. Priority C. The user rarely uses a phone. The code is the same as on the tablet. | None |
 | HT-24 | Roll with the keyboard in a note with no properties. Priority C. The key logic did not change. | None |
 | HT-25 | Open and scroll the largest note of your vault. Priority C. It had no pass or fail. | None |
-| HT-32 | Tap a tray log entry and swipe on the log, on the tablet. Retired 2026-12-17 before any run, on review. The tap repeats the unit test of the click. A swipe makes no click event in a browser, so the swipe step could not differ from the unit test. | HT-35 step 12 |
+| HT-32 | Tap a tray log entry and swipe on the log, on the tablet. Retired 2026-12-17 before any run, on review. The tap repeats the unit test of the click. A swipe makes no click event in a browser, so the swipe step could not differ from the unit test. | HT-35 step 18 |
 | HT-33 | Load the plugin in Obsidian 1.13.0. Retired 2026-12-17 before any run. The user will not run it and chose `1.16.0` as `minAppVersion` (decision O6). The risk stays: no build older than 1.16.0 was tested, and the manifest forbids it. | None |
 
 Passed tests whose steps were replaced:
@@ -147,12 +147,12 @@ The unit tests of the tray use a mock of Obsidian. The mock class `SearchCompone
 
 | Question | Why a unit test cannot answer it | Test |
 |---|---|---|
-| Does Obsidian's style draw the clear button as a circle with an X inside the input box, like the Search pane? | The style needs a real browser engine and the real style sheet. The unit tests read the structure only. The style rules were read in a copy of `app.css`. Nobody has seen the result in the tray. | HT-34 steps 3 to 7 |
-| Does the circle with an X show and hide with the text, also when code sets the text (a click on a log entry, a roll)? | Obsidian's style hides the clear button while the placeholder shows (`:placeholder-shown`). happy-dom does not apply the style. This is INFERRED from the style rules. | HT-34 steps 12, 15 and 16 |
-| Does the native example list still open on focus of a search input? | The mock opens nothing. HT-30 passed on a text input. The input element is another one now. | HT-34 step 4, HT-35 step 2 |
-| Does the input row stay in view while the log scrolls, in the real view? | The scroll needs layout and the real height of the view. The unit tests check only that the input row is outside the log element. | HT-34 steps 18 to 20, HT-35 steps 10 to 12 |
-| Can you hit the circle with an X by touch? | The native width is 28 pixels. The size on a tablet is UNVERIFIED. | HT-35 step 4 |
-| Does the tray draw the reduction line and the rounded result? | The unit tests in `test/core/evaluate.test.ts` cover the values. The tray draws the lines as it did before. Two steps show that the tray shows them. The risk is low. | HT-34 steps 13 and 14 |
+| Does Obsidian's style draw the clear button as a circle with an X inside the input box, like the Search pane? | The style needs a real browser engine and the real style sheet. The unit tests read the structure only. The style rules were read in a copy of `app.css`. Nobody has seen the result in the tray. | HT-34 steps 3 to 11 |
+| Does the circle with an X show and hide with the text, also when code sets the text (a click on a log entry, a roll)? | Obsidian's style hides the clear button while the placeholder shows (`:placeholder-shown`). happy-dom does not apply the style. This is INFERRED from the style rules. | HT-34 steps 20 and 24 |
+| Does the native example list still open on focus of a search input? | The mock opens nothing. HT-30 passed on a text input. The input element is another one now. | HT-34 steps 7 and 8, HT-35 step 2 |
+| Does the input row stay in view while the log scrolls, in the real view? | The scroll needs layout and the real height of the view. The unit tests check only that the input row is outside the log element. | HT-34 steps 28 to 32, HT-35 steps 15 to 19 |
+| Can you hit the circle with an X by touch? | The native width is 28 pixels. The size on a tablet is UNVERIFIED. | HT-35 step 7 |
+| Does the tray draw the reduction line and the rounded-down result? | The unit tests in `test/core/evaluate.test.ts` cover the values. The tray draws the lines as it did before. Two steps show that the tray shows them. The risk is low. | HT-34 steps 21 and 22 |
 
 ## Rank of the new tests
 
@@ -160,7 +160,7 @@ The rank follows the method: the cost of a failure, times its likelihood, times 
 
 | Rank | Test | Cost if wrong | Likelihood | Questions | Minutes | Reason |
 |---|---|---|---|---|---|---|
-| 1 | HT-34 | Medium to high | Medium | 5 | 7 | The tray input is a different element, drawn by Obsidian's style, and nobody has seen it in the tray. Five questions in 7 minutes. The list and the typed roll passed on the old input, so the likelihood of a fault there is lower. |
+| 1 | HT-34 | Medium to high | Medium | 5 | 8 | The tray input is a different element, drawn by Obsidian's style, and nobody has seen it in the tray. Five questions in 8 minutes. The list and the typed roll passed on the old input, so the likelihood of a fault there is lower. |
 | 2 | HT-35 | Medium to high | Medium | 3 | 6 | The tablet is a first-class target (ENV-02). The native circle is 28 pixels wide. The scroll by touch next to the on-screen keyboard is not observed. |
 
 Both tests run in a different sitting, so the rank sets only which fault you learn about first. Run HT-34 first. A fault there can change what HT-35 checks.
@@ -173,15 +173,15 @@ The author walked each new test against the ten items of the method (step G) on 
 
 | Item | HT-34 | HT-35 |
 |---|---|---|
-| Ambiguous step | Pass. Step 13 names the third line under the header and gives its shape. Steps 1 to 3 give a fallback for the Search pane. | Pass. Step 12 names an entry far down the log, and the expected result is the formula `2d6+3`. The input was empty before, so the result can differ. |
+| Ambiguous step | Pass. Step 21 names the third line under the header and gives its shape. Steps 1 and 2 give a fallback for the Search pane. Each step has one Expected line. | Pass. Step 18 names the lowest `2d6+3` entry, so older entries such as `1d20+9` cannot be the target. Each step has one Expected line. |
 | Refers to something that does not exist | Open: the hotkey Ctrl+Shift+F and the left ribbon of the Search pane are UNVERIFIED. The test says so and gives a fallback. | Open: the hide key of the on-screen keyboard is UNVERIFIED. The test says so. |
-| Out of order | Pass. The look checks come first, then the window gets smaller, then the roll and the scroll. | Pass. The log has entries after step 8. |
-| Duplicate of another test or of a unit test | Pass. The unit tests check the structure. The test checks the look and the scroll. Steps 13 and 14 repeat the values of the unit tests on purpose: they show that the tray draws the lines. | Pass. |
+| Out of order | Pass. The look checks come first, then the window gets smaller, then the roll and the scroll. | Pass. The log has entries after step 13. |
+| Duplicate of another test or of a unit test | Pass. The unit tests check the structure. The test checks the look and the scroll. Steps 21 and 22 repeat the values of the unit tests on purpose: they show that the tray draws the lines. | Pass. |
 | Leaves state behind | Pass. Cleanup restores the window and closes the Search pane. The log keeps new entries, as in any run. | Pass. Cleanup clears the input and closes the drawer. The log keeps new entries. |
 | Unobservable expected result | Open: "the two circles look the same" is a judgement by eye. The test puts the two circles in view in turn, and the tester records what differs. | Pass. |
 | Missing precondition | Pass. The log can hold older entries. The steps work with any log. | Pass. Same. No hardware keyboard. |
-| Adds no information | Pass. Each of steps 3 to 7, 12, 15 and 18 to 20 can fail. | Pass. Steps 4 and 10 to 12 can fail. |
-| Expected result cannot occur | Pass. The formula `(8d8 + 16) / 2` always has 8 dice, so the first line lists dice and the third line has the shape `N/2` with N from 24 to 80. The result is N divided by 2, rounded half up, so 12 to 40. | Pass. `2d6+3` gives 5 to 15. |
+| Adds no information | Pass. Each of steps 3 to 11, 14, 20, 24 and 28 to 32 can fail. | Pass. Steps 7, 15, 16, 18 and 19 can fail. |
+| Expected result cannot occur | Pass. The formula `(8d8 + 16) / 2` always has 8 dice, so the first line lists dice and the third line has the shape `N/2` with N from 24 to 80. The result is N divided by 2, rounded down, so 12 to 40. | Pass. `2d6+3` gives 5 to 15. |
 | Console command or snippet not verified | Pass. No command. | Pass. |
 
 Open items: the UNVERIFIED hotkey and ribbon of the Search pane in HT-34, the hide key in HT-35, and the judgement of the two circles. A fresh-eyes review and a first run close them.
@@ -204,7 +204,7 @@ Open items: the UNVERIFIED hotkey and ribbon of the Search pane in HT-34, the hi
 | The keyboard path on a log entry (Tab, then Enter on the entry header) | The unit test `Enter on the entry head fills the input` covers the key logic. The Tab limit of backlog item B14 concerns formulas in a note with properties. Whether it reaches the tray is INFERRED to be no. No hand test. |
 | The look of the example list on a narrow desktop sidebar | A judgement by eye with no pass or fail. |
 | The tap on a calculation line that expands, inside a log entry | The unit test `a click on the expandable dice line expands it and does not refill` covers it in `test/ui/tray-view.test.ts`. A touch makes the same click event. This is INFERRED. |
-| The values of a division in the tray, other than the one case in HT-34 | The unit tests in `test/core/evaluate.test.ts` cover 7/2, 5/2, -7/2, 0.3/0.1 and a comparison. A hand test adds no information. |
+| The values of a division in the tray, other than the one case in HT-34 | The unit tests in `test/core/evaluate.test.ts` cover 7/2, 5/2, (0-7)/2, 3/4, `5*0.5` and a comparison. A hand test adds no information. |
 | The text that **Roll** shows as a tooltip on desktop | UNVERIFIED. A wrong name changes no behaviour. |
 
 ## Evidence of earlier runs

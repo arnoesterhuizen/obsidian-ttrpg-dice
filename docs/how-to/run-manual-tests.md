@@ -4,9 +4,9 @@ Use this guide to test the TTRPG Dice plugin by hand on a desktop and on a table
 
 The guide has 2 tests to run: HT-34 on desktop and HT-35 on tablet. HT means hand test. HT-03, HT-22, HT-30 and HT-31 passed on 2026-12-17. Do not run them again unless the code that they check changes. HT-33 and the other IDs from HT-01 to HT-25, and HT-32, are retired. An ID is never reused.
 
-The plan takes about 25 minutes in 2 sittings. It takes about 20 minutes if you skip the install on desktop. The minutes are estimates. Measure each test and write the minutes in the Note column of the results ledger.
+The plan takes about 26 minutes in 2 sittings. It takes about 21 minutes if you skip the install on desktop. The minutes are estimates. Measure each test and write the minutes in the Note column of the results ledger.
 
-The build under test has source equal to commit `3c855c7` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
+The build under test has source equal to commit `b4a2d32` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
 
 The tray has no control that clears the tray log. This is a known limit. Do not report it.
 
@@ -17,7 +17,7 @@ The rank, the priority and the blocking status of each test are in [Manual test 
 | Sitting | Order | Test | Minutes (estimate) |
 |---|---|---|---|
 | 1, desktop | 0 | Prepare the vault | 7, or 2 if you skip the install |
-| 1, desktop | 1 | HT-34 | 7 |
+| 1, desktop | 1 | HT-34 | 8 |
 | 2, tablet | 0 | Prepare the vault, tablet steps | 5 |
 | 2, tablet | 1 | HT-35 | 6 |
 
@@ -47,7 +47,7 @@ Equal hashes show only that the installed file equals the file in the repository
 2. In the repository root, run `git rev-parse --short HEAD`.
 3. Write down the result. This is the build ID.
 4. Write the build ID in the Environment column of the results ledger.
-5. In the repository root, run `git branch --contains 3c855c7`.
+5. In the repository root, run `git branch --contains b4a2d32`.
    - Expected: the list shows your current branch, marked with `*`.
 6. In the repository root, run `git status --short -- src styles.css manifest.json`.
    - Expected: the command prints nothing.
@@ -123,10 +123,10 @@ The drawer is the panel that holds the tray on a tablet.
 
 ## HT-34 Check the tray input, the fixed input row and the calculation lines (desktop)
 
-- Goal: does the tray input look like the Search pane input, keep the example list and the typed roll, stay in view while the log scrolls, and show the new calculation line `N/2` before the result?
+- Goal: does the tray input look like the Search pane input, keep the example list and the typed roll, stay in view while the log scrolls, and show the new calculation line `N/2` and a result rounded down?
 - Environment: desktop with a mouse and a keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The tray input is empty. The tray log can hold older entries.
-- Precondition: the install or the skip steps are done on this desktop with a build from commit `3c855c7` or later.
+- Precondition: the install or the skip steps are done on this desktop with a build from commit `b4a2d32` or later.
 - Traces to: TRY-01, TRY-03, RES-04, backlog items B16 to B18.
 
 The look of the input, the scroll of the log and the hotkey of the Search pane are UNVERIFIED. Write down what you see.
@@ -138,38 +138,59 @@ Steps:
 3. Type `a` in the input of the Search pane.
    - Expected: a circle with an X shows inside the input box, at the right edge.
 4. Open the tray.
-   - Expected: the input box shows a search icon at the left. No circle with an X shows.
-   - Expected: the example list shows under the input. The first row is `d20`.
-5. Type `kh` in the tray input.
-   - Expected: the list has one row, `2d20kh`.
-   - Expected: a circle with an X shows inside the input box, at the right edge.
-6. Compare the circle of the tray with the circle of the Search pane.
-   - Expected: the two circles look the same.
-7. Look at the **Roll** button (dice icon).
-   - Expected: the button is outside the input box, to the right of it.
-8. Click the row `2d20kh`.
-   - Expected: the input shows `2d20kh`. The list closes.
-9. Click the circle with an X in the tray input.
-   - Expected: the input is empty. The circle is gone.
-10. Make the Obsidian window about 400 pixels high.
-11. Type `(8d8 + 16) / 2` in the tray input.
-12. Press Enter.
-    - Expected: one notice shows a number from 12 to 40. The input is empty. The circle is gone.
-13. Read the third line under the header of the top entry.
+5. Look at the left edge of the tray input.
+   - Expected: a search icon shows inside the input box.
+6. Look at the right edge of the tray input.
+   - Expected: no circle with an X shows.
+7. Look under the tray input.
+   - Expected: the first row of the example list is `d20`.
+8. Type `kh` in the tray input.
+   - Expected: the example list has one row, `2d20kh`.
+9. Look at the right edge of the tray input.
+   - Expected: a circle with an X shows inside the input box.
+10. Compare the circle of the tray with the circle of the Search pane.
+    - Expected: the two circles look the same.
+11. Look at the **Roll** button (dice icon).
+    - Expected: the button is outside the input box, to the right of it.
+12. Click the row `2d20kh`.
+    - Expected: the input shows `2d20kh`.
+13. Look under the tray input.
+    - Expected: the example list is closed.
+14. Click the circle with an X in the tray input.
+    - Expected: the input is empty.
+15. Look at the right edge of the tray input.
+    - Expected: the circle with an X is gone.
+16. Make the Obsidian window about 400 pixels high.
+17. Type `(8d8 + 16) / 2` in the tray input.
+18. Press Enter.
+    - Expected: one notice shows a number from 12 to 40.
+19. Look at the tray input.
+    - Expected: the input is empty.
+20. Look at the right edge of the tray input.
+    - Expected: the circle with an X is gone.
+21. Read the third line under the header of the top entry.
     - Expected: the line has the shape `N/2`. N is a number from 24 to 80.
-14. Read the last line of the top entry.
-    - Expected: the line shows N divided by 2, rounded half up. For N 57, the line shows 29.
-15. Click the top entry of the tray log.
-    - Expected: the input shows `(8d8 + 16) / 2`. The circle with an X shows.
-16. Click the **Roll** button.
-    - Expected: the tray log has one more entry. The input is empty. The circle is gone.
-17. Repeat steps 15 and 16 one time.
-18. Scroll the tray log to its last entry with the mouse wheel.
-    - Expected: the entries move. The input row stays in view at the top of the tray.
-19. If the log does not scroll, make the window lower and scroll again.
-20. Click the formula of the last entry in the tray log.
-    - Expected: the input shows the formula of that entry. The input is in view. You did not scroll.
-21. Click the circle with an X.
+22. Read the last line of the top entry.
+    - Expected: the line shows N divided by 2, rounded down. For N 57, the line shows 28.
+23. Click the top entry of the tray log.
+    - Expected: the input shows `(8d8 + 16) / 2`.
+24. Look at the right edge of the tray input.
+    - Expected: the circle with an X shows.
+25. Click the **Roll** button.
+    - Expected: the tray log has one more entry.
+26. Look at the tray input.
+    - Expected: the input is empty.
+27. Repeat steps 23 and 25 one time.
+28. Scroll the tray log to its last entry with the mouse wheel.
+    - Expected: the entries move.
+29. Look at the top of the tray.
+    - Expected: the input row is in view.
+30. If the log does not scroll, make the window lower and repeat steps 28 and 29.
+31. Click the formula of the last entry in the tray log.
+    - Expected: the input shows the formula of the entry that you clicked.
+32. Look at the top of the tray.
+    - Expected: the input is in view and you did not scroll.
+33. Click the circle with an X.
     - Expected: the input is empty.
 
 Cleanup:
@@ -183,9 +204,9 @@ On failure:
 1. Take a screenshot.
 2. Write down the failed step.
 3. If the circle sits outside the input box, or looks different from the circle of the Search pane, write down what you see.
-4. If the circle stays visible after step 12 or step 16, write that down. The style may depend on the placeholder text of the input.
-5. If the example list does not show in step 4, tell the maintainer before more work on the tray input. Do not build a custom list.
-6. If the input scrolls out of view in step 18, write down the height of the window.
+4. If the circle stays visible after step 19, write that down. The style may depend on the placeholder text of the input.
+5. If the example list does not show in step 7, tell the maintainer before more work on the tray input. Do not build a custom list.
+6. If the input scrolls out of view in step 29, write down the height of the window.
 7. Write down the Obsidian version and the build ID.
 8. Write down what you did to recover.
 
@@ -198,7 +219,7 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 - Goal: on a tablet, can you clear the input with one tap on the circle with an X, and does the input stay in view while the log scrolls?
 - Environment: tablet with no hardware keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The drawer is closed. The tray input is empty.
-- Precondition: the tablet steps of Prepare the vault are done with a build from commit `3c855c7` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
+- Precondition: the tablet steps of Prepare the vault are done with a build from commit `b4a2d32` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
 - Traces to: TRY-01, TRY-03, ENV-02, backlog items B16 and B17.
 
 The native circle with an X is 28 pixels wide. Whether that is enough for a tap is UNVERIFIED. Write down how many taps you needed.
@@ -207,24 +228,37 @@ Steps:
 
 1. Open the tray.
 2. Tap the tray input.
-   - Expected: a search icon shows at the left of the input. The example list shows. The first row is `d20`.
-3. Tap the row `2d6+3`.
-   - Expected: the input shows `2d6+3`. A circle with an X shows inside the input box, at the right edge.
-   - Expected: the **Roll** button (dice icon) is outside the box, to the right.
-4. Tap the circle with an X.
-   - Expected: the input is empty after one tap. The circle is gone.
-5. Tap the tray input.
-6. Tap the row `2d6+3`.
-7. Tap the **Roll** button (dice icon).
-   - Expected: one notice shows a number from 5 to 15. The input is empty.
-8. Repeat steps 5 to 7 three times.
-9. If the on-screen keyboard shows, use the hide key of the keyboard. This is UNVERIFIED.
-10. Swipe up on the tray log.
-    - Expected: the entries move. The input row stays in view at the top of the drawer.
-11. If the entries did not move, repeat steps 5 to 7 two times and swipe up again.
-12. Tap the formula of an entry that is far down the log.
-    - Expected: the input shows `2d6+3`. The input is in view. You did not scroll.
-13. Tap the circle with an X.
+   - Expected: the first row of the example list is `d20`.
+3. Look at the left edge of the tray input.
+   - Expected: a search icon shows inside the input box.
+4. Tap the row `2d6+3`.
+   - Expected: the input shows `2d6+3`.
+5. Look at the right edge of the tray input.
+   - Expected: a circle with an X shows inside the input box.
+6. Look at the **Roll** button (dice icon).
+   - Expected: the button is outside the input box, to the right of it.
+7. Tap the circle with an X.
+   - Expected: the input is empty after one tap.
+8. Look at the right edge of the tray input.
+   - Expected: the circle with an X is gone.
+9. Tap the tray input.
+10. Tap the row `2d6+3`.
+11. Tap the **Roll** button (dice icon).
+    - Expected: one notice shows a number from 5 to 15.
+12. Look at the tray input.
+    - Expected: the input is empty.
+13. Repeat steps 9 to 11 three times.
+14. If the on-screen keyboard shows, use the hide key of the keyboard. This is UNVERIFIED.
+15. Swipe up on the tray log.
+    - Expected: the entries move.
+16. Look at the top of the drawer.
+    - Expected: the input row is in view.
+17. If the entries did not move, repeat steps 9 to 11 two times and swipe up again.
+18. Tap the formula of the lowest `2d6+3` entry in the tray log.
+    - Expected: the input shows `2d6+3`.
+19. Look at the top of the drawer.
+    - Expected: the input is in view and you did not scroll.
+20. Tap the circle with an X.
     - Expected: the input is empty.
 
 Cleanup:
@@ -238,7 +272,7 @@ On failure:
 1. Take a screenshot.
 2. Write down the failed step.
 3. If a tap on the circle needed more than one try, write down the step and the number of taps.
-4. If the input scrolls out of view in step 10, write down what moved.
+4. If the input scrolls out of view in step 16, write down what moved.
 5. If the on-screen keyboard hides the input row, write down what you see.
 6. Write down the Obsidian version and the build ID.
 7. Write down what you did to recover.
@@ -450,7 +484,7 @@ Rules:
 | HT-31 | 2026-12-17 | Tablet, build from commit `e239cc6` or later. The build ID, the Obsidian version and the minutes were not recorded. | Pass | Reported by the user. The steps are not in this guide any more. HT-35 replaces them for the new tray input. | A tap chooses an example. **Roll**, **Clear** and a tap on a log entry work by touch (TRY-01, TRY-03, ENV-02). |
 | HT-32 | | | Not run | Retired 2026-12-17 before any run. The tap on a log entry is step 12 of HT-31. A swipe makes no click event, so a swipe test adds no information. | |
 | HT-33 | | | Not run | Retired 2026-12-17. The user will not run it and accepted `1.16.0` as `minAppVersion` (decision O6). | |
-| HT-34 | | | Not run | New 2026-12-17. | The tray input looks like the Search pane input. The example list and the typed roll still work. The input row stays in view while the log scrolls. The new calculation line `N/2` shows before the result (TRY-01, TRY-03, RES-04). |
+| HT-34 | | | Not run | New 2026-12-17. | The tray input looks like the Search pane input. The example list and the typed roll still work. The input row stays in view while the log scrolls. The new calculation line `N/2` shows before the result, and the result is N divided by 2, rounded down (TRY-01, TRY-03, RES-04). |
 | HT-35 | | | Not run | New 2026-12-17. | One tap on the circle with an X clears the input on a tablet. The input row stays in view while the log scrolls by touch (TRY-01, TRY-03, ENV-02). |
 | HT-24 | | | Not run | Retired 2026-12-17. Priority C. Tab with properties stays a known limit. | |
 | HT-25 | | | Not run | Retired 2026-12-17. Priority C. | |
