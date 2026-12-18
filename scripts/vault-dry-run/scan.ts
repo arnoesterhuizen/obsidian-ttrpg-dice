@@ -258,10 +258,20 @@ function proseLines(lines: string[]): boolean[] {
 /** Source ranges of a line where the reader blocks clicking (code, link text, URLs, math, comments). */
 function blockedSourceRanges(line: string): Interval[] {
 	const out: Interval[] = [];
+	// A link target is never part of the reader text (PE-05), so all of a link is blocked.
+	for (const re of [/!?\[\[[^\]\n]*\]\]/g, /!?\[[^\]\n]*\]\([^)\n]*\)/g]) {
+		for (const m of line.matchAll(re)) out.push({ start: m.index, end: m.index + m[0].length });
+	}
 	try {
 		for (const cell of readSourceLine(line)) {
-			const reader = [...cell.blocked, ...textBlockedIntervals(cell.text)];
-			for (const range of reader) {
+			// Code and tags are one sentinel character in reader text, so the source range
+			// runs from the first source column to the column of the next reader character.
+			for (const range of cell.blocked) {
+				const start = cell.offsets[range.start];
+				const end = cell.offsets[range.end];
+				if (start !== undefined && end !== undefined && end > start) out.push({ start, end });
+			}
+			for (const range of textBlockedIntervals(cell.text)) {
 				const source = toSourceRange(cell, range.start, range.end);
 				if (source.end > source.start) out.push(source);
 			}

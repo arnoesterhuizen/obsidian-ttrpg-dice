@@ -97,6 +97,15 @@ describe("scanVault evaluation, misses and timing", () => {
 		expect(missed.join(" ")).toContain("+3");
 	});
 
+	it("marks a miss inside inline code or link text as blocked, and an open miss as not blocked", () => {
+		const result = scanVault(fixture);
+		const blocked = result.misses.filter((m) => m.inBlocked && m.pattern === "dice").flatMap((m) => m.samples.map((s) => s.text));
+		expect(blocked).toEqual(expect.arrayContaining(["1d6", "2d4", "3d9"]));
+		const open = result.misses.filter((m) => !m.inBlocked).flatMap((m) => m.samples.map((s) => s.text));
+		expect(open).toContain("+3");
+		expect(open).not.toContain("1d6");
+	});
+
 	it("times every note", () => {
 		const result = scanVault(fixture);
 		expect(result.performance.notes).toBe(4);

@@ -27,5 +27,6 @@ export default defineConfig(
 		"versions.json",
 		"vitest.config.ts",
 		"main.js",
+		"scan-output",
 	]),
 );
