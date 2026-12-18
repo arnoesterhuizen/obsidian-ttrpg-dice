@@ -76,7 +76,6 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **On-screen keyboard**: the keyboard that the touch screen draws when a text field has focus.
 - **Partial fill**: a formula that lacks a value, such as `DC 8`. A click puts it in the tray and rolls nothing.
 - **Word operand**: a word after `+` or `plus` that follows a formula, such as `the spell's level` in `1d8 + 3 + the spell's level`, or `PB` in `1d6 + PB`. A click on the formula is a partial fill that ends in `+` (REC-14, B25).
-- **B21 to B25**: backlog items of the vault dry run of 2026-12-18. The user decided all five on 2026-12-18. B21 is the case of `d`, B22 is `DC20`, B23 is `attack bonus is +N` (REC-13), B24 is the old `dice:` markers, and B25 is the word operand (REC-14).
 - **Path**: the way the plugin found a formula. The values are `reading`, `live-preview` and `post-processor-cell`.
 - **PDF**: portable document format.
 - **Pile**: the stack of notices that Obsidian shows on a tablet or a phone when several notices are open at the same time. The user accepts the pile (B12 withdrawn).
