@@ -4,7 +4,7 @@ Items captured during manual testing. Each item names the requirement it touches
 
 ## Status (revision 15)
 
-The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements revision 15 records them. The user then withdrew B12 on the same day (see the table). B1 to B5 are built and merged. HT-30 and HT-31 passed on 2026-12-17, so the example list (B3) is accepted as built. The user then asked for four follow-ups, B16 to B19, built on branch `ui-tweaks-trace-minver` and covered by unit tests. HT-34 and HT-35 check the look.
+The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements revision 15 records them. The user then withdrew B12 on the same day (see the table). B1 to B5 are built and merged. HT-30 and HT-31 passed on 2026-12-17, so the example list (B3) is accepted as built. The user then asked for three follow-ups, B16 to B18, built on branch `ui-tweaks-trace-minver` and covered by unit tests. HT-34 and HT-35 check the look. B19 is an open question about division rounding.
 
 | # | Status | Requirement text in revision 15 |
 |---|---|---|
@@ -45,7 +45,7 @@ Source of every item: the user, after HT-30 and HT-31 passed, with screenshots o
 | B16 | Built, unit tests only | The **Clear** button matches the Search pane: a circle with an X, inside the input box. **Roll** stays outside, to the right. | TRY-01 | Native route: Obsidian's `SearchComponent`. Its own style draws the search icon, the circled X inside the box, and hides the X while the input is empty. No custom button exists. The plugin adds a name, a tab stop and Enter or Space to the native `div`. UNVERIFIED in the app: the look and the touch size (the native width is 28 px). HT-34, HT-35. |
 | B17 | Built, unit tests only | The input row stays fixed at the top of the tray. Only the log scrolls. | TRY-01 | The reason: after a click on an earlier log entry, the input scrolled out of view. The tray has a top block (input row and error) and a log with its own scroll. UNVERIFIED in the app: the scroll. HT-34, HT-35. |
 | B18 | Built, unit tests only | The log shows each reduced group before the result, so `(8d8 + 16) ÷ 2` shows `57/2` before the result. | RES-04 | One line per nesting level, at most 4 lines, applied to every formula with parentheses. A reduction line has the saved kind `sum`, so the saved history keeps its shape. HT-34. |
-| B19 | Built, unit tests only. DECIDED 2026-12-17. | A division rounds down (toward minus infinity), not half up. `57/2` shows 28, not 29. | REC-08, RES-03, RES-04 | The D&D rules round a halved value down. A fractional total that is not a division still rounds half up (Q40). `-7/2` gives -4. The old source formula wrapped the division in `floor(...)`, which the converter dropped. |
+| B19 | Open question Q44. Not built. The user decides. | Should a division round down instead of half up? Example: `(8d8 + 16) ÷ 2` with dice summing to 41 gives `57/2` = 28.5 and shows 29. Round down would show 28. | REC-08, RES-03, RES-04 | The D&D rules round a halved value down. The confirmed rule is round half up (decision 1, Q40). The old source formula wrapped the division in `floor(...)`, which the converter dropped. The code keeps half up until the user answers. |
 
 ## Saved history
 

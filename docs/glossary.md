@@ -17,7 +17,6 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Popover**: a small window that Obsidian shows next to a control, for example the example list under the tray input.
 - **Rank**: the order of the hand tests by information for each minute of your time. Rank 1 gives the most. [Manual test coverage](reference/test-coverage.md) gives the reason for each rank.
 - **Reduction line**: a calculation line that folds each innermost group of parentheses into its value. `57/2` is a reduction line of `(8d8 + 16) ÷ 2`. A formula shows at most 4 of them (RES-04, B18).
-- **Round down**: for a division, go to the next lower whole number, toward minus infinity. `7/2` gives 3 and `-7/2` gives -4 (REC-08, B19). A fractional total that is not a division rounds half up.
 - **Search pane**: the Obsidian pane for search in the left sidebar. The tray input copies its input box (B16). Open it with Ctrl+Shift+F on desktop.
 - **Search box**: Obsidian's `SearchComponent`. It draws an input with a search icon at the left and a circled X clear button inside at the right. The tray input is a search box.
 - **Row**: one line of the example list. It shows a formula and a short hint.

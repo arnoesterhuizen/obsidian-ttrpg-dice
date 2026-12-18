@@ -7,7 +7,7 @@ The file was `docs/spike-testing-revisions.md` before 2026-12-17. The entries be
 ## Tray follow-up tests (2026-12-17, later)
 
 1. HT-30 and HT-31 passed. HT-33 was retired before any run, because the user chose `1.16.0` as `minAppVersion`. The steps of the three tests are in `git show 988f75e:docs/how-to/run-manual-tests.md`.
-2. The tray input became Obsidian's search box, and the input row became fixed (backlog items B16 and B17). The log shows reduction lines and a division rounds down (B18, B19). The new input element makes the steps of HT-30 and HT-31 stale: they name an x icon outside the box.
+2. The tray input became Obsidian's search box, and the input row became fixed (backlog items B16 and B17). The log shows reduction lines (B18). Whether a division rounds down is an open question (B19, Q44); the code rounds half up. The new input element makes the steps of HT-30 and HT-31 stale: they name an x icon outside the box.
 3. Two new tests replace them: HT-34 (desktop, 7 minutes) and HT-35 (tablet, 6 minutes). Each answers a question that the unit tests and the mock cannot answer: the look of the native circle with an X, the scroll of the log, and the tap on a 28 pixel target. Both block the release. Neither blocks development.
 4. The guide has 2 sittings and about 25 minutes. The author walked the new tests against the checklist. A fresh-eyes review and a first run are still to do.
 

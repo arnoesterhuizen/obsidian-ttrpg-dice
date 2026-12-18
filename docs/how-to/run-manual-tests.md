@@ -6,7 +6,7 @@ The guide has 2 tests to run: HT-34 on desktop and HT-35 on tablet. HT means han
 
 The plan takes about 25 minutes in 2 sittings. It takes about 20 minutes if you skip the install on desktop. The minutes are estimates. Measure each test and write the minutes in the Note column of the results ledger.
 
-The build under test has source equal to commit `acc0e9d` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
+The build under test has source equal to commit `3c855c7` or a later commit. Obsidian Sync copies the plugin file `data.json` between your devices. Do not test the tablet and the desktop at the same time.
 
 The tray has no control that clears the tray log. This is a known limit. Do not report it.
 
@@ -47,7 +47,7 @@ Equal hashes show only that the installed file equals the file in the repository
 2. In the repository root, run `git rev-parse --short HEAD`.
 3. Write down the result. This is the build ID.
 4. Write the build ID in the Environment column of the results ledger.
-5. In the repository root, run `git branch --contains acc0e9d`.
+5. In the repository root, run `git branch --contains 3c855c7`.
    - Expected: the list shows your current branch, marked with `*`.
 6. In the repository root, run `git status --short -- src styles.css manifest.json`.
    - Expected: the command prints nothing.
@@ -123,11 +123,11 @@ The drawer is the panel that holds the tray on a tablet.
 
 ## HT-34 Check the tray input, the fixed input row and the calculation lines (desktop)
 
-- Goal: does the tray input look like the Search pane input, keep the example list and the typed roll, stay in view while the log scrolls, and show the new calculation line with a division rounded down?
+- Goal: does the tray input look like the Search pane input, keep the example list and the typed roll, stay in view while the log scrolls, and show the new calculation line `N/2` before the result?
 - Environment: desktop with a mouse and a keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The tray input is empty. The tray log can hold older entries.
-- Precondition: the install or the skip steps are done on this desktop with a build from commit `acc0e9d` or later.
-- Traces to: TRY-01, TRY-03, RES-04, REC-08, backlog items B16 to B19.
+- Precondition: the install or the skip steps are done on this desktop with a build from commit `3c855c7` or later.
+- Traces to: TRY-01, TRY-03, RES-04, backlog items B16 to B18.
 
 The look of the input, the scroll of the log and the hotkey of the Search pane are UNVERIFIED. Write down what you see.
 
@@ -158,7 +158,7 @@ Steps:
 13. Read the third line under the header of the top entry.
     - Expected: the line has the shape `N/2`. N is a number from 24 to 80.
 14. Read the last line of the top entry.
-    - Expected: the line shows N divided by 2, rounded down. For N 57, the line shows 28.
+    - Expected: the line shows N divided by 2, rounded half up. For N 57, the line shows 29.
 15. Click the top entry of the tray log.
     - Expected: the input shows `(8d8 + 16) / 2`. The circle with an X shows.
 16. Click the **Roll** button.
@@ -198,7 +198,7 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 - Goal: on a tablet, can you clear the input with one tap on the circle with an X, and does the input stay in view while the log scrolls?
 - Environment: tablet with no hardware keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The drawer is closed. The tray input is empty.
-- Precondition: the tablet steps of Prepare the vault are done with a build from commit `acc0e9d` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
+- Precondition: the tablet steps of Prepare the vault are done with a build from commit `3c855c7` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
 - Traces to: TRY-01, TRY-03, ENV-02, backlog items B16 and B17.
 
 The native circle with an X is 28 pixels wide. Whether that is enough for a tap is UNVERIFIED. Write down how many taps you needed.
@@ -450,7 +450,7 @@ Rules:
 | HT-31 | 2026-12-17 | Tablet, build from commit `e239cc6` or later. The build ID, the Obsidian version and the minutes were not recorded. | Pass | Reported by the user. The steps are not in this guide any more. HT-35 replaces them for the new tray input. | A tap chooses an example. **Roll**, **Clear** and a tap on a log entry work by touch (TRY-01, TRY-03, ENV-02). |
 | HT-32 | | | Not run | Retired 2026-12-17 before any run. The tap on a log entry is step 12 of HT-31. A swipe makes no click event, so a swipe test adds no information. | |
 | HT-33 | | | Not run | Retired 2026-12-17. The user will not run it and accepted `1.16.0` as `minAppVersion` (decision O6). | |
-| HT-34 | | | Not run | New 2026-12-17. | The tray input looks like the Search pane input. The example list and the typed roll still work. The input row stays in view while the log scrolls. The new calculation line shows and a division rounds down (TRY-01, TRY-03, RES-04, REC-08). |
+| HT-34 | | | Not run | New 2026-12-17. | The tray input looks like the Search pane input. The example list and the typed roll still work. The input row stays in view while the log scrolls. The new calculation line `N/2` shows before the result (TRY-01, TRY-03, RES-04). |
 | HT-35 | | | Not run | New 2026-12-17. | One tap on the circle with an X clears the input on a tablet. The input row stays in view while the log scrolls by touch (TRY-01, TRY-03, ENV-02). |
 | HT-24 | | | Not run | Retired 2026-12-17. Priority C. Tab with properties stays a known limit. | |
 | HT-25 | | | Not run | Retired 2026-12-17. Priority C. | |
