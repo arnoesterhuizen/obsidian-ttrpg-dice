@@ -1,7 +1,8 @@
 // Evaluate a formula against an injected random source.
 //
 // Requirement IDs: REC-01, REC-08 (normalise at roll time, comparison last,
-// round half up on the total and on both comparison sides, Q40), TRY-01
+// round half up on the total and on both comparison sides, Q40; a division
+// rounds down where it happens, Q44), TRY-01
 // (typed formulas, kh kl dh dl), RES-03 (outcome words), RES-04 (trace),
 // REC-05, REC-09, REC-12 (`incomplete` for partial fills), REC-07 (never
 // throws on bad input).
@@ -91,7 +92,8 @@ function apply(op: "+" | "-" | "*" | "/", a: number, b: number): number {
 		case "*":
 			return a * b;
 		case "/":
-			return a / b;
+			// Q44: a division rounds down (toward minus infinity), as the 5e rules halve a value.
+			return Math.floor(a / b);
 	}
 }
 

@@ -182,68 +182,85 @@ describe("decimals: the period is a decimal point only (REC-08, decision 2)", ()
 	});
 });
 
-describe("round half up (REC-08, RES-03, RES-04, Q40)", () => {
-	it("rounds the total: 3.5 gives 4", () => {
+describe("a division rounds down, other fractions round half up (REC-08, RES-03, RES-04, Q40, Q44)", () => {
+	it("rounds a division down: 7 / 2 = 3.5 gives 3", () => {
 		const r = ok(evaluate("(1d8+3)/2", { rng: faces(8, 4) }));
-		expect(r.total).toBe(4);
-		expect(lines(r)).toEqual(["(1d8+3)/2", "(4+3)/2", "7/2", "4"]);
+		expect(r.total).toBe(3);
+		expect(lines(r)).toEqual(["(1d8+3)/2", "(4+3)/2", "7/2", "3"]);
 	});
 
-	it("(8d8 + 16) \u00F7 2 with dice summing to 41 shows 57/2 and 29 (RES-04)", () => {
+	it("(8d8 + 16) \u00F7 2 with dice summing to 41 shows 57/2 and 28 (RES-04, Q44)", () => {
 		const r = ok(evaluate("(8d8 + 16) \u00F7 2", { rng: faces(8, 4, 1, 8, 3, 7, 5, 6, 7) }));
-		expect(r.total).toBe(29);
+		expect(r.total).toBe(28);
 		expect(lines(r)).toEqual([
 			"(8d8 + 16) \u00F7 2",
 			"([4,1,8,3,7,...]+16)/2",
 			"(41+16)/2",
 			"57/2",
-			"29",
+			"28",
 		]);
 	});
 
-	it("rounds the user's worked example: 49 / 2 = 24.5 shows 25", () => {
+	it("rounds the 24.5 example down: dice summing to 33 give 24", () => {
 		const r = ok(evaluate("(8d8 + 16) \u00F7 2", { rng: faces(8, 4, 4, 4, 4, 4, 4, 4, 5) }));
-		// The eight dice sum to 33, so (33 + 16) / 2 = 24.5.
-		expect(r.total).toBe(25);
-		expect(lines(r)[lines(r).length - 1]).toBe("25");
+		expect(r.total).toBe(24);
+		expect(lines(r)[lines(r).length - 1]).toBe("24");
 	});
 
 	it.each([
-		["7/2", 4],
-		["5/2", 3],
-		["-7/2", -3],
+		["7/2", 3],
+		["5/2", 2],
+		["(0-7)/2", -4],
 		["0-5/2", -2],
 		["0-7/2", -3],
 		["1/4", 0],
-		["3/4", 1],
+		["3/4", 0],
 		["10/2", 5],
+		["8/2/2", 2],
+		["9/2/2", 2],
+		["(9/2)*2", 8],
 	])("%s gives %d", (formula, expected) => {
 		expect(ok(evaluate(formula)).total).toBe(expected);
 	});
 
-	it("rounds both sides of a comparison before comparing", () => {
+	it("rounds a negative quotient toward minus infinity: -7 / 2 gives -4", () => {
+		const r = ok(evaluate("(1d1-8)/2", { rng: faces(1, 1) }));
+		expect(r.total).toBe(-4);
+	});
+
+	it("keeps half up for a fraction that is not a division: 5 * 0.5 gives 3", () => {
+		expect(ok(evaluate("5*0.5")).total).toBe(3);
+		expect(ok(evaluate("2.5+0")).total).toBe(3);
+	});
+
+	it("rounds a division down inside a group before the next operation", () => {
+		const r = ok(evaluate("(1d8+3)/2+(1d8+3)/2", { rng: faces(8, 4, 4) }));
+		expect(r.total).toBe(6);
+	});
+
+	it("compares the rounded-down left side: (1d8+3)/2>=4 rolled 4 fails", () => {
 		const r = ok(evaluate("(1d8+3)/2>=4", { rng: faces(8, 4) }));
-		expect(r.outcome).toEqual({ op: ">=", rolled: 4, target: 4, succeeded: true, word: "succeeded" });
-		expect(r.total).toBe(4);
-		expect(lines(r)).toEqual(["(1d8+3)/2>=4", "(4+3)/2>=4", "7/2>=4", "4>=4"]);
+		expect(r.outcome).toEqual({ op: ">=", rolled: 3, target: 4, succeeded: false, word: "failed" });
+		expect(r.total).toBe(3);
+		expect(lines(r)).toEqual(["(1d8+3)/2>=4", "(4+3)/2>=4", "7/2>=4", "3>=4"]);
 	});
 
-	it("rounds the target side too", () => {
-		const r = ok(evaluate("1d6>=7/2", { rng: faces(6, 4) }));
-		expect(r.outcome).toEqual({ op: ">=", rolled: 4, target: 4, succeeded: true, word: "succeeded" });
-		expect(lines(r)).toEqual(["1d6>=7/2", "4>=7/2", "4>=4"]);
+	it("rounds the target side down too", () => {
+		const r = ok(evaluate("1d6>=7/2", { rng: faces(6, 3) }));
+		expect(r.outcome).toEqual({ op: ">=", rolled: 3, target: 3, succeeded: true, word: "succeeded" });
+		expect(lines(r)).toEqual(["1d6>=7/2", "3>=7/2", "3>=3"]);
 	});
 
-	it("a left side of 0.5 rounds to 1 before comparing", () => {
+	it("a left side of 0.5 from a division rounds down to 0 before comparing", () => {
 		const r = ok(evaluate("1d1/2>=1", { rng: faces(1, 1) }));
-		expect(r.outcome?.rolled).toBe(1);
-		expect(r.outcome?.succeeded).toBe(true);
+		expect(r.outcome?.rolled).toBe(0);
+		expect(r.outcome?.succeeded).toBe(false);
 	});
 
-	it("keeps the intermediate lines unrounded", () => {
+	it("keeps the division line unrounded and rounds the result", () => {
 		const r = ok(evaluate("1d1/2", { rng: faces(1, 1) }));
-		expect(lines(r)).toEqual(["1d1/2", "1/2", "1"]);
-		expect(r.total).toBe(1);
+		expect(lines(r)).toEqual(["1d1/2", "1/2", "0"]);
+		expect(r.total).toBe(0);
 	});
 });
 
