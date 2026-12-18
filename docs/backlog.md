@@ -9,7 +9,7 @@ The user accepted B1 to B5 and B12 as requirements on 2026-12-17. Requirements r
 | # | Status | Requirement text in revision 15 |
 |---|---|---|
 | B1 | Built, unit tests only | RES-04 (no repeated formula in the tray log). The tray skips the formula line. The saved lines are unchanged. |
-| B2 | Built, unit tests only | TRY-01 (**Roll** and **Clear** buttons). Obsidian's `ButtonComponent`. |
+| B2 | Built, unit tests only | TRY-01 (**Roll** and **Clear** buttons). **Roll** was a `ButtonComponent`. B20 made it a `div` right decorator. |
 | B3 | Built, unit tests only | TRY-01 (progressive example list, decision O3). Obsidian's `AbstractInputSuggest`. The list holds examples only. It does not repeat the history. Final list: `d20`, `2d20`, `d20+5`, `2d6+3`, `4d6dl`, `2d20kh`, `1d20>=15`. The user has not approved it yet. |
 | B4 | Built, unit tests only | TRY-03 (label [USER]). It works on the tray log only. |
 | B5 | Built, unit tests only | TRY-01 (clear the input only after a successful typed roll, decision O2) |

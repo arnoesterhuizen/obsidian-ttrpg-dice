@@ -123,15 +123,17 @@ The drawer is the panel that holds the tray on a tablet.
 
 ## HT-34 Check the tray input, the fixed input row and the calculation lines (desktop)
 
-- Goal: does the tray input look like the Search pane input, keep the example list and the typed roll, stay in view while the log scrolls, and show the new calculation line `N/2` and a result rounded down?
+- Goal: does the tray input look like the Search pane input with **Roll** inside the box, keep the example list and the typed roll, stay in view while the log scrolls, and show the new calculation line `N/2` and a result rounded down?
 - Environment: desktop with a mouse and a keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The tray input is empty. The tray log can hold older entries.
 - Precondition: the install or the skip steps are done on this desktop with a build from commit `fd482f6` or later.
-- Traces to: TRY-01, TRY-03, RES-04, backlog items B16 to B18.
+- Traces to: TRY-01, TRY-03, RES-04, backlog items B16 to B20.
 
 The look of the input, the scroll of the log and the hotkey of the Search pane are UNVERIFIED. Write down what you see.
 
-The tray uses the DOM of the Search pane, so Obsidian's own style draws **Roll** inside the box. Obsidian's style is expected to move **Roll** to the left of the circle while the input holds text. This is UNVERIFIED. Write down the order that you see.
+The tray uses the DOM of the Search pane, so Obsidian's own style draws **Roll** inside the box. Obsidian's style is expected to move **Roll** to the left of the circle while the input holds text. This is UNVERIFIED. Step 11 asks for the order.
+
+The tray adds no style of its own for the margins and the text space. Steps 34 and 36 can fail for this reason. A failure there is a question for the user about styling, not a bug. This is UNVERIFIED.
 
 Steps:
 
@@ -152,7 +154,7 @@ Steps:
    - Expected: a circle with an X shows inside the input box.
 10. Compare the circle of the tray with the circle of the Search pane.
     - Expected: the two circles look the same.
-11. Look at the **Roll** button (dice icon).
+11. Look at the **Roll** button (dice icon). Write down if it is left or right of the circle with an X.
     - Expected: the button is inside the input box, at the right, next to the circle with an X.
 12. Click the row `2d20kh`.
     - Expected: the input shows `2d20kh`.
@@ -194,8 +196,11 @@ Steps:
     - Expected: the input is in view and you did not scroll.
 33. Click the circle with an X.
     - Expected: the input is empty.
-34. Look at the entries of the tray log.
-    - Expected: the entries sit in the padded result area of the Search pane look, one under the other.
+34. Look at the left edge of the entries in the tray log.
+    - Expected: the entries do not touch the left edge of the tray.
+35. Type `1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4+1d4` in the tray input. Do not press Enter.
+36. Look at the end of the text, near the **Roll** button.
+    - Expected: no text runs under the **Roll** button.
 
 Cleanup:
 
@@ -209,8 +214,8 @@ On failure:
 2. Write down the failed step.
 3. If the circle sits outside the input box, or looks different from the circle of the Search pane, write down what you see.
 4. If the circle stays visible at step 15 or step 20, write that down. The style may depend on the placeholder text of the input.
-5. If a long formula runs under the **Roll** button or the circle, write down the length of the formula.
-6. If the entries of the tray log sit against the edge of the tray, or the tray has a double margin, write down what you see.
+5. If the text runs under the **Roll** button or the circle in step 36, write down how many characters show.
+6. If the entries sit against the edge of the tray in step 34, or the margin at the left looks double the margin of the input row, write down what you see.
 7. If the example list does not show in step 7, tell the maintainer before more work on the tray input. Do not build a custom list.
 8. If the input scrolls out of view in step 29, write down the height of the window.
 9. Write down the Obsidian version and the build ID.
@@ -222,11 +227,11 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
 ## HT-35 Use the tray input box and the fixed input row by touch (tablet)
 
-- Goal: on a tablet, can you clear the input with one tap on the circle with an X, and does the input stay in view while the log scrolls?
+- Goal: on a tablet, can you clear the input with one tap on the circle with an X, roll with one tap on **Roll** inside the box, and does the input stay in view while the log scrolls?
 - Environment: tablet with no hardware keyboard, build under test, scratch vault.
 - Mode or state: the plugin is on. The note is in Reading view. The drawer is closed. The tray input is empty.
 - Precondition: the tablet steps of Prepare the vault are done with a build from commit `fd482f6` or later. Obsidian on the desktop is closed. If a hardware keyboard is connected, disconnect it.
-- Traces to: TRY-01, TRY-03, ENV-02, backlog items B16 and B17.
+- Traces to: TRY-01, TRY-03, ENV-02, backlog items B16, B17 and B20.
 
 The native circle with an X is 28 pixels wide. Whether that is enough for a tap is UNVERIFIED. Write down how many taps you needed.
 
