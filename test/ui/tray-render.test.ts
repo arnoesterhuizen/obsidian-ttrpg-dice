@@ -94,6 +94,14 @@ describe("history", () => {
 		expect(el.querySelector(".ttrpg-tray-line-result")?.textContent).toBe("12");
 	});
 
+	it("draws an entry with Obsidian's search-result class next to the plugin class", () => {
+		const history = new RollHistory();
+		const result = ok("1d20+5", faces(20, 7));
+		const el = renderEntry(document, history.add(result.formula, result));
+		expect(el.classList.contains("search-result")).toBe(true);
+		expect(el.classList.contains("ttrpg-tray-entry")).toBe(true);
+	});
+
 	it("is not interactive without a use callback", () => {
 		const history = new RollHistory();
 		const result = ok("1d6", faces(6, 3));

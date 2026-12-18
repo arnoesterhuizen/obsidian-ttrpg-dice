@@ -21,7 +21,7 @@
 // UNVERIFIED on a device: that a hidden leaf stays unrevealed and unfocused
 // (S47-4 to S47-6, S47-15).
 
-import { ButtonComponent, ItemView, SearchComponent, type WorkspaceLeaf } from "obsidian";
+import { ItemView, SearchComponent, setIcon, type WorkspaceLeaf } from "obsidian";
 import { rollTyped, type ActivateDeps } from "../interaction/activate";
 import { ExampleSuggest } from "./example-suggest";
 import { renderHistory } from "./tray-render";
@@ -57,14 +57,19 @@ export class TrayView extends ItemView {
 		this.contentEl.empty();
 		this.contentEl.addClass("ttrpg-tray");
 
+		// The DOM of the Search pane, so Obsidian's own search styles apply
+		// (TRY-01): `search-row` holds the search box, and **Roll** sits inside
+		// the box as a right decorator, like **Match case** in the Search pane.
 		const row = doc.createElement("div");
-		row.className = "ttrpg-tray-input-row";
-		// Obsidian's own search box, as in the Search pane (TRY-01, B2): the
-		// input, a search icon at the left and a circled-X clear button inside
-		// the box at the right. Obsidian's CSS shows the clear button only while
-		// the input holds text (`:placeholder-shown`), so the plugin does not.
+		row.className = "search-row ttrpg-tray-input-row";
+		// Obsidian's own search box (TRY-01, B2): the input, a search icon at
+		// the left and a circled-X clear button inside the box at the right.
+		// Obsidian's CSS shows the clear button only while the input holds text
+		// (`:placeholder-shown`), so the plugin does not.
 		const search = new SearchComponent(row).setPlaceholder("Formula, for example 2d20kh+5");
 		const input = search.inputEl;
+		const box = input.parentElement as HTMLElement;
+		box.classList.add("ttrpg-tray-input-container");
 		input.classList.add("ttrpg-tray-input");
 		input.spellcheck = false;
 		input.autocapitalize = "off";
@@ -76,27 +81,37 @@ export class TrayView extends ItemView {
 		clearEl.setAttribute("role", "button");
 		clearEl.setAttribute("tabindex", "0");
 		clearEl.setAttribute("aria-label", "Clear");
-		const roll = new ButtonComponent(row)
-			.setIcon("dices")
-			.setTooltip("Roll")
-			.setClass("clickable-icon")
-			.setClass("ttrpg-tray-roll")
-			.onClick(() => this.rollInput());
-		roll.buttonEl.setAttribute("aria-label", "Roll");
+		// Roll is a div, so it needs the button role, a tab stop and keys (INT-03).
+		const rollEl = doc.createElement("div");
+		rollEl.className = "input-right-decorator clickable-icon ttrpg-tray-roll";
+		rollEl.setAttribute("role", "button");
+		rollEl.setAttribute("tabindex", "0");
+		rollEl.setAttribute("aria-label", "Roll");
+		setIcon(rollEl, "dices");
+		box.appendChild(rollEl);
 		const error = doc.createElement("div");
 		error.className = "ttrpg-tray-error";
 		error.setAttribute("role", "alert");
 		const history = doc.createElement("div");
-		history.className = "ttrpg-tray-history";
+		history.className = "search-result-container ttrpg-tray-history";
+		const entries = doc.createElement("div");
+		entries.className = "search-results-children ttrpg-tray-entries";
+		history.appendChild(entries);
 		// The input row and the error stay fixed at the top; only the history
 		// scrolls (TRY-01, as in the Search pane).
-		const top = doc.createElement("div");
-		top.className = "ttrpg-tray-top";
-		top.append(row, error);
-		this.contentEl.append(top, history);
+		this.contentEl.append(row, error, history);
 		this.inputEl = input;
 		this.errorEl = error;
-		this.historyEl = history;
+		this.historyEl = entries;
+
+		this.registerDomEvent(rollEl, "click", () => this.rollInput());
+		this.registerDomEvent(rollEl, "keydown", (evt) => {
+			if (evt.isComposing) return;
+			if (evt.key === "Enter" || evt.key === " ") {
+				evt.preventDefault();
+				this.rollInput();
+			}
+		});
 
 		this.registerDomEvent(input, "keydown", (evt) => {
 			// Do not roll while an input method is composing text.

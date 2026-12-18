@@ -95,7 +95,7 @@ export function renderTraceLine(doc: Document, line: TraceLine): HTMLElement {
  */
 export function renderEntry(doc: Document, entry: HistoryEntry, onUse?: (formula: string) => void): HTMLElement {
 	const item = doc.createElement("div");
-	item.className = "ttrpg-tray-entry";
+	item.className = "search-result ttrpg-tray-entry";
 	const head = doc.createElement("div");
 	head.className = "ttrpg-tray-entry-head";
 	if (onUse) {

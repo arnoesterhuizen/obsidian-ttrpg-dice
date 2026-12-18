@@ -44,40 +44,19 @@
 .ttrpg-tray {
 	display: flex;
 	flex-direction: column;
-	gap: var(--size-4-2);
-	/* The view body does not scroll; the history does. */
+	/* The view body does not scroll; the history does. The input row and the error stay at the top (TRY-01). */
 	overflow: hidden;
 }
 
-/* The input row and the error stay at the top; only the history scrolls (TRY-01). */
-.ttrpg-tray-top {
-	flex: 0 0 auto;
-	display: flex;
-	flex-direction: column;
-	gap: var(--size-4-2);
-}
-
-.ttrpg-tray-input-row {
-	display: flex;
-	align-items: center;
-	gap: var(--size-4-1);
-}
-
-/* Obsidian's own search box: icon at the left, circled-X clear button inside at the right. */
-.ttrpg-tray-input-row .search-input-container {
+/* The search row (`search-row`) and the search box (`search-input-container`) come from Obsidian. */
+/* Only the grow is the plugin's: Obsidian grows the box with `global-search-input-container`, which the tray does not use. */
+.ttrpg-tray-input-container {
 	flex: 1 1 auto;
 	min-width: 0;
 }
 
-/* The roll button keeps the height of the input, so it is easy to hit by touch. */
-.ttrpg-tray-input-row .clickable-icon {
-	flex: 0 0 auto;
-	min-height: var(--input-height);
-	min-width: var(--input-height);
-	justify-content: center;
-}
-
-.ttrpg-tray-clear:focus-visible {
+.ttrpg-tray-clear:focus-visible,
+.ttrpg-tray-roll:focus-visible {
 	outline: 2px solid var(--background-modifier-border-focus);
 }
 
@@ -108,10 +87,13 @@
 	display: none;
 }
 
+/* Obsidian's `search-result-container` gives the padding and the grow. Only the history scrolls. */
 .ttrpg-tray-history {
-	flex: 1 1 auto;
 	min-height: 0;
 	overflow-y: auto;
+}
+
+.ttrpg-tray-entries {
 	display: flex;
 	flex-direction: column;
 	gap: var(--size-4-3);

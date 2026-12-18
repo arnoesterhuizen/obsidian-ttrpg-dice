@@ -124,8 +124,8 @@ describe("TrayView typed formulas (TRY-01)", () => {
 	});
 });
 
-function rollButton(view: TrayView): HTMLButtonElement {
-	return view.contentEl.querySelector<HTMLButtonElement>(".ttrpg-tray-roll")!;
+function rollButton(view: TrayView): HTMLElement {
+	return view.contentEl.querySelector<HTMLElement>(".ttrpg-tray-roll")!;
 }
 
 function clearButton(view: TrayView): HTMLElement {
@@ -193,14 +193,44 @@ describe("TrayView Roll and Clear buttons (TRY-01, B2)", () => {
 		expect(clearButton(view).classList.contains("search-input-clear-button")).toBe(true);
 	});
 
-	it("keeps the Roll button outside the input container, to its right", async () => {
+	it("puts Roll inside the input container as a right decorator, after the clear button", async () => {
 		const { deps } = make();
 		const view = await openView(deps);
 		const box = input(view).closest(".search-input-container")!;
 		const roll = rollButton(view);
-		expect(box.contains(roll)).toBe(false);
-		expect(roll.parentElement).toBe(box.parentElement);
-		expect(box.compareDocumentPosition(roll) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(roll.parentElement).toBe(box);
+		expect(roll.tagName).toBe("DIV");
+		expect(roll.classList.contains("input-right-decorator")).toBe(true);
+		expect(roll.classList.contains("clickable-icon")).toBe(true);
+		expect([...box.children]).toEqual([input(view), clearButton(view), roll]);
+	});
+
+	it("gives Roll the button role and a tab stop", async () => {
+		const { deps } = make();
+		const view = await openView(deps);
+		expect(rollButton(view).getAttribute("role")).toBe("button");
+		expect(rollButton(view).getAttribute("tabindex")).toBe("0");
+	});
+
+	it("Enter or Space on Roll rolls once, another key does not", async () => {
+		const { deps } = make();
+		const view = await openView(deps);
+		type(view, "1d1+5");
+		press(rollButton(view), "a");
+		expect(deps.history.list()).toHaveLength(0);
+		press(rollButton(view), "Enter");
+		expect(deps.history.list()).toHaveLength(1);
+		type(view, "1d1+6");
+		press(rollButton(view), " ");
+		expect(deps.history.list()).toHaveLength(2);
+	});
+
+	it("keeps the input attributes: the go key hint, the name and the type", async () => {
+		const { deps } = make();
+		const view = await openView(deps);
+		expect(input(view).getAttribute("enterkeyhint")).toBe("go");
+		expect(input(view).getAttribute("aria-label")).toBe("Dice formula");
+		expect(input(view).type).toBe("search");
 	});
 
 	it("gives the Clear button a name, a tab stop and the button role", async () => {
@@ -245,19 +275,48 @@ describe("TrayView Roll and Clear buttons (TRY-01, B2)", () => {
 });
 
 describe("TrayView layout: the input row stays fixed, the log scrolls (TRY-01)", () => {
-	it("puts the input row and the error before the history, outside the history element", async () => {
+	it("has the Search pane structure: search row, error, history, with no top wrapper", async () => {
+		const { deps } = make();
+		const view = await openView(deps);
+		const content = view.contentEl;
+		expect(content.classList.contains("ttrpg-tray")).toBe(true);
+		const [row, err, history] = [...content.children] as HTMLElement[];
+		expect(content.children).toHaveLength(3);
+		expect(row!.className).toBe("search-row ttrpg-tray-input-row");
+		expect(err!.className).toBe("ttrpg-tray-error");
+		expect(err!.getAttribute("role")).toBe("alert");
+		expect(history!.className).toBe("search-result-container ttrpg-tray-history");
+		expect(content.querySelector(".ttrpg-tray-top")).toBeNull();
+		const box = row!.firstElementChild as HTMLElement;
+		expect(row!.children).toHaveLength(1);
+		expect(box.className).toBe("search-input-container ttrpg-tray-input-container");
+		expect(box.contains(input(view))).toBe(true);
+		const entriesEl = history!.firstElementChild as HTMLElement;
+		expect(history!.children).toHaveLength(1);
+		expect(entriesEl.className).toBe("search-results-children ttrpg-tray-entries");
+	});
+
+	it("keeps the input row and the error outside the history element", async () => {
 		const { deps } = make();
 		const view = await openView(deps);
 		const history = view.contentEl.querySelector(".ttrpg-tray-history")!;
-		const top = view.contentEl.querySelector(".ttrpg-tray-top")!;
-		expect(top.contains(input(view))).toBe(true);
-		expect(top.contains(rollButton(view))).toBe(true);
-		expect(top.contains(view.contentEl.querySelector(".ttrpg-tray-error"))).toBe(true);
+		const row = view.contentEl.querySelector(".ttrpg-tray-input-row")!;
+		const err = view.contentEl.querySelector(".ttrpg-tray-error")!;
 		expect(history.contains(input(view))).toBe(false);
-		expect(top.contains(history)).toBe(false);
-		expect(top.parentElement).toBe(view.contentEl);
-		expect(history.parentElement).toBe(view.contentEl);
-		expect(top.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(history.contains(row)).toBe(false);
+		expect(history.contains(err)).toBe(false);
+		expect(row.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+		expect(err.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+	});
+
+	it("draws each log entry as a search-result inside the entries element", async () => {
+		const { deps } = make();
+		const view = await openView(deps);
+		type(view, "1d1+5");
+		press(input(view), "Enter");
+		const entry = view.contentEl.querySelector(".ttrpg-tray-entries > .ttrpg-tray-entry")!;
+		expect(entry).not.toBeNull();
+		expect(entry.classList.contains("search-result")).toBe(true);
 	});
 
 	it("keeps entries inside the history element after a roll", async () => {
@@ -267,7 +326,7 @@ describe("TrayView layout: the input row stays fixed, the log scrolls (TRY-01)",
 		press(input(view), "Enter");
 		const history = view.contentEl.querySelector(".ttrpg-tray-history")!;
 		expect(history.querySelectorAll(".ttrpg-tray-entry")).toHaveLength(1);
-		expect(view.contentEl.querySelector(".ttrpg-tray-top")!.querySelector(".ttrpg-tray-entry")).toBeNull();
+		expect(view.contentEl.querySelector(".ttrpg-tray-input-row")!.querySelector(".ttrpg-tray-entry")).toBeNull();
 	});
 });
 
