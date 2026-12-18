@@ -43,11 +43,16 @@ export const EXAMPLES: readonly Example[] = [
 
 /**
  * The examples to offer for the text in the input. Blank text gives every
- * example in order. Other text keeps the examples whose formula contains it,
- * ignoring case. The hint text is not searched.
+ * example in order. Other text keeps the examples whose formula or hint
+ * contains it, ignoring case (user decision of 2026-12-17). The rows stay in
+ * list order: a formula match does not rank above a hint match.
  */
 export function matchExamples(query: string): Example[] {
 	const needle = query.trim().toLowerCase();
 	if (needle === "") return [...EXAMPLES];
-	return EXAMPLES.filter((example) => example.formula.toLowerCase().includes(needle));
+	return EXAMPLES.filter(
+		(example) =>
+			example.formula.toLowerCase().includes(needle) ||
+			example.hint.toLowerCase().includes(needle),
+	);
 }
