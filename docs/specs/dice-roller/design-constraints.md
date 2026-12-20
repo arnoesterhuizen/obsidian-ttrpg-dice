@@ -135,7 +135,7 @@ Feasible with limits.
 
 1. Body text, lists, headings and callout text: feasible with `Decoration.mark`. The text does not change. Source mode returns no decorations. Never use `Decoration.replace` for formulas. It hides the source and breaks editing (PE-01, INT-02).
 2. Plain tables: a table is a widget and editor decorations do not reach inside it (verified, a forum bug report). Each cell goes through the post-processor. Tables use the Reading-mode path run per cell, without source offsets.
-3. Unverified, and three forum sources conflict. The open point is whether the callout stat tables of the vault (2,704 notes with a `> | Save |` or `> | Mod |` row, and 0 notes with an unquoted such row) are pipe text lines (editor path) or a widget (post-processor path). Manual test S2-T1 decides it. The plugin needs both paths either way.
+3. Unverified, and three forum sources conflict. The open point is whether the callout stat tables of the vault are pipe text lines (editor path) or a widget (post-processor path). The vault has 2,704 notes with a `> | Save |` or `> | Mod |` row, and 0 notes with an unquoted such row. Manual test S2-T1 decides it. The plugin needs both paths either way.
 4. The syntax-tree token names (`inline-code`, `hmd-codeblock`, `hmd-frontmatter`, link tokens) come from other plugins' sources and not from Obsidian documentation. A debug dump is part of the prototype.
 5. Click options in an editable line were Q39 (decided: roll on `click`, the editor places the caret).
 6. Keyboard activation conflicts with editing (Q38: an editor command in editable lines).
