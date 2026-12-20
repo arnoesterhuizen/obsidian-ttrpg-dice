@@ -89,12 +89,6 @@ export class Notice {
 	}
 }
 
-export const Platform = {
-	isMobile: false,
-	isTablet: false,
-	isDesktopApp: true,
-};
-
 export const apiVersion = "test";
 
 /** View stand-in: a content element, DOM event wiring and recorded cleanups. */
