@@ -17,7 +17,7 @@ This part summarises the vault evidence behind the requirements. The old file he
 ## Old plugin use (baseline)
 
 - 55,415 inline markers in 7,163 notes of 15,922 notes. Every marker was a plain `` `dice:...` ``. No `dice+:`, `dice-:`, `dice-mod:` or fenced `dice` block existed.
-- Four syntax families made up almost all markers: a modifier shown first (`|mod`, 31,251), an average shown first (`|avg`, 11,123), unflagged markers (10,251 plus 1,928 table rolls), and check rolls (`|check`, 869).
+- Four syntax families made up almost all markers. They were a modifier shown first (`|mod`, 31,251) and an average shown first (`|avg`, 11,123). They were also unflagged markers (10,251 plus 1,928 table rolls) and check rolls (`|check`, 869).
 - Dice notation was basic: `NdN`, `dN`, `+ - * /`, and parentheses. The only advanced notation was `kh` (4 hand-authored markers).
 - Division appeared in 26 reduced-threat hit-point formulas. In the snapshot they read `63 ((15d10 + 45) ÷ 2)` and the `floor(` wrapper was gone.
 - About 95 baseline formulas held tokens that the lexer could not evaluate: `summonSpellLevel`, `PB`, `floor((...) ÷ 2)`, prompt placeholders and `1,000`. The user fixed or is fixing the first four in the converter. What remains for the new plugin is `×`, `÷` and the thousands separator (REC-08).
@@ -89,7 +89,7 @@ Note on quoting: numbers quoted from the vault in the spec (`10 000`, `1 000`, `
 
 ## Generator emission sites (revision 2)
 
-All of these sat behind one generator switch (`Config.dice_roller`). The analysis does not cover the setting. The generator can write plain book text for the cases that the author checked: `{@damage 2d6}` writes `2d6`, `{@hit 7}` writes `+7`, `{@recharge 5}` writes `Recharge 5-6`, `{@chance 25}` writes `25 percent`, and the table header has no prefix (code read in `tag_renderer.py` and `table_renderer.py`).
+All of these sat behind one generator switch (`Config.dice_roller`). The analysis does not cover the setting. The generator can write plain book text for the cases that the author checked. `{@damage 2d6}` writes `2d6` and `{@hit 7}` writes `+7`. `{@recharge 5}` writes `Recharge 5-6` and `{@chance 25}` writes `25 percent`. The table header has no prefix (code read in `tag_renderer.py` and `table_renderer.py`).
 
 Converter work items of the user (not plugin requirements): write `135 (15d12 + 75)` instead of the collapsed `|avg` form (the plain text form already shows it). Replace `summonSpellLevel`, `PB`, `floor` and prompt placeholders with plain text. Done: a configurable thousands separator. The filter `save_roll` writes `|noparens` (misspelt), and a search found no caller. The origin of the 14 baseline `|noparens` instances is not traced. Hand-authored notes are the likely source (unverified). The user removed them.
 
