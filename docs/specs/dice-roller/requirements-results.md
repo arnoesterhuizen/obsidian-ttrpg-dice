@@ -16,7 +16,7 @@ Behaviour:
 - The notice shows the total only. For a check roll it shows the total and the outcome `failed` or `succeeded` (RES-03). The tray holds the steps (RES-04).
 - A click does two things. It populates the tray and shows the notice. It has no other side effect. Nothing is copied to the clipboard, nothing is written to the note, and nothing is stored except the roll history of the tray (TRY-02).
 - The tray does not open by default, and its input is not focused on click (Q11, Q23). This holds whether the tray is visible, hidden or collapsed. "By default" is the user's wording. It leaves room for a later opt-in setting that no requirement asks for now.
-- Exception: some clicks fill the tray input and do not roll. These are a click on `DC N plus ...` or `DC N + ...` (REC-09), on a cumulative percent chance (REC-05), on a `+N bonus` or `-N penalty` phrase (REC-12), and on a formula that `+` or `plus` and a word follow (REC-14). There is no roll result. The click shows a short notice that a formula is waiting in the tray (Q23, option b). The tray still does not open and its input is not focused.
+- Exception: some clicks fill the tray input and do not roll. These are a click on `DC N plus ...` or `DC N + ...` (REC-09) and on a cumulative percent chance (REC-05). They are also a click on a `+N bonus` or `-N penalty` phrase (REC-12) and on a formula that `+` or `plus` and a word follow (REC-14). There is no roll result. The click shows a short notice that a formula is waiting in the tray (Q23, option b). The tray still does not open and its input is not focused.
 
 Notices (decision of 2026-12-17):
 
