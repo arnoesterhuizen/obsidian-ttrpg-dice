@@ -7,7 +7,7 @@ Do the steps on desktop. Use a scratch vault.
 ## Before you start
 
 - Install the build that has the fix (commit `3f80b84` or later) in the scratch vault.
-- Copy `docs/spike-test-note.md` into the vault.
+- Copy `test/fixtures/test-note.md` into the vault.
 
 ## Steps
 
@@ -18,7 +18,7 @@ Do the steps on desktop. Use a scratch vault.
 5. Turn off **TTRPG Dice**.
 6. Turn on **TTRPG Dice**.
 7. Close **Settings**.
-8. Open `spike-test-note.md` in Reading view.
+8. Open `test-note.md` in Reading view.
 9. Click `+9` in Section 1 one time.
    - Expected: a notice shows one number from 10 to 29.
 10. Open the tray with the command **Open dice tray**.

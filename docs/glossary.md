@@ -97,7 +97,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Scratch vault**: a vault that you create only for these tests. Never test in your real vault.
 - **Search box**: Obsidian's `SearchComponent`. It draws an input with a search icon at the left and a circled X clear button inside at the right. The tray input is a search box.
 - **Search pane**: the Obsidian pane for search in the left sidebar. The tray copies its DOM, so Obsidian's search styles apply (B16, B20). Open it with Ctrl+Shift+F on desktop.
-- **Section**: a part of `spike-test-note.md` under a heading such as `Section 18`.
+- **Section**: a part of `test-note.md` under a heading such as `Section 18`.
 - **Selection handle**: the drag marker at each end of selected text on a tablet.
 - **Sentinel entry**: the top entry of the tray log that you write down before your first roll in a test. New entries show above it. You count new entries from it.
 - **Shape version**: a version number inside the saved tray log. It tells the code which shape the saved entries have. The saved tray log has none. The decision (backlog item B15): add one in the same change that first alters the saved shape.

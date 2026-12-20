@@ -53,7 +53,7 @@ Equal hashes show only that the installed file equals the file in the repository
    - Expected: the command prints nothing.
    - If it prints file names, write the file names in the Note column of the results ledger.
 7. Create a scratch vault. Do not use your real vault.
-8. Copy `docs/spike-test-note.md` into the vault.
+8. Copy `test/fixtures/test-note.md` into the vault.
 9. Open **Settings → Community plugins**.
 10. If the button **Turn on community plugins** shows, select it.
 11. Close **Settings**.
@@ -349,7 +349,7 @@ Steps:
 9. Click a blank area of the settings tab to leave the field.
    - Expected: the field shows 7.
 10. Close **Settings**.
-11. Open `spike-test-note.md` in Reading view.
+11. Open `test-note.md` in Reading view.
 12. Look at the top entry of the tray log.
     - Expected: the entry header has the formula `1d1+3` and the result `4`.
 13. If the tray log has fewer than 3 entries, write down every entry.
@@ -363,8 +363,8 @@ Steps:
 20. Wait 5 seconds.
 21. Start Obsidian and open the scratch vault.
 22. Look at the tab of the note.
-23. If `spike-test-note.md` is not open in Reading view, write that down.
-24. Open `spike-test-note.md` in Reading view.
+23. If `test-note.md` is not open in Reading view, write that down.
+24. Open `test-note.md` in Reading view.
     - Expected: Obsidian restores the note in Reading view. A different state is a record, not a failure.
 25. Open the tray.
     - Expected: the entries have the same header formulas, the same results and the same order as the list from step 15.
@@ -406,7 +406,7 @@ Result: [ ] pass  [ ] fail  [ ] blocked. Device: ___ Date and note: ______
 
 Steps:
 
-1. Open `spike-test-note.md`.
+1. Open `test-note.md`.
 2. If the note is in an editing mode, switch to Reading view. Use the procedure Switch to Reading view.
 3. Open the tray.
 4. If the tray log is empty, write down none.
@@ -433,8 +433,8 @@ Steps:
 21. Wait 5 seconds.
 22. Start Obsidian and open the scratch vault.
 23. Look at the tab of the note.
-24. If `spike-test-note.md` is not open in Reading view, write that down.
-25. Open `spike-test-note.md` in Reading view.
+24. If `test-note.md` is not open in Reading view, write that down.
+25. Open `test-note.md` in Reading view.
     - Expected: Obsidian restores the note in Reading view. A different state is a record, not a failure.
 26. Open the tray.
     - Expected: the entries have the same header formulas, the same results and the same order as the list from step 12.

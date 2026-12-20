@@ -2,12 +2,12 @@
 title: "+1 All-Purpose Tool"
 id: "0d7"
 bonus_weapon: "+1"
-tags: [spike-test]
+tags: [test-note]
 ---
 
-# TTRPG Dice spike test note
+# TTRPG Dice test note
 
-Copy this whole note into a scratch vault (never your real vault). It holds the real text shapes from the spike corpus, each with the corpus case ids and the result a click should give.
+Copy this whole note into a scratch vault (never your real vault). It holds the real text shapes from the corpus, each with the corpus case ids and the result a click should give.
 
 Sections 1 to 12 are plain text shapes, tested in Reading mode. Sections 13 and 14 mix Reading mode and Live Preview. Sections 15 to 17 are tables and stat blocks. Section 18 is the twenty-span list. Each heading ends with the mode to test in.
 

@@ -1,4 +1,4 @@
-// The recogniser finds the spans that docs/spike-test-note.md promises, per
+// The recogniser finds the spans that test/fixtures/test-note.md promises, per
 // section (REC-01 to REC-07, ENV-01).
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -55,7 +55,7 @@ function scannedBySection(note: string): Record<string, number> {
 }
 
 describe("the test note and the per-section counts the protocol quotes", () => {
-	const note = readFileSync(join(here, "..", "..", "docs", "spike-test-note.md"), "utf8");
+	const note = readFileSync(join(here, "..", "fixtures", "test-note.md"), "utf8");
 
 	it("the recogniser finds as many spans per section as the Expect lines promise", () => {
 		expect(scannedBySection(note)).toEqual(expectedBySection(note));

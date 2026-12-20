@@ -26,7 +26,7 @@ For terms and abbreviations, see the [Glossary](glossary.md).
 - [Handover](handover.md): the current state, the decisions and the next steps. Read it first.
 - [Backlog](backlog.md): the items from manual testing and their status.
 - [Product build plan](product-build-plan.md): the milestones, the open decisions and the product test strategy.
-- [Spike test note](spike-test-note.md): a fixture. A unit test reads it and checks its span counts. Do not delete it while that test exists.
+- [Test note](../test/fixtures/test-note.md): a fixture. A unit test reads it and checks its span counts. Do not delete it while that test exists.
 
 ## History
 
