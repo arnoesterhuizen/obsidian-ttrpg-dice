@@ -1,6 +1,6 @@
 # Glossary
 
-This glossary defines the abbreviations and project terms of the documents in this folder. It is one shared file. Link to it from each document. Do not repeat these definitions inline. The entries are in alphabetical order. Each entry has one line.
+This glossary defines the abbreviations and project terms of the documents in this folder. It is one shared file. Link to it from each document. Do not repeat these definitions inline. Each entry has one line. The entries are not sorted (inference: they grew with the documents).
 
 ## Terms and abbreviations
 
@@ -119,4 +119,6 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **UNVERIFIED**: a label for an expected result that depends on how Obsidian behaves. Only a run in Obsidian can confirm it.
 - **URL**: uniform resource locator, a web address.
 - **Widget**: a rendered block that Live Preview draws in place of the source text, for example a table.
+- **Live region**: a hidden element of the plugin that announces each result to assistive technology (INT-03).
+- **Pending formula**: the text that a partial fill leaves for the tray input. It lives in memory only. The tray reads it once (REC-12).
 - **Word operand**: a word after `+` or `plus` that follows a formula, such as `the spell's level` in `1d8 + 3 + the spell's level`, or `PB` in `1d6 + PB`. A click on the formula is a partial fill that ends in `+` (REC-14, B25).

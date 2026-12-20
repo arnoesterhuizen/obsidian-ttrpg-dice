@@ -108,7 +108,7 @@ Recommendation: Option C. The uncertainties that decide the first release are ta
 ### 3.2 Findings that need action
 
 1. Before M0, `CONTRIBUTING.md` named revision 11 of the requirements, `AGENTS.md` named the previous revision, and `README.md` named revision 11 and said "skeleton, not usable yet". M0 set all three names to revision 15. [VERIFIED when written] Requirement section 10.4 item 10 already lists the first.
-2. The corpus exists twice: `spikes/corpus.json` (built by `spikes/scripts/build-corpus.mjs`) and `test/fixtures/corpus.json` (the copy the tests read). They match now. They can drift. [VERIFIED for equality]
+2. The corpus exists twice: `spikes/corpus.json` (built by `spikes/scripts/build-corpus.mjs`) and `test/fixtures/corpus.json` (the copy the tests read). They matched then. Later update: the spike copy and its builder are removed, and `test/fixtures/corpus.json` is the only copy.
 3. The repository has no git remote and no `.github` folder. Nothing is pushed and no release workflow exists. [VERIFIED, `git remote -v` printed nothing, `git ls-tree` shows no `.github`]
 4. Every device result is for Obsidian 1.16.1. The installer is 1.15.0. The user's `obsidian.json` has `"insider": true`. GitHub has no `v1.16.1` release. [VERIFIED, `desktop-test-tooling.md`, section 2]
 5. The real vault `out` already had `ttrpg-dice` in `community-plugins.json`, with a `main.js` equal to the repository build, at the time of that report. [VERIFIED by that report, may have changed]
@@ -179,13 +179,13 @@ Work:
 - The user answers D1, D2 and D3 and the points in section 9 that block M1 to M3.
 - Write revision 15 of the requirements: accept B1 to B5 and B12, label TRY-03 as [USER], record the decisions, close Q-numbers if any open.
 - Correct the stale revision numbers in `CONTRIBUTING.md` and `README.md`. Update `docs/handover.md`.
-- Decide where the corpus lives. Keep `test/fixtures/corpus.json` as the only copy, or generate it from `spikes/` in the test setup.
+- Decide where the corpus lives. Done: `test/fixtures/corpus.json` is the only copy, and the `spikes/` folder is removed.
 
 Reuses: all prototype modules unchanged. Replaces: nothing.
 
 Risks:
 - The handover lesson says a document edit needs a separate reviewer. [VERIFIED, handover]
-- The `spikes/` folder holds untracked throwaway files. Do not commit them by accident. [VERIFIED, `git status`]
+- The `spikes/` folder held untracked throwaway files. It is removed.
 
 Done check:
 - `main` holds the prototype if D1 is Option A. `npm test`, `npm run lint` and `npm run build` pass.

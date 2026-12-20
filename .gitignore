@@ -12,8 +12,12 @@ data.json
 
 # Output of the vault dry run (scripts/vault-dry-run.mjs)
 scan-output
+
 # Test coverage
 coverage
+
+# Agent task history (reports, reviews, status files)
+.agents
 
 # Editors and OS
 .vscode
