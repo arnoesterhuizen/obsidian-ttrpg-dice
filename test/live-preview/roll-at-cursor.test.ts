@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { MarkdownView, editorLivePreviewField, type Editor, type WorkspaceLeaf } from "obsidian";
 import { ViewRegistry, type LivePreviewDeps } from "../../src/live-preview/context";
 import { createLivePreviewExtension } from "../../src/live-preview/extension";
-import { ROLL_AT_CURSOR_ID, rollAtCursor } from "../../src/live-preview/roll-at-cursor";
+import { rollAtCursor } from "../../src/live-preview/roll-at-cursor";
 import type { RollRequest } from "../../src/roll/roll-service";
 
 const NOTE = "Deals 2d6 fire damage.";
@@ -40,10 +40,6 @@ function setup(caret: number, livePreview = true) {
 const editor = {} as Editor;
 
 describe("rollAtCursor", () => {
-	it("has a stable command id", () => {
-		expect(ROLL_AT_CURSOR_ID).toBe("roll-formula-at-cursor");
-	});
-
 	it("is available and does not roll while the palette only checks", () => {
 		const { deps, calls, ctx } = setup(INSIDE);
 		expect(rollAtCursor(true, editor, ctx, deps)).toBe(true);

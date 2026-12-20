@@ -6,15 +6,16 @@
 // silently; the product keeps no error record and writes no console output).
 //
 // Everything that needs cleanup goes through a `register*` helper or
-// `plugin.register`, so unload is safe. Command ids are stable: `open-dice-tray`,
-// `roll-formula-at-cursor`.
+// `plugin.register`, so unload is safe. Command ids are stable and live in
+// `command-ids.ts`.
 
 import { MarkdownView } from "obsidian";
+import { COMMAND_IDS } from "./command-ids";
 import type TtrpgDicePlugin from "./main";
 import { activateSpan, type ActivateDeps } from "./interaction/activate";
 import { createLivePreviewExtension } from "./live-preview/extension";
 import { ViewRegistry, type LivePreviewDeps } from "./live-preview/context";
-import { ROLL_AT_CURSOR_ID, rollAtCursor } from "./live-preview/roll-at-cursor";
+import { rollAtCursor } from "./live-preview/roll-at-cursor";
 import { LiveRegion } from "./notify/live-region";
 import { createNotice, Notifier } from "./notify/notices";
 import { handleClick, handleKeydown, type ActivateFn } from "./reading/click";
@@ -23,7 +24,7 @@ import { createIdGenerator, unwrapAll } from "./reading/wrap";
 import { RollEvents } from "./roll/events";
 import { RollHistory } from "./roll/history";
 import { PendingFormula } from "./roll/pending";
-import { OPEN_TRAY_ID, openTray } from "./ui/open-tray";
+import { openTray } from "./ui/open-tray";
 import { TRAY_VIEW_TYPE, TrayView } from "./ui/tray-view";
 
 export function registerFeatures(plugin: TtrpgDicePlugin, history: RollHistory): void {
@@ -58,7 +59,7 @@ export function registerFeatures(plugin: TtrpgDicePlugin, history: RollHistory):
 	// Tray (TRY-01). The click path never touches the view (RES-01, Q23).
 	plugin.registerView(TRAY_VIEW_TYPE, (leaf) => new TrayView(leaf, deps));
 	plugin.addCommand({
-		id: OPEN_TRAY_ID,
+		id: COMMAND_IDS.openTray,
 		name: "Open dice tray",
 		callback: () => {
 			void openTray(app);
@@ -88,7 +89,7 @@ export function registerFeatures(plugin: TtrpgDicePlugin, history: RollHistory):
 	const lpDeps: LivePreviewDeps = { activate, registry: new ViewRegistry() };
 	plugin.registerEditorExtension(createLivePreviewExtension(lpDeps));
 	plugin.addCommand({
-		id: ROLL_AT_CURSOR_ID,
+		id: COMMAND_IDS.rollAtCursor,
 		name: "Roll formula at cursor",
 		editorCheckCallback: (checking, editor, ctx) => rollAtCursor(checking, editor, ctx, lpDeps),
 	});

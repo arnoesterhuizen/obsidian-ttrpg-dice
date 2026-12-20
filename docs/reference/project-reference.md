@@ -50,7 +50,7 @@ The build does not commit `main.js`. Git ignores it. The release files are `main
 | Open dice tray | `open-dice-tray` | Nothing |
 | Roll formula at cursor | `roll-formula-at-cursor` | An editor in Live Preview |
 
-Command ids are stable. Do not rename them.
+Command ids are stable. Do not rename them. The code holds them in `COMMAND_IDS` in `src/command-ids.ts`.
 
 ## Settings
 

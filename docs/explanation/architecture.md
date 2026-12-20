@@ -21,6 +21,7 @@ A formula travels through four stages.
 |---|---|---|
 | `src/main.ts` | Plugin lifecycle only. It loads the data, adds the settings tab and calls `registerFeatures`. | RES-07, TRY-02 |
 | `src/features.ts` | Wires every feature to the plugin. Every listener goes through a `register*` helper, so unload is clean. | ENV-01, PE-02 |
+| `src/command-ids.ts` | The ids of the two commands, in one object. The ids are stable after release. | TRY-01, INT-03 |
 | `src/core/` | Evaluator: normalise, parse, roll, round and trace. Pure code with an injected random source. | REC-08, RES-03, RES-04 |
 | `src/recognise/` | Shared recogniser: masks, formula runs, cue rules and the Markdown source-line adapter. Pure code. | REC-01 to REC-14, TBL-01, PE-05 |
 | `src/reading/` | Reading view path: DOM map, wrapping, post-processor and click handling. | ENV-01, INT-01, INT-03 |
@@ -28,7 +29,7 @@ A formula travels through four stages.
 | `src/interaction/` | What happens when a span is activated. | RES-01, REC-12 |
 | `src/roll/` | Roll service, history, history codec, pending formula and the roll event emitter. | RES-01, TRY-02, TRY-04 |
 | `src/notify/` | Notices, message text and the live region. | RES-03, RES-07, INT-03 |
-| `src/ui/` | The tray view, its rendering, the example list, the open-tray command and the settings tab. | TRY-01, TRY-03, RES-07 |
+| `src/ui/` | The tray view, its rendering, the example list, the open-tray command body and the settings tab. | TRY-01, TRY-03, RES-07 |
 | `src/data-store.ts` | The single `data.json`: settings and roll history together. | TRY-02, RES-07 |
 | `src/settings.ts` | Settings type, defaults and the merge of stored data. Pure code. | RES-07 |
 | `scripts/` | The read-only vault dry run. It is not part of the bundle. | See [Run the vault dry run](../how-to/run-vault-dry-run.md) |

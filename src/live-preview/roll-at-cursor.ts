@@ -10,13 +10,11 @@
 // happens and nothing changes. The editor view is found through the registry
 // of the extension, not through Obsidian's undocumented `editor.cm`.
 //
-// Command id: `roll-formula-at-cursor`. Never rename it after release.
+// Command id: `COMMAND_IDS.rollAtCursor` in `src/command-ids.ts`.
 
 import { MarkdownView, type Editor, type MarkdownFileInfo } from "obsidian";
 import { isLivePreview, type LivePreviewDeps } from "./context";
 import { markAtPosition } from "./state-scan";
-
-export const ROLL_AT_CURSOR_ID = "roll-formula-at-cursor";
 
 function container(ctx: MarkdownView | MarkdownFileInfo): HTMLElement | null {
 	return ctx instanceof MarkdownView ? ctx.containerEl : null;

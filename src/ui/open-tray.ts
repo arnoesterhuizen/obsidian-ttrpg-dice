@@ -4,12 +4,10 @@
 // (revealing and focusing belong to this command only; a formula click never
 // reaches this file).
 //
-// Command id: `open-dice-tray`. Never rename it after release.
+// Command id: `COMMAND_IDS.openTray` in `src/command-ids.ts`.
 
 import type { App } from "obsidian";
 import { TRAY_VIEW_TYPE, TrayView } from "./tray-view";
-
-export const OPEN_TRAY_ID = "open-dice-tray";
 
 export async function openTray(app: App): Promise<void> {
 	const { workspace } = app;
