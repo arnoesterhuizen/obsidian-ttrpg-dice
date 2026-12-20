@@ -49,7 +49,7 @@ The old file did not record a date for the earlier revisions.
 - IDs of retired requirements are not reused: REC-06 (advantage), RES-06 (rounding), CMP-01 (old-marker compatibility), TBL-02 and TBL-03 (table lookups).
 - TBL-01 kept its ID and changed its meaning in revision 5. Revision 7 states explicitly that body cells roll as well.
 - IDs added over time: REC-08, REC-09, RES-07, INT-03 and TRY-04 (revision 3), PE-07, REC-10 and REC-11 (revision 4), REC-12 (revision 11), PE-08 (revision 11), REC-13 and REC-14 (2026-12-18).
-- Question IDs Q1 to Q44 are all retired. No question is open.
+- Question IDs Q1 to Q44 are answered questions, not retired IDs. No question is open.
 - IDs prefixed `D1-` (for example `D1-TBL-04`) were requirement IDs of the first draft. They are retired. The prefix keeps them apart from live IDs with the same number.
 - Revision 12 added no requirement ID. It changed REC-04, REC-08, REC-10, RES-03, RES-04 and TRY-01 in place.
 - Revision 13 added no requirement ID. It changed ENV-02, INT-01, INT-03, RES-01, RES-07 and REC-08 in place.

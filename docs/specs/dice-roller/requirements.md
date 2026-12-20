@@ -41,7 +41,8 @@ These IDs are retired. Do not reuse them.
 - RES-06 (rounding as a setting). The rule is part of REC-08.
 - CMP-01 (compatibility with the old `dice:` markers). The user does not want it.
 - TBL-02 and TBL-03 (table lookups). They belong to a separate plugin.
-- All question IDs Q1 to Q44.
+
+The question IDs Q1 to Q44 are not retired IDs. They are answered questions. The [decision ledger](decisions.md) holds each answer. No question is open. Do not reuse a question number.
 
 ## Labels
 

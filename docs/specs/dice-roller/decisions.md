@@ -13,7 +13,7 @@ The user decided every row below unless the row says "inference". The old file k
 - `A2-nn` is a finding of the second audit (`dice-roller-requirements-audit-2.md`). `C1-nn` to `C5-nn` are findings of the first audit (`dice-roller-requirements-audit.md`). They are not question numbers.
 - `Bnn` is a backlog item. The backlog index of the [plan](plan.md) lists them.
 - `Dn` and `On` are decisions and open points of the retired product build plan (revision 15).
-- Retired IDs are not reused. All question IDs are retired. No question is open.
+- Retired IDs are not reused. All questions are answered. No question is open.
 
 ## Decisions of revision 3
 
