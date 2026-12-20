@@ -106,7 +106,10 @@ The new decision ledger holds the question IDs Q1 to Q44, the backlog items, the
 - The words of the user in Q34, Q36 (revised), Q41, Q42, Q43 and Q44 are verbatim in the [decision ledger](decisions.md).
 - The phrase "by default" of Q23 is kept in RES-01. It leaves room for an opt-in setting.
 - Style 5 of the tray styling (TRY-01) is still an open point for the user. The rewrite did not close it.
-- About 15 sentences have 31 to 35 words. They are the story lines of REC-02, REC-09, TBL-01, TRY-01 and TRY-03, and the acceptance lines of TRY-01 and TRY-03. A split would separate a condition from its result. A sentence in a table cell, a quoted vault line and a code example are not counted.
+- Three sentences still have more than 30 words. They are the list of 22 approved examples in the [tray](requirements-tray.md) part (31 words) and two count lists in the [design constraints](design-constraints.md) (33 and 39 words). A split would cut a list into parts that carry no meaning alone.
+- Measurement method: a throwaway script split each line that is not a table row, a heading, a quote or a code block into sentences. It cut after a full stop, a question mark or an exclamation mark that a capital letter, a bracket or a quote follows. It took each list item as a sentence start. It counted each inline code span as one word and each link as its text. The script is deleted.
+- The first count, before the split of the long sentences, was 20 sentences over 30 words. Of these, 15 were in the seven requirement files and 5 in the other parts. 16 had 31 to 35 words and 4 had 36 to 41 words. The earlier statement "about 15 have 31 to 35 words" understated this. A count that also counts the words inside code spans finds more, because example lines and quoted vault lines then count. Those are not counted here.
+- The split kept each condition with its result. Where a story line had a "so that" clause, the clause became a short sentence that starts with "With this, I can".
 - The rewrite uses lists in place of long semicolon chains. The old text had many. The new text has no semicolon chain.
 
 ## Choices that the reviewer should confirm
