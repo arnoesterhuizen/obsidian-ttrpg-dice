@@ -23,7 +23,7 @@ import { scanFormulaRuns } from "./formula-run";
 import { applyBlocked, mergeIntervals, overlaps, overlapsAny, textBlockedIntervals } from "./mask";
 import type { Interval, RecogniseOptions, Span } from "./types";
 
-export type { Interval, RecogniseOptions, RuleId, Span, SpanKind } from "./types";
+export type { RecogniseOptions, Span } from "./types";
 
 const FORMULA_PRIORITY = 6;
 

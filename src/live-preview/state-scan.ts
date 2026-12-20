@@ -27,7 +27,7 @@ export function frontmatterLastLine(doc: Text): number {
 }
 
 /** Tree contexts in `[from, to)` that must not be clickable. */
-export function treeExclusions(state: EditorState, from: number, to: number): Interval[] {
+function treeExclusions(state: EditorState, from: number, to: number): Interval[] {
 	const nodes: TreeNode[] = [];
 	syntaxTree(state).iterate({
 		from,

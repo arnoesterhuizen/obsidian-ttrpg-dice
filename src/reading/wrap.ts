@@ -18,7 +18,7 @@ import type { Span } from "../recognise/types";
 import type { BlockMap, Segment } from "./dom-map";
 import { SCANNED_ATTR } from "./dom-map";
 
-export const SPAN_CLASS = "ttrpg-roll";
+const SPAN_CLASS = "ttrpg-roll";
 
 export interface WrapDeps {
 	/** A unique id for one match. */

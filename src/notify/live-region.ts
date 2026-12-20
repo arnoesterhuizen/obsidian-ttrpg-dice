@@ -7,7 +7,7 @@
 // The element is visually hidden by CSS, not `display: none`, which would hide
 // it from assistive technology. It is not part of any note.
 
-export const LIVE_REGION_CLASS = "ttrpg-live-region";
+const LIVE_REGION_CLASS = "ttrpg-live-region";
 
 export class LiveRegion {
 	private el: HTMLElement | null = null;

@@ -24,7 +24,7 @@ export interface LineMark {
  * Reader characters whose source position lies in an excluded document
  * interval become blocked (cue only, never clickable).
  */
-export function blockedFromExcluded(cell: ReaderCell, lineFrom: number, excluded: Interval[]): Interval[] {
+function blockedFromExcluded(cell: ReaderCell, lineFrom: number, excluded: Interval[]): Interval[] {
 	if (excluded.length === 0) return [];
 	const blocked: Interval[] = [];
 	for (let k = 0; k < cell.text.length; k += 1) {

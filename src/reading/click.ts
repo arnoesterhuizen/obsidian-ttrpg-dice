@@ -23,7 +23,7 @@ function asElement(target: EventTarget | null): Element | null {
 }
 
 /** The wrapped span that contains the event target, or null. */
-export function findSpan(target: EventTarget | null): HTMLElement | null {
+function findSpan(target: EventTarget | null): HTMLElement | null {
 	const el = asElement(target);
 	if (!el) return null;
 	// A span can never sit inside a link, but guard anyway: a link is never rolled.
@@ -32,7 +32,7 @@ export function findSpan(target: EventTarget | null): HTMLElement | null {
 }
 
 /** Read the roll request off a span's data attributes. */
-export function requestFromSpan(el: HTMLElement): RollRequest | null {
+function requestFromSpan(el: HTMLElement): RollRequest | null {
 	const kind = el.getAttribute("data-ttrpg-kind");
 	const tray = el.getAttribute("data-ttrpg-tray");
 	if (!tray || (kind !== "roll" && kind !== "partial-fill")) return null;

@@ -17,7 +17,7 @@ import { RangeSetBuilder, type Extension } from "@codemirror/state";
 import { Decoration, EditorView, ViewPlugin, type DecorationSet, type ViewUpdate } from "@codemirror/view";
 import { createLivePreviewClick } from "./click";
 import { isLivePreview, type LivePreviewDeps } from "./context";
-import { markDecoration } from "./mark-decoration";
+import { MARK_DECORATION } from "./mark-decoration";
 import { frontmatterLastLine, marksForRanges } from "./state-scan";
 
 /** The marks are always built, visible or not: Live Preview must show them the moment the view switches. */
@@ -28,7 +28,7 @@ function build(view: EditorView): DecorationSet {
 	try {
 		// Per-line isolation: one bad line never drops the others (REC-07).
 		const marks = marksForRanges(state, view.visibleRanges, frontmatterLastLine(state.doc));
-		for (const mark of marks) builder.add(mark.from, mark.to, markDecoration(mark));
+		for (const mark of marks) builder.add(mark.from, mark.to, MARK_DECORATION);
 	} catch {
 		// REC-07: no marks for this build; the editor keeps working.
 	}

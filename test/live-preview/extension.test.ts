@@ -38,6 +38,13 @@ describe("Live Preview extension", () => {
 		expect(marks(view)).toBe(3);
 	});
 
+	it("puts only the class on a mark, with no data attributes (the click uses the position)", () => {
+		const { view } = setup(true);
+		const mark = view.dom.querySelector(".ttrpg-roll-lp");
+		expect(mark).not.toBeNull();
+		expect(mark?.getAttributeNames().filter((name) => name.startsWith("data-ttrpg"))).toEqual([]);
+	});
+
 	it("draws no marks outside Live Preview (Source mode stays plain)", () => {
 		const { view } = setup(false);
 		expect(marks(view)).toBe(0);

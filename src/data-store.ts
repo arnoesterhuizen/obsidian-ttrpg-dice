@@ -29,9 +29,9 @@ export interface DataStorage {
 	save(data: unknown): Promise<void>;
 }
 
-export const HISTORY_KEY = "history";
+const HISTORY_KEY = "history";
 /** Milliseconds to wait after a roll before the write. */
-export const SAVE_DELAY_MS = 1000;
+const SAVE_DELAY_MS = 1000;
 
 export class DataStore {
 	/** The one settings object. Load and the settings tab change it in place. */

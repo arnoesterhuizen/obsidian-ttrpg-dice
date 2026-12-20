@@ -8,7 +8,7 @@
 //
 // A throw is isolated silently: no error record (O5).
 
-import { Notice, Platform } from "obsidian";
+import { Notice } from "obsidian";
 
 /** The part of a notice the plugin uses; lets tests pass a stand-in. */
 export interface NoticeHandle {
@@ -45,7 +45,3 @@ export class Notifier {
 
 /** Obsidian's own notice. */
 export const createNotice: NoticeFactory = (message, ms) => new Notice(message, ms);
-
-export function platformIsMobile(): boolean {
-	return Platform.isMobile;
-}
