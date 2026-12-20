@@ -15,7 +15,7 @@ Behaviour:
 - The tray is where the formula is adjusted. The plugin never reads note text for advantage.
 - The old plugin ignored a non-dice or invalid typed formula in silence. The new plugin must not fail silently. The feedback for an invalid typed formula is a design detail and not a user decision.
 - Notation beyond `kh kl dh dl`, parentheses, `+ - * /` and the comparison operators `>=` and `<=` is out of scope (accepted by the user). `kh` and the other keep and drop modifiers take an optional count (`kh2`). With no count they default to 1. Ties keep the earlier die. Inference: this is a spike default.
-- The typed input accepts and translates `×` and `÷` (`×` to `*`, `÷` to `/`) and the sign look-alikes of REC-08, like a formula read from a note (A2-04, revision 11). Acceptance: typing `2d6 × 10` rolls like `2d6 * 10`. Typing `(8d8 + 16) ÷ 2` rolls like `(8d8 + 16) / 2`. Typing `1d4−1` rolls like `1d4-1`.
+- The typed input accepts and translates `×` and `÷` (`×` to `*`, `÷` to `/`). It does the same for the sign look-alikes of REC-08, like a formula read from a note (A2-04, revision 11). Acceptance: typing `2d6 × 10` rolls like `2d6 * 10`. Typing `(8d8 + 16) ÷ 2` rolls like `(8d8 + 16) / 2`. Typing `1d4−1` rolls like `1d4-1`.
 - The input can hold a partial formula that a click left in it. Examples are `1d20>=8+`, `1d100<=10*`, `1d20+8+` and `1d8+3+` (REC-09, REC-05, REC-12, REC-14). The tray does not evaluate it and shows no error until the user finishes it. SPIKE-EVAL (closed: met) shows that the evaluator can do this. An unfinished expression returns the status `incomplete`, which is not an error. `1d20>=`, `(1d6+`, `2d` and an empty input are incomplete too. Every partial-fill tray text of the 18 corpus cases evaluates once one digit is typed.
 
 Comparison operators (decision 5, revision 12, noted by the user as a documented limitation):
@@ -41,7 +41,7 @@ Tray pending formula (spike S5, revision 12, verified by reading, unverified on 
 - Acceptance: with an empty input, no Clear button shows. After one character is typed, the Clear button shows. After Clear, the input is empty and the Clear button is gone. **Roll** on `2d6+3` rolls once and adds one log entry. Both buttons work by touch (ENV-02).
 - Built, native (changed 2026-12-17):
   - **Roll** is a `div` inside the input box (changed by B20, see "Tray DOM matches the Search pane" below). It is a right decorator with the classes `input-right-decorator` and `clickable-icon`, the icon `dices`, the role `button`, a tab stop and an `aria-label`. Enter and Space roll. It has no minimum size of its own. The touch size is unverified.
-  - The input is Obsidian's `SearchComponent`, the box of the Search pane. Obsidian's own style draws the search icon at the left and the **Clear** button inside the box at the right edge, as a circle with an X (classes `search-input-container` and `search-input-clear-button`). The plugin read them in a copy of the app style sheet `app.css`. The Obsidian version of that copy is not recorded.
+  - The input is Obsidian's `SearchComponent`, the box of the Search pane. Obsidian's own style draws the search icon at the left. It also draws the **Clear** button inside the box at the right edge, as a circle with an X (classes `search-input-container` and `search-input-clear-button`). The plugin read them in a copy of the app style sheet `app.css`. The Obsidian version of that copy is not recorded.
   - Obsidian's style hides the Clear button while the input shows its placeholder, that is while the input is empty. The plugin keeps a placeholder for this reason.
   - The plugin adds to the native Clear button, which is a `div`, the `aria-label` **Clear**, `role="button"`, `tabindex="0"`, and Enter or Space (INT-03).
   - Unverified in the app: the look, and the touch size of the Clear button on a tablet. The native width is 28 px.
@@ -65,7 +65,7 @@ The example list (user decision of 2026-12-17, which replaces the progressive or
 - The order is by die size, then by dice count. The evidence is the dice usage count in the 5etools data.
 - Each example has a short hint in sentence case. The user asked for the hints and the orchestrator drafted them.
 - The filter searches the hint text. Selecting an example puts its formula in the input and rolls nothing.
-- Typed text narrows the list to the examples whose formula or hint contains it, ignoring case (user decision of 2026-12-17, which replaces the earlier rule that the filter did not search the hint). The rows stay in list order. A formula match does not rank above a hint match.
+- Typed text narrows the list to the examples whose formula or hint contains it, ignoring case. This is a user decision of 2026-12-17. It replaces the earlier rule that the filter did not search the hint. The rows stay in list order. A formula match does not rank above a hint match.
 - Examples of the filter:
   - `coin` shows `1d2`.
   - `hit points` shows `8d8+16`.
@@ -93,7 +93,7 @@ The example list (user decision of 2026-12-17, which replaces the progressive or
 - Decision 2: the class name is `search-result-container`, with the singular "result", as Obsidian spells it. The plural spelling in the user's snippet was a typo. The singular spelling makes Obsidian's styles apply.
 - Decision 3: the tray has no empty spacer `div`. The spacer belongs to the virtual list of the Search pane, and the tray does not use that list.
 - Decision 4: the plugin adds no new visual override in this change. The plugin removes its own CSS that only imitated what the inherited classes now give. The user gives the overrides later.
-- Acceptance: the behaviours above do not change. They are the example list on focus, the clear after a typed roll, the refill by a click on an entry, the fixed input row, and no focus on a note click. Unverified in the app: the look and the layout.
+- Acceptance: the behaviours above do not change. They are the example list on focus, the clear after a typed roll and the refill by a click on an entry. They are also the fixed input row and no focus on a note click. Unverified in the app: the look and the layout.
 
 **Tray styling decisions** (user decision, 2026-12-17, which replaces "no new visual override", Decision 4). The user decided the six open points of the inherited-style findings before the build. They are built on branch `tray-styling` (2026-12-17), with unit tests for the class only. The look is unverified in the app until HT-34 and HT-35 pass.
 
@@ -143,7 +143,7 @@ Built on branch `feat/persist-history` (2026-12-17), with unit tests:
   - Reason 1: a version field with nothing to migrate is code and a data change for no benefit.
   - Reason 2: the decoder already checks each field and drops an entry that does not fit. It never throws and never writes to the console. An unreadable or foreign entry is ignored in silence.
   - Reason 3: a version can be added later with no loss, because a saved list with no version is read as version 1.
-  - Rule for the future: add a version in the same change that first alters the saved shape (a new field, a changed field, or lines that the tray cannot draw from the old shape).
+  - Rule for the future: add a version in the same change that first alters the saved shape. The shape changes with a new field, a changed field, or lines that the tray cannot draw from the old shape.
   - A unit test (`history-codec.test.ts`) loads an entry saved with the formula line and shows the formula once.
 - The history lives only in `data.json` in the vault. Obsidian Sync collisions of `data.json` are unverified. The plugin does nothing about them.
 
@@ -151,7 +151,7 @@ Acceptance (A2-20): after a restart of Obsidian, the entries rolled before it ar
 
 **TRY-03 Reuse a past roll**
 
-As a DM, I want to click an entry of the tray log to put its formula back in the input, so that I can edit it and roll it again. Source: user decision (backlog B4, revision 15).
+As a DM, I want to click an entry of the tray log to put its formula back in the input. With this, I can edit it and roll it again. Source: user decision (backlog B4, revision 15).
 
 Behaviour:
 
@@ -160,7 +160,7 @@ Behaviour:
 
 Acceptance (A2-20):
 
-- A click or tap on any entry of the tray log (the whole entry, not only a part of it) leaves exactly that entry's formula in the tray input, replacing the text that was there. It does not roll and does not change the history.
+- A click or tap on any entry of the tray log leaves exactly that entry's formula in the tray input. The whole entry is the target, not only a part of it. The formula replaces the text that was there. It does not roll and does not change the history.
 - The user can then edit the formula and roll it (TRY-01). A roll clears the input (B5).
 - The tap on the dice-listed line of an entry still expands the dice list (RES-04, Q29). That tap does not refill the input. Inference: the interplay is a design detail for M3. Verify it in the design step.
 - Whether the input takes focus after the refill is a design detail (inference). Q23 forbids focus only for a click on a note formula.
