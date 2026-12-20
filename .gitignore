@@ -1,5 +1,5 @@
 # npm
-node_modules
+node_modules/
 
 # Compiled plugin bundle: upload to GitHub releases instead of committing.
 main.js
@@ -10,17 +10,19 @@ main.js
 # Obsidian per-vault settings
 data.json
 
-# Output of the vault dry run (scripts/vault-dry-run.mjs)
-scan-output
-
 # Test coverage
-coverage
+coverage/
 
-# Agent task history (reports, reviews, status files)
-.agents
+# Output of the vault dry run (scripts/vault-dry-run.mjs)
+scan-output/
+
+# Agent task history, local agent settings and worktrees
+.agents/
+.kiro/
+.worktrees/
 
 # Editors and OS
-.vscode
-.idea
+.vscode/
+.idea/
 *.iml
 .DS_Store

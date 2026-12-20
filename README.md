@@ -6,7 +6,7 @@ Status: version 0.1.0, the first release. The plugin needs Obsidian 1.16.0 or la
 
 It replaces the frozen `dice-roller-lite` plugin. Requirements are in [docs/dice-roller-requirements.md](docs/dice-roller-requirements.md) (revision 15).
 
-## Features
+## What it does
 
 - Click a dice formula in a note to roll it. This works in Reading view, in Live Preview and in table cells. The note text does not change and needs no markers.
 - A notice shows the result. The setting **Notification duration** sets how long it stays. A value of 0 keeps it until you click it.
@@ -21,9 +21,9 @@ It replaces the frozen `dice-roller-lite` plugin. Requirements are in [docs/dice
 
 This plugin rolls dice. It does not look up tables. Table lookup is a separate plugin that is still to be built. This plugin never had table lookup, so nothing stopped working. The old `dice-roller-lite` plugin is frozen. This README will point to the table plugin when it exists.
 
-## Local install for testing
+## Install
 
-The repository folder is `obsidian-ttrpg-dice`, but the plugin id is `ttrpg-dice`. Obsidian loads a plugin from the folder named after its id. The folder in the vault must be `ttrpg-dice`.
+Build the plugin from source and copy it into a vault by hand. The repository folder is `obsidian-ttrpg-dice`, but the plugin id is `ttrpg-dice`. Obsidian loads a plugin from the folder named after its id. The folder in the vault must be `ttrpg-dice`.
 
 1. Run `npm install`, then `npm run build`.
 2. Create `<Vault>/.obsidian/plugins/ttrpg-dice/`.
@@ -38,14 +38,24 @@ For development, run `npm run dev` and reload the plugin after each build.
 
 ## Documentation
 
-The [documentation index](docs/README.md) lists the project reference, the architecture and the guides. Contributors read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Start with the [documentation index](docs/README.md). It lists the project reference, the architecture and the guides.
 
-## Scripts
+## For maintainers
 
-- `npm run dev`: watch build.
-- `npm run build`: type check and production bundle.
-- `npm run lint`: ESLint with the Obsidian rules.
-- `npm test`: Vitest with happy-dom.
+The documents below are for people who change the plugin. Users do not need them.
+
+- [Handover](docs/handover.md): current state, decisions and next steps.
+- [Requirements baseline](docs/dice-roller-requirements.md)
+- [Architecture](docs/explanation/architecture.md): code structure and the module behind each requirement.
+- [Project reference](docs/reference/project-reference.md): build, test and release facts.
+- [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): binding rules for humans and agents.
+
+Build from source:
+
+1. Run `npm install`.
+2. Run `npm run build`. The build writes `main.js`.
+
+`npm run dev` runs a watch build. `npm test` runs the unit tests. `npm run lint` runs the linter.
 
 ## Licence
 

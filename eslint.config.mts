@@ -28,5 +28,7 @@ export default defineConfig(
 		"vitest.config.ts",
 		"main.js",
 		"scan-output",
+		".agents",
+		".kiro",
 	]),
 );
