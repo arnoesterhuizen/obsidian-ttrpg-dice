@@ -70,7 +70,7 @@ Every class of the plugin starts with `ttrpg-`. `ttrpg-roll` marks a rollable fo
 
 ## Rules for contributors
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) holds the binding rules: the requirements baseline, the plugin conventions, the shell rules and the git rules. [Requirements](../dice-roller-requirements.md) is the baseline (revision 15). Every change traces to a requirement ID.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) holds the binding rules: the requirements baseline, the plugin conventions, the shell rules and the git rules. [Requirements](../specs/dice-roller/requirements.md) is the baseline (revision 15). Every change traces to a requirement ID.
 
 ## Unverified
 

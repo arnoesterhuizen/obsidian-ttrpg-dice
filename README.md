@@ -4,7 +4,7 @@ Click dice formulas in tabletop RPG notes to roll them. Built for Obsidian on de
 
 Status: version 0.1.0, the first release. The plugin needs Obsidian 1.16.0 or later. It works on desktop and on mobile. No older Obsidian version was tested.
 
-It replaces the frozen `dice-roller-lite` plugin. Requirements are in [docs/dice-roller-requirements.md](docs/dice-roller-requirements.md) (revision 15).
+It replaces the frozen `dice-roller-lite` plugin. Requirements are in [docs/specs/dice-roller/requirements.md](docs/specs/dice-roller/requirements.md) (revision 15).
 
 ## What it does
 
@@ -45,7 +45,7 @@ Start with the [documentation index](docs/README.md). It lists the project refer
 The documents below are for people who change the plugin. Users do not need them.
 
 - [Handover](docs/handover.md): current state, decisions and next steps.
-- [Requirements baseline](docs/dice-roller-requirements.md)
+- [Requirements baseline](docs/specs/dice-roller/requirements.md)
 - [Architecture](docs/explanation/architecture.md): code structure and the module behind each requirement.
 - [Project reference](docs/reference/project-reference.md): build, test and release facts.
 - [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): binding rules for humans and agents.

@@ -1,6 +1,6 @@
 {
 	"about": "Recogniser test corpus. Excerpts of real vault lines or cells, copied read-only from fivetools-md/out. expectedSpans are the substrings that must be clickable; mustNotClick are substrings that must stay plain. Entries marked inferred rest on the document's inference, not on a user decision.",
-	"baseline": "docs/dice-roller-requirements.md revision 11",
+	"baseline": "docs/specs/dice-roller/requirements.md revision 11",
 	"cases": [
 		{
 			"id": "c001",

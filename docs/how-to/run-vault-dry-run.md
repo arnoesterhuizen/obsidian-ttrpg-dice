@@ -26,7 +26,7 @@ The tool reads the notes of the vault. It never writes into the vault. It refuse
 
 ## Read the result
 
-- **Spans for each rule**: compare each count with the dated scans in [the requirements](../dice-roller-requirements.md). A difference is not a defect until you know why it exists.
+- **Spans for each rule**: compare each count with the dated scans in [the requirements](../specs/dice-roller/requirements.md). A difference is not a defect until you know why it exists.
 - **Evaluation failures**: each distinct tray text goes through the real evaluator. A failure is a formula that the recogniser marks and the evaluator rejects. Fix these first.
 - **Dice-like text with no span**: the tool finds these with its own patterns. The column **In blocked text** says `yes` when the text sits in inline code, link text, a link target, a URL, a block ID or a comment. The requirements exclude those on purpose.
 - **Timing**: the numbers cover the recogniser in Node. They do not cover the drawing of marks in Obsidian.

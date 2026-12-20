@@ -22,7 +22,7 @@ For terms and abbreviations, see the [Glossary](glossary.md).
 
 ## Requirements and project state
 
-- [Requirements](dice-roller-requirements.md): the requirements baseline (revision 15). Implement against this document. It is the canonical copy.
+- [Requirements](specs/dice-roller/requirements.md): the requirements baseline (revision 15). Implement against this document. It is the canonical copy.
 - [Handover](handover.md): the current state, the decisions and the next steps. Read it first.
 - [Backlog](backlog.md): the items from manual testing and their status.
 - [Product build plan](product-build-plan.md): the milestones, the open decisions and the product test strategy.
@@ -30,6 +30,6 @@ For terms and abbreviations, see the [Glossary](glossary.md).
 
 ## History
 
-- [First requirements audit](dice-roller-requirements-audit.md) and [second requirements audit](dice-roller-requirements-audit-2.md): they explain how the baseline got its current shape. Do not use them as requirements. The files were copied unchanged from the frozen `dice-roller-lite` repository.
+- [First requirements audit](specs/dice-roller/dice-roller-requirements-audit.md) and [second requirements audit](specs/dice-roller/dice-roller-requirements-audit-2.md): they explain how the baseline got its current shape. Do not use them as requirements. The files were copied unchanged from the frozen `dice-roller-lite` repository.
 - The copy of the requirements in `c:\Users\arnoe\GitHub\dice-roller\.agents\tasks\` is frozen history. Do not edit it. All changes go to the file in this folder.
 - The spike reports that back revision 12 are in `.agents/tasks/` (`spike-s1-reading-mode.md`, `spike-s2-live-preview.md`, `spike-s3-s8-evaluator-corpus.md`, `spike-s4-s7-ui-surface.md`). Git ignores that folder. Section 10.2 of the requirements summarises them and section 10.3 holds the consolidated manual test plan. You can archive the reports once those sections are accepted.

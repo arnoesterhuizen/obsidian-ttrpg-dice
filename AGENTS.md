@@ -8,7 +8,7 @@ Read `docs/handover.md` first. It holds the current state, the decisions and the
 
 ## Requirements baseline
 
-The requirements baseline is `docs/dice-roller-requirements.md` (revision 15). Requirements are outcome-framed. Every change must trace to a requirement ID: PE-xx, REC-xx, RES-xx, TBL-01, INT-xx, TRY-xx or ENV-xx. If no ID fits, stop and ask. The audits in `docs/` are history only.
+The requirements baseline is `docs/specs/dice-roller/requirements.md` (revision 15). Requirements are outcome-framed. Every change must trace to a requirement ID: PE-xx, REC-xx, RES-xx, TBL-01, INT-xx, TRY-xx or ENV-xx. If no ID fits, stop and ask. The audits in `docs/specs/dice-roller/` are history only.
 
 These technical constraints are binding: progressive enhancement, no markers, PE-07 formatting independence, PE-08 false-positive preference, tablet as a first-class target.
 

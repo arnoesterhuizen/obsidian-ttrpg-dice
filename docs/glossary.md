@@ -29,7 +29,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Drawer**: on a tablet, the right sidebar that slides in over the note. It holds the tray.
 - **Dry run**: a read-only run of the real recogniser over every note of a real vault. It counts spans, lists text that looks like a formula and has no span, and times each note. See [Run the vault dry run](how-to/run-vault-dry-run.md).
 - **Entry header**: the first line of a tray entry. It shows the formula and the result.
-- **ENV-nn, INT-nn, PE-nn, REC-nn, RES-nn, TBL-nn, TRY-nn**: requirement IDs of `docs/dice-roller-requirements.md`, for example INT-03, PE-01 and PE-07. The prefix names the topic (environment, interaction, progressive enhancement, recognition, result, table, tray).
+- **ENV-nn, INT-nn, PE-nn, REC-nn, RES-nn, TBL-nn, TRY-nn**: requirement IDs of `docs/specs/dice-roller/requirements.md`, for example INT-03, PE-01 and PE-07. The prefix names the topic (environment, interaction, progressive enhancement, recognition, result, table, tray).
 - **Example list**: the list of syntax examples that the tray shows while the tray input has focus (B3). It has 22 rows, ordered by die size and count, and starts with `d20`.
 - **False positive**: text that the recogniser marks as a formula and that is not one. PE-08 prefers a false positive to a missed formula.
 - **Fenced block**: a block of text between two lines of three backticks. The plugin does not roll formulas in it.
@@ -74,7 +74,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Post-processor**: the Obsidian hook that the plugin uses to wrap formulas in Reading view and in rendered tables.
 - **Priority**: the letter A, B or C of a test. A tests carry the most risk for the time they take. Drop C tests first when time is short.
 - **Properties panel**: the block at the top of a note that shows the frontmatter fields.
-- **Qnn**: a question that you answered in `docs/dice-roller-requirements.md` (section 11). The answer is a decision that a test can check. Q23 is where a click puts the formula (the tray, with no focus change). Q36 is the tablet notice pile. Q37 is the touch target. Q38 is the keyboard path in editable lines. Q39 is click and caret in Live Preview. Q41 is the tray text of a penalty.
+- **Qnn**: a question that you answered in `docs/specs/dice-roller/requirements.md` (section 11). The answer is a decision that a test can check. Q23 is where a click puts the formula (the tray, with no focus change). Q36 is the tablet notice pile. Q37 is the touch target. Q38 is the keyboard path in editable lines. Q39 is click and caret in Live Preview. Q41 is the tray text of a penalty.
 - **Rank**: the order of the hand tests by information for each minute of your time. Rank 1 gives the most. [Manual test coverage](reference/test-coverage.md) gives the reason for each rank.
 - **Reading mode**: Reading view. The test note uses this name in its section headings.
 - **Reading view**: the mode of Obsidian that shows the rendered note without editing. Same as Reading mode.
@@ -85,7 +85,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Restart marker**: the tray entry that the tap of step 7 creates in HT-22. You look for it again after the restart.
 - **Results ledger**: the table at the end of [Run the manual tests](how-to/run-manual-tests.md) where you record the outcome of each test. A revised guide keeps every existing row.
 - **Retired**: a test that no longer runs. [Manual test coverage](reference/test-coverage.md) says why and keeps its ID. A test that was cut because its code did not change since the spike is also retired.
-- **Revision**: a numbered version of `docs/dice-roller-requirements.md`. Revision 15 is the current baseline.
+- **Revision**: a numbered version of `docs/specs/dice-roller/requirements.md`. Revision 15 is the current baseline.
 - **Revision record**: [Manual test protocol: revision record](reference/test-protocol-revisions.md). It lists the changes of the protocol for the maintainer. A tester does not need it.
 - **Right decorator**: a control inside an Obsidian search box at the right edge, with the class `input-right-decorator`. **Match case** in the Search pane is one. **Roll** is one in the tray (B20).
 - **Roll**: a click or tap on a formula. It shows a notice with the total.
@@ -102,7 +102,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Sentinel entry**: the top entry of the tray log that you write down before your first roll in a test. New entries show above it. You count new entries from it.
 - **Shape version**: a version number inside the saved tray log. It tells the code which shape the saved entries have. The saved tray log has none. The decision (backlog item B15): add one in the same change that first alters the saved shape.
 - **Sitting**: a group of tests that one person finishes in one session. The manual tests have 2 sittings: a desktop sitting and a tablet sitting.
-- **Snn**: a spike of `docs/dice-roller-requirements.md` (section 10), for example S8 (performance on large notes). A spike is a short investigation of one technical question.
+- **Snn**: a spike of `docs/specs/dice-roller/requirements.md` (section 10), for example S8 (performance on large notes). A spike is a short investigation of one technical question.
 - **Source mode**: the mode of Obsidian that shows the raw Markdown. The plugin does nothing there.
 - **Span**: one recognised formula in the active note. In Reading view it is an element with the class `ttrpg-roll`.
 - **spike-final**: the git tag of the last commit of the spike (`d22cf21`). Every test of the spike passed on that build. The manual tests cover only what changed after it.

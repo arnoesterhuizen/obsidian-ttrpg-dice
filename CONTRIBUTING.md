@@ -8,7 +8,7 @@ The plugin is version 0.1.0. The release is published (2026-12-18). The [handove
 
 ## Requirements baseline
 
-The requirements baseline is [docs/dice-roller-requirements.md](docs/dice-roller-requirements.md) (revision 15). The two audit files in `docs/` are history, not requirements.
+The requirements baseline is [docs/specs/dice-roller/requirements.md](docs/specs/dice-roller/requirements.md) (revision 15). The two audit files in `docs/specs/dice-roller/` are history, not requirements.
 
 - Requirements are outcome-framed. Every change must trace to a requirement ID with one of these prefixes: PE (progressive enhancement), REC (recognition), RES (results), TBL (tables), INT (interaction), TRY (tray) or ENV (environment). If no ID fits, stop and ask.
 - Mark every inference with the word "inference". Mark every unverified fact with the word "unverified".
