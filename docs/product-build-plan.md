@@ -6,6 +6,8 @@ Labels: VERIFIED means I read it from a file or a command output in this investi
 
 This investigation was read-only. I ran `npm test` (it passed, 396 tests) and `git` read commands. I wrote only this file.
 
+Status (2026-12-20): this plan is history. It was written on 2026-12-17, before the first release on 2026-12-18. The milestones M1 to M5 are done or closed, and the branches that it names as current are merged. The current state is in [the handover](handover.md). Text below that describes the spike branch as current describes the state of 2026-12-17. The user decides whether to keep this file (decision D2 of the cleanup report).
+
 Update of 2026-12-17: the user withdrew B12 (the plugin-owned vertical notice stack). The plugin uses Obsidian's own notice on every platform, and the user accepts the mobile pile. Principle: the user prefers Obsidian's native features, and their own requirements apply only where no native feature exists. Every text below that asks for the stack (B12, M2, T80, U-01) is history. Milestone M2 is closed with no work. The sections are kept so that the record stays whole.
 
 ## 1. Summary

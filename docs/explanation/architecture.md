@@ -44,4 +44,4 @@ A formula travels through four stages.
 
 ## Not verified
 
-The look of the tray and the cost of marks in Live Preview on a tablet are unverified in a running app, because the unit tests use happy-dom, which has no layout. The [manual test guide](../how-to/run-manual-tests.md) holds the hand tests.
+The unit tests use happy-dom, which has no layout. So the look of the tray and the cost of marks in Live Preview on a tablet are unverified in a running app. The [manual test guide](../how-to/run-manual-tests.md) holds the hand tests.

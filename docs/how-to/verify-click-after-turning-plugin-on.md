@@ -1,6 +1,6 @@
 # Check a click after you turn the plugin on in Settings
 
-Use this guide to check that a click on a formula in Reading view rolls after you turn the plugin on in **Settings** (RES-01, INT-01). The unit tests cannot run Obsidian. The result is UNVERIFIED until you do these steps. For terms, see the [Glossary](../glossary.md).
+Use this guide to check one thing (RES-01, INT-01). After you turn the plugin on in **Settings**, a click on a formula in Reading view must roll. The unit tests cannot run Obsidian. The result is UNVERIFIED until you do these steps. For terms, see the [Glossary](../glossary.md).
 
 Do the steps on desktop. Use a scratch vault.
 
