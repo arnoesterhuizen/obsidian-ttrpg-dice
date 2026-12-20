@@ -93,7 +93,7 @@ Case of the letter `d` (user decision, 2026-12-18, backlog B21, option (ii)):
 
 **REC-02 Attack, save, skill and initiative bonuses**
 
-As a player, I want a printed bonus such as `+7` in an attack line, a Save row, a Skill row or the Initiative line to roll a d20 plus that bonus. I then do not retype it.
+As a player, I want a printed bonus such as `+7` to roll a d20 plus that bonus. The bonus can be in an attack line, a Save row, a Skill row or the Initiative line. I then do not retype it.
 
 Behaviour:
 
@@ -209,7 +209,7 @@ Advantage on a d20 roll. Retired by decision. The tray input handles `kh`, `kl`,
 
 **REC-09 DC check**
 
-As a player or DM, I want a click on `DC 15` in `DC 15 Dexterity saving throw` to put `1d20>=15` in the tray and show the d20 result, so that I can check a roll against a DC. Source: user decision.
+As a player or DM, I want a click on `DC 15` in `DC 15 Dexterity saving throw` to put `1d20>=15` in the tray and show the d20 result. With this, I can check a roll against a DC. Source: user decision.
 
 Acceptance:
 
