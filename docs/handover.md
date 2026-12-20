@@ -4,7 +4,7 @@ This note is for the next agent or person who picks up the work. It records the 
 
 ## State
 
-- Repository: `obsidian-ttrpg-dice`, plugin id `ttrpg-dice`, name "TTRPG Dice", licence AGPL-3.0. It replaces the frozen plugin `dice-roller-lite` (folder `c:\Users\arnoe\GitHub\dice-roller`). Do not copy code from `dice-roller-lite`.
+- Repository: `obsidian-ttrpg-dice`, plugin id `ttrpg-dice`, name "TTRPG Dice", licence AGPL-3.0-only. It replaces the frozen plugin `dice-roller-lite` (a sibling folder named `dice-roller`). Do not copy code from `dice-roller-lite`.
 - Release `0.1.0` is published (2026-12-18) from `main`. The tag `spike-final` marks the last spike commit. The branch `spike/prototype` is merged into `main`. Items in this note that say "branch X, not merged" are history: every branch they name is merged.
 - Untracked on purpose: `.agents/` (spike and review reports). Git ignores it. The `spikes/` folder is removed.
 - On `main` (2026-12-20), `npm test` passes with 28 files and 554 tests, and `npm run lint` and `npm run build` pass.

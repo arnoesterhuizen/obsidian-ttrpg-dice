@@ -57,6 +57,7 @@ Layout of the repository.
 - Do not use `console` in plugin code.
 - No network calls without a user-facing reason, documentation in `README.md` and an opt-in setting. No telemetry.
 - Use sentence case for UI copy, headings and commands. Keep strings short.
+- A source file starts with a header of `//` line comments: what the module does and the requirement IDs it serves. Use `/** */` only for the doc comment of a declaration.
 - Every CSS class starts with `ttrpg-`. Use Obsidian CSS variables, not fixed colours or sizes.
 - Command IDs are stable once released. No command has a default hotkey.
 - The plugin `id` is `ttrpg-dice`. Never change it after release. It must not contain `obsidian` or end in `plugin`.
