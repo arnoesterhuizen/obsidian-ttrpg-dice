@@ -1,6 +1,5 @@
 // Evaluator tests (REC-08, REC-01, TRY-01, RES-03, RES-04, REC-07).
-// Ported from the S3 spike and changed for revision 12 and 13 decisions:
-// the period is a decimal point only, and results round half up (Q40).
+// The period is a decimal point only, and results round half up (Q40).
 import { describe, expect, it } from "vitest";
 import { evaluate } from "../../src/core/evaluate";
 import { renderExpanded, renderParts } from "../../src/core/trace";
@@ -399,7 +398,7 @@ describe("comparison outcome (Q31, RES-03)", () => {
 	});
 });
 
-describe("SPIKE-EVAL: partial formulas and precedence", () => {
+describe("partial formulas and precedence", () => {
 	const partial = ["1d20>=8+", "1d100<=10*", "1d20+8+"];
 
 	it.each(partial)("%s is incomplete, not an error", (formula) => {

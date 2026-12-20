@@ -1,6 +1,5 @@
 // The recogniser finds the spans that docs/spike-test-note.md promises, per
-// section (REC-01 to REC-07, ENV-01). Moved from the spike diagnostics tests so
-// the guard outlives the diagnostics module.
+// section (REC-01 to REC-07, ENV-01).
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

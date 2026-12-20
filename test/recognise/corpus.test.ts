@@ -1,4 +1,4 @@
-// Corpus acceptance suite (spike S8 corpus, 133 cases) against the shared
+// Corpus acceptance suite (test/fixtures/corpus.json, 133 cases) against the shared
 // recogniser. Requirement IDs: PE-05, PE-07, REC-01 to REC-05, REC-08 to
 // REC-12, TBL-01.
 //
@@ -8,7 +8,7 @@
 // requirement behind it. The suite fails if an unlisted case differs, if a
 // listed case no longer differs (stale entry), or if a listed deviation's
 // exact output changes. Neither the corpus nor the requirements are bent.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -67,17 +67,9 @@ function split(c: CorpusCase, hits: Hit[]): { matched: boolean; extras: Hit[] } 
 }
 
 describe("corpus fixture", () => {
-	it("holds the 133 cases of the corpus (118 of the spike plus 15 added on 2026-12-18)", () => {
+	it("holds the 133 cases of the corpus", () => {
 		expect(cases).toHaveLength(133);
 		expect(new Set(cases.map((c) => c.id)).size).toBe(133);
-	});
-
-	it("is byte-identical to spikes/corpus.json while the spike folder exists", () => {
-		const spike = join(here, "..", "..", "spikes", "corpus.json");
-		if (!existsSync(spike)) return;
-		const a = readFileSync(spike);
-		const b = readFileSync(join(here, "..", "fixtures", "corpus.json"));
-		expect(Buffer.compare(a, b)).toBe(0);
 	});
 
 	it("keeps spans, trays and span kinds parallel and drawn from the text", () => {

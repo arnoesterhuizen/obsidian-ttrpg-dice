@@ -9,9 +9,8 @@
 // only read here, never changed), PE-07 (a blockquote prefix is not in the
 // DOM, so formatting independence needs no code).
 //
-// Design source: spike S1 sections 3.1 to 3.5 (observations only; the code is
-// our own). UNVERIFIED in a running Obsidian: the exact markup of statblock
-// tables and callouts.
+// UNVERIFIED in a running Obsidian: the exact markup of statblock tables and
+// callouts.
 
 import { BOUNDARY } from "../recognise/mask";
 import type { Interval } from "../recognise/types";
