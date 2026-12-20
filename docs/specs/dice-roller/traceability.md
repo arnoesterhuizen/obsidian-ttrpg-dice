@@ -82,6 +82,21 @@ The column "Old section" gives the section of the old file. The column "New file
 | ENV-01 | 6.6 | [interaction](requirements-interaction.md) | Each positive case gives the same clickable text in Reading view and Live Preview. Source mode has 0 clickable elements. |
 | ENV-02 | 6.6 | [interaction](requirements-interaction.md) | The target is inline text of at least one line height with no padding, margin or overlay. `isDesktopOnly` is `false`. Nothing is hover-only. |
 
+## Old section 9: the coverage checklist
+
+The old file had a section 9, "Coverage checklist". It was a table for the cutover. Each row had a tick box, one outcome, the requirement IDs and a disposition (Keep, Redesign). It also listed the retired IDs for reference.
+
+The new baseline does not copy this section. The review `dice-req-review.md` (item g) is a local file under `.agents/`, which Git ignores. It found that the checklist restated outcomes that the requirement parts already hold. It found no outcome that only the checklist held. The [Testable outcomes](#testable-outcomes) table above holds the same outcome for each ID in one line.
+
+The checks of the old rows live in these places now:
+
+- The unit tests under `test/` and the corpus `test/fixtures/corpus.json` check the recognition, the evaluation and the interaction outcomes. Many tests name the requirement ID in the test text.
+- The manual tests in [Run the manual tests](../../how-to/run-manual-tests.md) check what a unit test cannot reach. Each test has a "Traces to" line with its requirement IDs.
+- The trace table in [Manual test coverage](../../reference/test-coverage.md) maps 11 IDs to the manual tests. The other IDs have only unit tests. Inference: no document lists, for each ID, the unit tests that check it.
+- The cutover steps and their three final checks are in [Cut over from Dice Roller Lite](../../how-to/cut-over-from-dice-roller-lite.md).
+
+The old file at commit `eaabf15` holds the full table, with the dispositions and the revision notes of each row.
+
 ## Other decision classes
 
 The new decision ledger holds the question IDs Q1 to Q44, the backlog items, the keep or drop lines K1 to K5, and the candidates C1 to C5. The [design constraints](design-constraints.md) hold the spikes and the build decisions D1 to D3 and O1 to O10.
