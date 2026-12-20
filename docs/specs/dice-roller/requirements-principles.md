@@ -80,7 +80,7 @@ Acceptance:
 - The plugin does not recognise a formula in a frontmatter value, in a block ID or in a `^` shape.
 - No opt-in setting and no opt-out setting exists. A generic escape for false positives has no evidence of need beyond these exclusions.
 
-Evidence of the hazards in the vault (old scan): 1,898 block IDs shaped like dice (`^6d7`), 29 frontmatter values `id: "0d7"`, 8 values `charges: "1d3"`, and 1,570 frontmatter lines with a signed number (`bonus_weapon: "+1"`, `title: "+1 Firearm Bullet"`).
+Evidence of the hazards in the vault (old scan): 1,898 block IDs shaped like dice (`^6d7`), 29 frontmatter values `id: "0d7"` and 8 values `charges: "1d3"`. The scan also found 1,570 frontmatter lines with a signed number (`bonus_weapon: "+1"`, `title: "+1 Firearm Bullet"`).
 
 **PE-06 Tablet and touch first**
 
