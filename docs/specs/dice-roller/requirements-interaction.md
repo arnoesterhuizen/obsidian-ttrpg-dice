@@ -101,7 +101,7 @@ Spike findings (S1 and S2, revision 12). These are evidence and not decisions.
 
 As a player on a tablet or phone, I want every behaviour to work by touch, so that I can use the vault where I read it. Source: user decision.
 
-Touch target (decision Q37, option (a), revision 13). It replaces the revision 11 acceptance "a rollable text has a touch target of at least 44 by 44 CSS px" and the revision 12 finding that the figure could not be met.
+Touch target (decision Q37, option (a), revision 13). It replaces the revision 11 acceptance "a rollable text has a touch target of at least 44 by 44 CSS px". It also replaces the revision 12 finding that the figure could not be met.
 
 - Every touch target is inline text, even inside tables on a tablet. The 44 by 44 px guideline is not relevant.
 - The target is the text itself. It is at least one full line height. It has no overlay, no padding and no negative-margin technique.
