@@ -63,4 +63,4 @@ The release tag is the version in `manifest.json`, with no leading `v`. The tag 
 
 20. Open the release page in a browser.
     - Expected: it shows the 3 files.
-21. Write down the release URL in `docs/handover.md`.
+21. Write down the release URL in `docs/specs/dice-roller/plan.md`, section "State".

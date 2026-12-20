@@ -8,7 +8,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **App switcher**: the screen of a tablet or a phone that lists the open apps. You close an app there.
 - **ASCII**: the basic character set. The notice dash is the ASCII hyphen U+002D, not an en dash.
 - **ASI**: ability score improvement. It appears in one fixture line of the note.
-- **B1 to B25**: backlog item numbers in `docs/backlog.md`, for example B3 and B14. Revision 15 of the requirements accepts B1 to B5 and B12. The user withdrew B12 later.
+- **B1 to B25**: backlog item numbers, listed in the backlog index of the [plan](specs/dice-roller/plan.md), for example B3 and B14. Revision 15 of the requirements accepts B1 to B5 and B12. The user withdrew B12 later.
 - **Block ID**: a marker such as `^6d7` at the end of a paragraph. Live Preview shows it. Reading view does not draw it.
 - **Blocking**: a test blocks development when a failure would change the design or the data model of the next development step. No hand test blocks development. [Manual test coverage](reference/test-coverage.md) names what each test gates and which tests block the release.
 - **Blocks release**: a test blocks the release when it must pass before the release candidate (milestone M5). A failure of such a test is a defect in a feature that a user meets first, or in the manifest.
@@ -20,7 +20,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Click guide**: the how-to [Check a click after you turn the plugin on in Settings](how-to/verify-click-after-turning-plugin-on.md). The user ran it on 2026-12-17.
 - **Command palette**: the Obsidian list of commands. It opens with Ctrl+P on desktop and with the mobile Quick Action on a tablet or a phone.
 - **D**: desktop.
-- **D-nn and O-nn (D1 to D3, O1 to O10)**: decision numbers (D-nn) and open-point numbers (O-nn) of `docs/product-build-plan.md`. For example, O6 is the decision on `minAppVersion`. It is `1.16.0`. The user's answers are in `docs/handover.md`, section "Decisions on the build plan".
+- **D-nn and O-nn (D1 to D3, O1 to O10)**: decision numbers (D-nn) and open-point numbers (O-nn) of the retired product build plan. For example, O6 is the decision on `minAppVersion`. It is `1.16.0`. The user's answers are in the [plan](specs/dice-roller/plan.md), section "Decisions that still bind".
 - **data.json**: the file where Obsidian stores the data of one plugin, in the folder `.obsidian/plugins/ttrpg-dice/` of the vault. It holds the settings and the roll history.
 - **DC**: difficulty class. A `DC 13` in the note is a check. It rolls `1d20>=13`.
 - **DevTools**: Developer Tools of the app window. They open with Ctrl+Shift+I on desktop. A tablet has none.
@@ -54,7 +54,7 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Live Preview**: the editing mode of Obsidian that draws Markdown while you type.
 - **Live region**: a hidden element of the plugin that announces each result to assistive technology (INT-03).
 - **Long-press**: a touch that stays on one point for about one second.
-- **M0 to M5**: milestones of `docs/product-build-plan.md`. M0 is the documentation baseline (requirements revision 15).
+- **M0 to M5**: milestones of the retired product build plan. The [plan](specs/dice-roller/plan.md) lists them with their status. M0 is the documentation baseline (requirements revision 15).
 - **Mark**: an editor decoration on a recognised formula in Live Preview. It has the classes `ttrpg-roll ttrpg-roll-lp`.
 - **minAppVersion**: the field of `manifest.json` that names the lowest Obsidian version that can load the plugin. It is `1.16.0` (decision O6). The user retired the load test HT-33.
 - **Miss**: text that looks like a formula and has no span. The dry run finds misses with its own patterns, independent of the recogniser. A miss in inline code, link text, a link target, a URL, a block ID or a comment is excluded on purpose.
@@ -86,7 +86,6 @@ This glossary defines the abbreviations and project terms of the documents in th
 - **Results ledger**: the table at the end of [Run the manual tests](how-to/run-manual-tests.md) where you record the outcome of each test. A revised guide keeps every existing row.
 - **Retired**: a test that no longer runs. [Manual test coverage](reference/test-coverage.md) says why and keeps its ID. A test that was cut because its code did not change since the spike is also retired.
 - **Revision**: a numbered version of `docs/specs/dice-roller/requirements.md`. Revision 15 is the current baseline.
-- **Revision record**: [Manual test protocol: revision record](reference/test-protocol-revisions.md). It lists the changes of the protocol for the maintainer. A tester does not need it.
 - **Right decorator**: a control inside an Obsidian search box at the right edge, with the class `input-right-decorator`. **Match case** in the Search pane is one. **Roll** is one in the tray (B20).
 - **Roll**: a click or tap on a formula. It shows a notice with the total.
 - **Roll button**: the dice control inside the tray input box. It sits at the right edge while the input is empty. While the input holds text, it sits left of the circle with an X. It rolls the typed formula (B2, B20).

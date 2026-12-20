@@ -44,7 +44,7 @@ Start with the [documentation index](docs/README.md). It lists the project refer
 
 The documents below are for people who change the plugin. Users do not need them.
 
-- [Handover](docs/handover.md): current state, decisions and next steps.
+- [Plan](docs/specs/dice-roller/plan.md): current state, decisions, open items and next steps.
 - [Requirements baseline](docs/specs/dice-roller/requirements.md)
 - [Architecture](docs/explanation/architecture.md): code structure and the module behind each requirement.
 - [Project reference](docs/reference/project-reference.md): build, test and release facts.

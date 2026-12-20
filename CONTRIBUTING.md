@@ -4,7 +4,7 @@ Rules for humans and AI agents. Agents start in a fresh session and do not inher
 
 ## Status
 
-The plugin is version 0.1.0. The release is published (2026-12-18). The [handover](docs/handover.md) lists the current state, the decisions and the next steps. The [architecture](docs/explanation/architecture.md) maps each requirement to its module.
+The plugin is version 0.1.0. The release is published (2026-12-18). The [plan](docs/specs/dice-roller/plan.md) lists the current state, the decisions that still bind, the open and deferred items and the next steps. The [architecture](docs/explanation/architecture.md) maps each requirement to its module.
 
 ## Requirements baseline
 
@@ -24,7 +24,7 @@ Before you write or edit a document under `docs/` or `README.md`, read these ski
 - `~/.kiro/skills/asd-ste100.md`
 - `~/.kiro/skills/test-strategy-design.md` (for a test plan)
 
-Update the baseline, the handover, the architecture and the project reference together when a fact changes. Search for the old value in all documents.
+Update the baseline, the plan, the architecture and the project reference together when a fact changes. Search for the old value in all documents.
 
 ## Project layout
 
@@ -46,8 +46,8 @@ Layout of the repository.
 - `src/settings.ts`: the settings type and defaults.
 - `styles.css`: the plugin styles.
 - `scripts/`: the read-only vault dry run. It is not part of the bundle.
-- `test/`: Vitest tests. `test/mocks/obsidian.ts` stands in for the `obsidian` package.
-- `docs/`: documentation (Diataxis layout).
+- `test/`: Vitest tests. `test/mocks/obsidian.ts` stands in for the `obsidian` package. `test/fixtures/` holds the corpus, the known deviations, the dry run vault and the manual test note `test-note.md`.
+- `docs/`: documentation (Diataxis layout). `docs/specs/dice-roller/` holds the living spec: `plan.md` and `requirements.md`.
 
 ## Plugin conventions
 

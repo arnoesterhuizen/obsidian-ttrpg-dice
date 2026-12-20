@@ -41,7 +41,7 @@ A test gates a requirement when the maintainer does not accept the requirement u
 
 ## Blocking
 
-No hand test blocks development. A test would block when a failure changes the design or the data model of the next development step. The next development step is M4 (the corpus, the recogniser and the real-vault dry run). M4 works on the recogniser and a script, not on the tray code. The build plan says that M4 follows M3 for the unit work. An open hand test does not stop it. This is INFERRED from the headings and the dependency line of `docs/product-build-plan.md`.
+No hand test blocks development. A test would block when a failure changes the design or the data model of the next development step. The next development step is M4 (the corpus, the recogniser and the real-vault dry run). M4 works on the recogniser and a script, not on the tray code. The retired build plan said that M4 follows M3 for the unit work. An open hand test does not stop it. This is INFERRED from the headings and the dependency line of that plan. The milestones are in the [plan](../specs/dice-roller/plan.md).
 
 Two tests block the release (M5). The tray input is the control that a user meets first in the tray. A release in which the input has no usable clear button on the tablet, or in which the example list no longer opens, is not ready. The first run of the tray input on the real app is HT-34. The first run by touch is HT-35.
 
@@ -242,4 +242,4 @@ The protocol had 20 active tests and 81 minutes before the cut. The cut left 2 a
 3. The Environment column of the ledger holds the build ID. A test runs again when its steps changed or the code that it checks changed. A different build ID alone does not count.
 4. The version `0.1.0` is the same for every build. Deleting the plugin folder before an install lowers the risk of an old build.
 
-The full history of the edits is in the [revision record](test-protocol-revisions.md).
+The full history of the edits is in git: `git log -- docs/reference/test-protocol-revisions.md`.

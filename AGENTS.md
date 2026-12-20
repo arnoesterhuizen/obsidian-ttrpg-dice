@@ -4,7 +4,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change anything. It holds the
 
 ## Start here
 
-Read `docs/handover.md` first. It holds the current state, the decisions and the next steps. Then read `docs/explanation/architecture.md` (module map and the requirement behind each module) and `docs/reference/project-reference.md` (build, test and release facts).
+Read `docs/specs/dice-roller/plan.md` first. It holds the current state, the decisions that still bind, the open and deferred items and the next steps. Then read `docs/explanation/architecture.md` (module map and the requirement behind each module) and `docs/reference/project-reference.md` (build, test and release facts).
 
 ## Requirements baseline
 
@@ -22,7 +22,7 @@ Label every inference with the word "inference". Label every unverified fact abo
 
 ## Project
 
-Obsidian community plugin (id `ttrpg-dice`, name "TTRPG Dice"). Licence AGPL-3.0-only. Status: version 0.1.0, released. See `docs/handover.md` for the open items.
+Obsidian community plugin (id `ttrpg-dice`, name "TTRPG Dice"). Licence AGPL-3.0-only. Status: version 0.1.0, released. See `docs/specs/dice-roller/plan.md` for the open items.
 
 Stack: TypeScript, npm, esbuild, Vitest with happy-dom. The entry point is `src/main.ts`, which bundles to `main.js`.
 
