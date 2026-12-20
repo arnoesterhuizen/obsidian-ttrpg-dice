@@ -18,7 +18,8 @@ The goal of this spec is a plugin that does what the baseline says and has every
 - [x] Tray features B1 to B5, the saved roll history (TRY-02) and the tray styling.
 - [x] Real-vault dry run and the recogniser changes B21, B23 and B25.
 - [x] Release 0.1.0, published on 2026-12-18.
-- [ ] Rewrite of the requirements baseline to Tier 2 (see "Open items").
+- [x] Split and rewrite of the requirements baseline to Tier 2. The [traceability](traceability.md) file proves that no ID was lost.
+- [ ] User review of the split baseline (see "Open items").
 - [ ] Vault cut-over from `dice-roller-lite` (the user).
 - [ ] Community plugin submission, if the user wants it.
 
@@ -29,7 +30,7 @@ The goal of this spec is a plugin that does what the baseline says and has every
 - The commands are **Open dice tray** (`open-dice-tray`) and **Roll formula at cursor** (`roll-formula-at-cursor`). One setting exists, **Notification duration**.
 - The baseline is revision 15. The corpus has 133 cases.
 - On `main`, `npm run build` and `npm run lint` pass. `npm test` passes with 28 files and 554 tests.
-- Git ignores `.agents/`. It holds agent reports. The requirements cite some of them in section 10.2.
+- Git ignores `.agents/`. It holds agent reports. The requirements keep their findings and no longer link to them.
 - The vault dry run of 2026-12-18 found no evaluation failure in 1,115 distinct tray texts and nothing that blocks the release.
 
 ## Decisions that still bind
@@ -123,7 +124,7 @@ Each item needs Obsidian or a device. A unit test cannot close it. The documents
 
 | Item | Description | Closes through |
 |---|---|---|
-| Requirements rewrite | The baseline has about 1,830 lines. It does not meet the Tier 2 sentence limit and holds the revision history inline. It cites the two audits in this folder by file name and the ignored reports in `.agents/` by relative link. | A later step splits and rewrites the baseline. The user reviews it. |
+| Review of the split baseline | A step split the old 1,834-line file into the parts that the [index](requirements.md) lists and rewrote it in Tier 2. The old file is at commit `eaabf15`. The reviewer compares old and new requirement by requirement with the [traceability](traceability.md) file. The traceability file lists the wording that the rewrite kept long and the choices that it made. | The user reviews it. |
 | Vault cut-over (M6) | Switch the vault from `dice-roller-lite` to TTRPG Dice. | The user follows [Cut over from Dice Roller Lite](../../how-to/cut-over-from-dice-roller-lite.md). |
 | B24 | The user fixes the old `dice:` markers of the hand-authored notes by hand. | The user. |
 | Dry run after changes | Run the vault dry run again after any change to the recogniser and after the generator writes the vault again. | [Run the vault dry run](../../how-to/run-vault-dry-run.md). |
@@ -146,7 +147,7 @@ Each item needs Obsidian or a device. A unit test cannot close it. The documents
 
 ## Immediate next steps
 
-1. Rewrite the requirements baseline (the later step of the plugin cleanup).
+1. The user reviews the split requirements baseline.
 2. The user runs the vault cut-over and fixes the hand-authored notes (B24).
 3. Run the vault dry run on the regenerated vault.
 4. The user decides on the community plugin submission. Confirm with the user before any push.

@@ -8,7 +8,7 @@ Read `docs/specs/dice-roller/plan.md` first. It holds the current state, the dec
 
 ## Requirements baseline
 
-The requirements baseline is `docs/specs/dice-roller/requirements.md` (revision 15). Requirements are outcome-framed. Every change must trace to a requirement ID: PE-xx, REC-xx, RES-xx, TBL-01, INT-xx, TRY-xx or ENV-xx. If no ID fits, stop and ask. The audits in `docs/specs/dice-roller/` are history only.
+The requirements baseline is `docs/specs/dice-roller/requirements.md` (revision 15). It is the index of a multi-file spec. The index says which part holds each requirement ID. Requirements are outcome-framed. Every change must trace to a requirement ID: PE-xx, REC-xx, RES-xx, TBL-01, INT-xx, TRY-xx or ENV-xx. If no ID fits, stop and ask. The decisions of the user are in `docs/specs/dice-roller/decisions.md`. Do not reopen them. The audits in `docs/specs/dice-roller/` are history only.
 
 These technical constraints are binding: progressive enhancement, no markers, PE-07 formatting independence, PE-08 false-positive preference, tablet as a first-class target.
 

@@ -7,7 +7,7 @@ This index lists the documents of TTRPG Dice. The documents follow the Diataxis 
 The living spec is in `specs/dice-roller/`.
 
 - [Plan](specs/dice-roller/plan.md): the current state, the decisions that still bind, the backlog index, the open and deferred items and the next steps. Read it first.
-- [Requirements baseline](specs/dice-roller/requirements.md): the requirements (revision 15). Implement against this document.
+- [Requirements baseline](specs/dice-roller/requirements.md): the index of the requirements (revision 15). It links the parts: principles, cues, formula rules, results, interaction, tray, the decision ledger, design constraints, out of scope, evidence, history and traceability. Implement against these parts.
 - [First requirements audit](specs/dice-roller/dice-roller-requirements-audit.md) and [second requirements audit](specs/dice-roller/dice-roller-requirements-audit-2.md): history. They explain how the baseline got its shape, and the baseline cites their finding IDs. Do not use them as requirements. They were copied unchanged from the frozen `dice-roller-lite` repository.
 
 ## How-to guides
@@ -34,6 +34,6 @@ The living spec is in `specs/dice-roller/`.
 
 ## Not tracked
 
-Git ignores `.agents/`. It holds agent reports that section 10.2 of the requirements cites. A fresh clone does not have them.
+Git ignores `.agents/`. It holds agent reports. The requirements keep the findings of the spike reports and no longer link to them. A fresh clone does not have them.
 
 Rules for writing and changing documents are in [CONTRIBUTING.md](../CONTRIBUTING.md).

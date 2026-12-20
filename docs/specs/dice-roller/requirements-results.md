@@ -16,7 +16,7 @@ Behaviour:
 - The notice shows the total only. For a check roll it shows the total and the outcome `failed` or `succeeded` (RES-03). The tray holds the steps (RES-04).
 - A click does two things. It populates the tray and shows the notice. It has no other side effect. Nothing is copied to the clipboard, nothing is written to the note, and nothing is stored except the roll history of the tray (TRY-02).
 - The tray does not open by default, and its input is not focused on click (Q11, Q23). This holds whether the tray is visible, hidden or collapsed. "By default" is the user's wording. It leaves room for a later opt-in setting that no requirement asks for now.
-- Exception: a click on `DC N plus ...` or `DC N + ...` (REC-09), on a cumulative percent chance (REC-05), on a `+N bonus` or `-N penalty` phrase (REC-12), or on a formula that `+` or `plus` and a word follow (REC-14) fills the tray input and does not roll. There is no roll result. The click shows a short notice that a formula is waiting in the tray (Q23, option b). The tray still does not open and its input is not focused.
+- Exception: some clicks fill the tray input and do not roll. These are a click on `DC N plus ...` or `DC N + ...` (REC-09), on a cumulative percent chance (REC-05), on a `+N bonus` or `-N penalty` phrase (REC-12), and on a formula that `+` or `plus` and a word follow (REC-14). There is no roll result. The click shows a short notice that a formula is waiting in the tray (Q23, option b). The tray still does not open and its input is not focused.
 
 Notices (decision of 2026-12-17):
 
@@ -146,7 +146,7 @@ Full list on demand (Q29, option b, revision 8):
 - Inference: the design decides whether the list expands in place, whether a second tap collapses it, and how it looks.
 - The roll history entry (TRY-02) is not part of this decision.
 
-Evidence (old scan): 1,916 markers had 10 or more dice. 20 had 40 or more (`creature/Shockerstomper.md:38`: `300d1`; `creature/Demilich.md:50`: `72d4`).
+Evidence (old scan): 1,916 markers had 10 or more dice. 20 had 40 or more. Examples: `300d1` in `creature/Shockerstomper.md:38` and `72d4` in `creature/Demilich.md:50`.
 
 **RES-05 Look follows the theme**
 

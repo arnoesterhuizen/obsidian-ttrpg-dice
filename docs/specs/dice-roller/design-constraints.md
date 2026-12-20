@@ -61,7 +61,14 @@ Verified by the spike tests:
 - Comparisons `>=` and `<=` only.
 - Normalisation of `×`, `÷` and the sign look-alikes. The em dash and the horizontal bar are left out.
 - Thousands separators by the exact rule "1 to 3 digits, then groups of exactly 3 digits", with the plain-space rule (decision 3).
-- Results checked by hand calculation: `1d20+5`, `15d12 + 75` (dice summing to 98 give 173), `2d20kh+5` (7 and 14 give 19), `4d6dl`, `(1d6 + 1) × 10`, `8d8 * 1,000` and eight separator variants of it (all 32,000), `(8d8 + 16) ÷ 2`, `1d6>=5` rolled 4 (failed) and 5 (succeeded), `1d100<=10` rolled 4 (succeeded) and 14 (failed), and `1d20>=15` rolled 12 (failed) and 15 and 17 (succeeded).
+- Results checked by hand calculation:
+  - `1d20+5`, `4d6dl`, `(1d6 + 1) × 10` and `(8d8 + 16) ÷ 2`
+  - `15d12 + 75` (dice summing to 98 give 173)
+  - `2d20kh+5` (7 and 14 give 19)
+  - `8d8 * 1,000` and eight separator variants of it (all 32,000)
+  - `1d6>=5` rolled 4 (failed) and 5 (succeeded)
+  - `1d100<=10` rolled 4 (succeeded) and 14 (failed)
+  - `1d20>=15` rolled 12 (failed) and 15 and 17 (succeeded)
 - Precedence: `1d20>=8+5` rolled 12 gives `12>=13`, failed, and exactly 8 of 20 faces succeed. `1d100<=10*2` has exactly 20 of 100 faces. `1d20>=8+`, `1d100<=10*` and `1d20+8+` return the status `incomplete` and not an error.
 - The result type is a union (`ok`, `incomplete`, `error`). Invalid input never throws. The error codes are `empty`, `incomplete`, `unexpected-character`, `unexpected-token`, `unsupported-operator`, `invalid-dice`, `too-many-dice` and `division-by-zero`.
 
@@ -164,7 +171,17 @@ These are the user's decisions on the product build plan (revision 15). The reti
 - Counts described as "plain-mode equivalent" (revision 4 and earlier) come from marker positions and not from a plain text scan. The counts of revisions 9 to 11 are dated scans with the pattern named.
 - Whether the roll log entries of the old plugin were testing or play. The author inferred this from matching `Test.md`.
 - How another plugin (Atlas VTT) detects formulas in note text. Spike S9 was not run as a spike.
-- Spike results: nothing ran in Obsidian. Not verified: the runtime behaviour of the Reading-mode DOM shapes, Live Preview table and callout rendering (S2-T1), tap and caret behaviour on a tablet, the mobile notice pile, the native notice presenter on iOS or iPadOS, tray leaf states at startup, `data.json` under Obsidian Sync, screen-reader output, timing on a tablet-class device, the old lexer's comparison precedence, and a recogniser (none existed at spike time).
+- Spike results: nothing ran in Obsidian. Not verified at spike time:
+  - the runtime behaviour of the Reading-mode DOM shapes
+  - Live Preview table and callout rendering (S2-T1)
+  - tap and caret behaviour on a tablet
+  - the mobile notice pile, and the native notice presenter on iOS or iPadOS
+  - tray leaf states at startup
+  - `data.json` under Obsidian Sync
+  - screen-reader output
+  - timing on a tablet-class device
+  - the comparison precedence of the old lexer
+  - a recogniser (none existed at spike time)
 - The Obsidian behaviours that the spikes read from the 1.16.1 bundle are not a documented contract. Check them again after updates.
 - The decisions of revision 13 are the user's. Device tests covered some of them: the mobile notice pile ran as T68 and T70 on 2026-12-17, after which Q36 was revised. The soft keyboard on a Live Preview tap (S47-17) is not applicable, because the user uses a hardware keyboard (T74). The live region announcement (S47-11) is optional, because the user does not use a screen reader (T47). Thumb hits on plain inline text (S47-18) are covered by the tablet touch pass T60 (passed on 2026-12-17).
 - The REC-11 link-text clarification and the implementation defaults above are inference.

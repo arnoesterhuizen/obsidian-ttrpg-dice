@@ -8,7 +8,7 @@ The plugin is version 0.1.0. The release is published (2026-12-18). The [plan](d
 
 ## Requirements baseline
 
-The requirements baseline is [docs/specs/dice-roller/requirements.md](docs/specs/dice-roller/requirements.md) (revision 15). The two audit files in `docs/specs/dice-roller/` are history, not requirements.
+The requirements baseline is [docs/specs/dice-roller/requirements.md](docs/specs/dice-roller/requirements.md) (revision 15). It is the index of a multi-file spec. It lists the parts and says which part holds each requirement ID. The [decision ledger](docs/specs/dice-roller/decisions.md) lists the decisions of the user. The [traceability](docs/specs/dice-roller/traceability.md) file records the testable outcome of each ID. The two audit files in `docs/specs/dice-roller/` are history, not requirements.
 
 - Requirements are outcome-framed. Every change must trace to a requirement ID with one of these prefixes: PE (progressive enhancement), REC (recognition), RES (results), TBL (tables), INT (interaction), TRY (tray) or ENV (environment). If no ID fits, stop and ask.
 - Mark every inference with the word "inference". Mark every unverified fact with the word "unverified".
@@ -47,7 +47,7 @@ Layout of the repository.
 - `styles.css`: the plugin styles.
 - `scripts/`: the read-only vault dry run. It is not part of the bundle.
 - `test/`: Vitest tests. `test/mocks/obsidian.ts` stands in for the `obsidian` package. `test/fixtures/` holds the corpus, the known deviations, the dry run vault and the manual test note `test-note.md`.
-- `docs/`: documentation (Diataxis layout). `docs/specs/dice-roller/` holds the living spec: `plan.md` and `requirements.md`.
+- `docs/`: documentation (Diataxis layout). `docs/specs/dice-roller/` holds the living spec: `plan.md`, the index `requirements.md` and the requirement parts that it lists.
 
 ## Plugin conventions
 

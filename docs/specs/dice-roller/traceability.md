@@ -86,6 +86,21 @@ The column "Old section" gives the section of the old file. The column "New file
 
 The new decision ledger holds the question IDs Q1 to Q44, the backlog items, the keep or drop lines K1 to K5, and the candidates C1 to C5. The [design constraints](design-constraints.md) hold the spikes and the build decisions D1 to D3 and O1 to O10.
 
+## Wording kept as the user stated it, or kept long
+
+- The words of the user in Q34, Q36 (revised), Q41, Q42, Q43 and Q44 are verbatim in the [decision ledger](decisions.md).
+- The phrase "by default" of Q23 is kept in RES-01. It leaves room for an opt-in setting.
+- Style 5 of the tray styling (TRY-01) is still an open point for the user. The rewrite did not close it.
+- About 15 sentences have 31 to 35 words. They are the story lines of REC-02, REC-09, TBL-01, TRY-01 and TRY-03, and the acceptance lines of TRY-01 and TRY-03. A split would separate a condition from its result. A sentence in a table cell, a quoted vault line and a code example are not counted.
+- The rewrite uses lists in place of long semicolon chains. The old text had many. The new text has no semicolon chain.
+
+## Choices that the reviewer should confirm
+
+- The provenance codes and the dispositions of the old file are not carried.
+- The old sections 10.3 (manual test plan) and 10.4 (ranked next work) are not copied. The old file says that another protocol superseded 10.3.
+- The vault count tables of sections 3.1, 3.2, 3.3 and 6.2.1 are summarised in the [evidence](evidence.md). Some secondary counts, such as the words that follow `chance` and the per-folder counts, are not carried.
+- The marks [V], [I], [U] and [USER] became words or no mark.
+
 ## Where the rewrite changed the form but not the meaning
 
 - Dated amendment paragraphs and the revision notes of the old header moved to the [history](history.md) and to the [decision ledger](decisions.md).

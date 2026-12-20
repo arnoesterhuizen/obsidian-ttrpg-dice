@@ -235,5 +235,15 @@ These requirements came from the old plugin or from inference. The user did not 
 
 - No user question is open.
 - Style 5 of the tray styling (TRY-01) has one open point. The user decides whether a plugin rule that is more specific than the entry rule may still override the font of the log entries.
-- Design details and defaults labelled "inference" in the requirement files are for the user to confirm. They do not block review. They are: the notice wording of the four partial fills and whether it follows the dismissal setting, the exact list of "any other common" separators (REC-08), whether the full dice list of RES-04 expands in place and collapses on a second tap, the evaluator defaults (zero dice, the guard of 10,000 dice, dice-less formulas, `kh` counts, a lone dropped die, soft line breaks, exclusions of math, comments, HTML and URLs), the pending formula rules (last click wins, a click overwrites typed text, cleared once rolled), the accessible role (`button` or `link`), and how history entries and settings share `data.json`.
-- Cut-over tasks that the user owns (not plugin requirements): fix the hand-authored markers by hand (B24), rewrite the hand-authored character sheet tables into the expected format (Q24), and fix `summonSpellLevel`, `PB`, `floor` and prompt placeholders in the converter. The scan of 2026-12-13 found 236 matches of the literal `` `dice: `` on 148 lines in 32 notes. The dry run of 2026-12-18 found 138 lines in 32 notes.
+- Design details and defaults labelled "inference" in the requirement files are for the user to confirm. They do not block review. They are:
+  - the notice wording of the four partial fills, and whether it follows the dismissal setting
+  - the exact list of "any other common" separators (REC-08)
+  - whether the full dice list of RES-04 expands in place and collapses on a second tap
+  - the evaluator defaults (zero dice, the guard of 10,000 dice, dice-less formulas, `kh` counts, a lone dropped die, soft line breaks, and the exclusions of math, comments, HTML and URLs)
+  - the pending formula rules (last click wins, a click overwrites typed text, cleared once rolled)
+  - the accessible role (`button` or `link`)
+  - how history entries and settings share `data.json`
+- Cut-over tasks that the user owns are not plugin requirements. They are:
+  - fix the hand-authored markers by hand (B24)
+  - rewrite the hand-authored character sheet tables into the expected format (Q24)
+  - fix `summonSpellLevel`, `PB`, `floor` and prompt placeholders in the converter The scan of 2026-12-13 found 236 matches of the literal `` `dice: `` on 148 lines in 32 notes. The dry run of 2026-12-18 found 138 lines in 32 notes.
