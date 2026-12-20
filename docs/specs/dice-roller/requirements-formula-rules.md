@@ -122,7 +122,7 @@ An operand is one of these:
 A formula is the longest run of operands joined by the operators `+ - * / × ÷` (and the sign look-alikes of REC-08). The run contains at least one dice term, directly or inside a parenthesised group.
 
 1. Unit words are never inside the clickable text. A unit word ends the run. Whatever follows it starts a new run.
-2. A number with a unit is part of the formula when it is the right operand of an operator that joins it to a dice term or to a parenthesised dice formula. The left side of that operator already holds a dice term. The number is inside and the unit word is outside. `(1d6 + 1) × 10 gp` clicks `(1d6 + 1) × 10`. `1d10 × 10 hours` clicks `1d10 × 10`. `3d6 × 10 feet` clicks `3d6 × 10`.
+2. A number with a unit is part of the formula when it is the right operand of an operator. The operator joins it to a dice term or to a parenthesised dice formula. The left side of that operator already holds a dice term. The number is inside and the unit word is outside. `(1d6 + 1) × 10 gp` clicks `(1d6 + 1) × 10`. `1d10 × 10 hours` clicks `1d10 × 10`. `3d6 × 10 feet` clicks `3d6 × 10`.
 3. A number with a unit that starts the run is not part of a formula. The operator after it is outside too. In `90 lb. + 2d12 × (1d4) lb.` the leading `90 lb. +` is outside and the formula is `2d12 × (1d4)`. A number with a unit and no dice term on either side of its operator is not a formula. `5 ft. × 7 ft.` does not roll. A run with no dice term does not roll. `2 × your proficiency` does not roll.
 4. A plain number (no unit) with an operator and a dice term on the other side is an operand (`2 × 1d6`, `1d6 + 2`).
 5. A number and a parenthesised formula with no operator between them (`135 (15d12 + 75)`) are separate. The number is not an operand. Parentheses that wrap the whole run are outside the clickable text. Examples: the printed `(15d12 + 75)` and the outer pair in `26 ((8d8 + 16) ÷ 2)`. Parentheses that group part of a run are inside. Examples: `(1d6 + 1) × 10` and `2d12 × (1d4)`.
@@ -188,7 +188,7 @@ Decided (Q12, revision 5, confirmed for body cells in revision 7): table and lis
 
 **TBL-01 A dice formula in a table cell rolls a number**
 
-As a DM or player, I want a dice formula in a table, in a header cell or a body cell (`d6`, `d100`, `2d6`, `1d6 × 10 GP`), written as plain text with no marker, to roll when I click it. I get the number and, for a header die, look up the row myself. Source: user decision.
+As a DM or player, I want a dice formula in a table to roll when I click it. The formula can be in a header cell or a body cell (`d6`, `d100`, `2d6`, `1d6 × 10 GP`). It is written as plain text with no marker. I get the number and, for a header die, look up the row myself. Source: user decision.
 
 Acceptance:
 
